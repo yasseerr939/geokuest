@@ -226,6 +226,7 @@
       border: 2px solid var(--border-soft);
     }
 
+[data-map-style="atlas"] .world-svg{background:#b9dbe9}[data-map-style="atlas"] .country-path:not(.country-found):not(.country-hint):not(.country-wrong){fill:#e9d8a6;stroke:#8e805e}[data-map-style="mono"] .world-svg{background:#dce1e5}[data-map-style="mono"] .country-path:not(.country-found):not(.country-hint):not(.country-wrong){fill:#f4f4f4;stroke:#69737b}[data-map-style="contrast"] .world-svg{background:#183b59}[data-map-style="contrast"] .country-path:not(.country-found):not(.country-hint):not(.country-wrong){fill:#f8e9ae;stroke:#283a45}
     /* Map Styling */
     .world-svg {
       background: var(--ocean-bg);
@@ -439,6 +440,7 @@
         </p>
       </div>
 
+      <div class="flex flex-wrap justify-center gap-2 mb-4"><button onclick="progress()" class="btn-plump btn-plump-sand" data-en="My progress">Mi progreso</button><button onclick="review()" class="btn-plump btn-plump-sand" data-en="Review mistakes">Repasar errores</button><button onclick="startDragMap(true)" class="btn-plump btn-plump-sand" data-en="Unlimited practice">Práctica sin vidas</button><a id="lang-link" href="/?lang=en" class="btn-plump btn-plump-sand">English</a></div>
       <!-- Daily Reward Pill -->
       <button id="daily-reward-btn" onclick="claimDailyReward()" class="mb-5 flex items-center gap-2.5 bg-gradient-to-r from-amber-400 to-mango-500 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-btn-mango hover:scale-105 transition-transform">
         <span>🎁</span>
@@ -674,6 +676,7 @@
 
       <div class="flex justify-between items-center bg-sand-200 rounded-3xl p-4 mb-4"><span class="font-bold">Tus monedas</span><strong id="shop-balance" class="text-xl"></strong></div>
       <div class="shop-tabs flex flex-wrap gap-2 mb-4" aria-label="Categorías de tienda"><button data-shop="themes" onclick="openShopModal('themes')">🎨 Temas</button><button data-shop="backgrounds" onclick="openShopModal('backgrounds')">▧ Fondos</button><button data-shop="powerups" onclick="openShopModal('powerups')">💡 Ayudas</button></div>
+      <label class="block mb-3 text-sm font-bold">Mapa / Map <select id="map-palette" class="bg-sand-200 rounded-xl p-2" onchange="saved.mapStyle=this.value;persist();updateUI()"><option value="theme">Tema / Theme</option><option value="atlas">Atlas</option><option value="mono">Mono</option><option value="contrast">Contraste / Contrast</option></select></label>
       <div id="shop-catalog" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
       <p class="text-xs text-cocoa-800 mt-4">Monedas virtuales ganadas jugando. Sin dinero real.</p>
     </div>
@@ -748,11 +751,13 @@
           <p class="font-display font-extrabold text-2xl text-mango-500" id="results-coins">+0</p>
         </div>
       </div>
+      <button onclick="shareScore()" class="btn-plump btn-plump-sand w-full mb-2" data-en="Share result">Compartir resultado</button>
       <button id="results-retry-btn" class="w-full py-3 rounded-2xl bg-gradient-to-r from-mango-500 to-mango-600 text-white font-bold shadow-btn-mango mb-2">Jugar de nuevo</button>
       <button onclick="closeModal('results-modal'); showScreen('home');" class="w-full py-2.5 rounded-2xl bg-sand-200 text-cocoa-900 font-bold text-sm">Volver al inicio</button>
     </div>
   </div>
 
+<div id="progress-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4"><div class="modal-surface rounded-4xl max-w-xl w-full p-5 max-h-[90vh] overflow-auto"><button class="float-right" onclick="closeModal('progress-modal')">✕</button><h2 class="font-display font-extrabold text-2xl mb-4" data-en="My progress">Mi progreso</h2><div id="progress-data"></div><button class="btn-plump btn-plump-amber w-full mt-4" onclick="closeModal('progress-modal');review()" data-en="Review mistakes">Repasar errores</button></div></div>
   <!-- ==================== TOAST ==================== -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
     <div class="px-5 py-2.5 rounded-2xl bg-cocoa-900 text-sand-100 font-bold text-sm shadow-warm-lg flex items-center gap-2">
@@ -1004,6 +1009,7 @@
       theme: "default",
       unlockedThemes: ["default"],
       lastDaily: 0,
+      learning:{correct:0,wrong:0,countries:{},records:{},review:[]}, mapStyle:"theme",
       background: "plain",
       unlockedBackgrounds: ["plain"],
       inventory: { fifty: 0, shield: 0, doubleCoins: 0, hints: 0 },
@@ -1021,7 +1027,8 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (e) {}
     }
 
-    const state = {
+    const L=saved.learning; const en=new URLSearchParams(location.search).get("lang")==="en"; const tr=(a,b)=>en?b:a; const cname=c=>en?new Intl.DisplayNames(["en"],{type:"region"}).of(c.iso2.toUpperCase()):c.name;
+    const state = { practice:false,reviewMode:false,screen:"home",sessionCoins:0,
       streak: 0,
       region: "all",
       worldTopo: null,
@@ -1097,7 +1104,7 @@
       window._toastTimer = setTimeout(() => t.classList.add("opacity-0", "translate-y-4"), 2200);
     }
 
-    function addCoins(baseAmount) {
+    function addCoins(baseAmount) {if(state.practice)return 0;
       let mult = 1;
       if (saved.inventory.doubleCoins > 0) {
         mult = 2;
@@ -1105,14 +1112,14 @@
       }
       const bonus = (state.streak > 0 && state.streak % 3 === 0) ? 5 : 0;
       const total = baseAmount * mult + bonus;
-      saved.coins += total;
+      saved.coins += total;state.sessionCoins+=total;
       persist();
       updateUI();
       return total;
     }
 
     function breakStreak() {
-      if (saved.inventory.shield > 0) {
+      if (!state.practice && saved.inventory.shield > 0) {
         saved.inventory.shield--;
         persist();
         updateUI();
@@ -1140,6 +1147,7 @@
       document.getElementById("home-country-total").textContent = COUNTRIES.length;
 
       document.documentElement.setAttribute("data-background", saved.background || "plain");
+      document.documentElement.dataset.mapStyle=saved.mapStyle;
       // Apply Theme
       if (saved.theme === "default") document.documentElement.removeAttribute("data-theme");
       else document.documentElement.setAttribute("data-theme", saved.theme);
@@ -1207,7 +1215,7 @@
     }
 
     // Navigation & Modals
-    function showScreen(name) {
+    function showScreen(name) { state.screen=name;if(name==="home"){state.practice=false;state.reviewMode=false;}
       document.getElementById("streak-pill").hidden = name === "home";
       if (name === "home") { state.streak = 0; updateUI(); }
       ["home", "quiz", "maptype", "dragmap"].forEach(id => {
@@ -1226,7 +1234,7 @@ function openFaqModal() { document.getElementById("faq-modal").classList.remove(
     function openLegalModal() { document.getElementById("legal-modal").classList.remove("hidden"); }
 let shopTab = "themes";
     function openShopModal(tab = shopTab) {
-      shopTab = tab;
+      shopTab = tab;document.getElementById("map-palette").value=saved.mapStyle;
       document.getElementById("shop-balance").textContent = saved.coins + " 🪙";
       document.querySelectorAll("[data-shop]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.shop===tab)));
       const grid=document.getElementById("shop-catalog");
@@ -1288,9 +1296,9 @@ let shopTab = "themes";
       document.getElementById("quiz-setup-modal").classList.remove("hidden");
     }
 
-    function startQuiz(count) {
+    function startQuiz(count,reviewMode=false) {state.practice=state.reviewMode=reviewMode;state.sessionCoins=0;
       closeModal("quiz-setup-modal");
-      const filtered = shuffle(getFilteredCountries());
+      const filtered = shuffle(reviewMode?COUNTRIES.filter(c=>L.review.includes(c.iso2)):getFilteredCountries());
       state.quizPool = count === "all" ? filtered : filtered.slice(0, Math.min(count, filtered.length));
       state.streak = 0; updateUI();
       state.quizRound = 0;
@@ -1303,12 +1311,13 @@ let shopTab = "themes";
     }
 
     function nextQuizQuestion() {
-      if (state.quizRound >= state.quizPool.length) {
+      if(state.screen!=="quiz")return;
+      if (state.quizRound >= state.quizPool.length) {if(!state.reviewMode)best("quiz",state.quizScore,state.quizPool.length);
         if (typeof confetti === "function") confetti({ particleCount: 60, spread: 70, origin: { y: 0.6 } });
         document.getElementById("results-title").textContent = "¡Quiz completado!";
         document.getElementById("results-subtitle").textContent = `Acertaste ${state.quizScore} de ${state.quizPool.length}.`;
         document.getElementById("results-score").textContent = `${state.quizScore}/${state.quizPool.length}`;
-        document.getElementById("results-coins").textContent = `+${state.quizScore * 10}`;
+        document.getElementById("results-coins").textContent = `+${state.sessionCoins}`;
         document.getElementById("results-retry-btn").onclick = () => { closeModal("results-modal"); openQuizSetup(); };
         document.getElementById("results-modal").classList.remove("hidden");
         return;
@@ -1328,7 +1337,7 @@ let shopTab = "themes";
       options.forEach(opt => {
         const btn = document.createElement("button");
         btn.className = "quiz-opt-btn w-full py-4 px-5 rounded-3xl glass-card hover:bg-peach-100 border-2 border-peach-200 font-bold text-cocoa-900 text-base shadow-sm transition-all active:scale-[0.98]";
-        btn.textContent = opt.name;
+        btn.textContent = cname(opt);
         btn.dataset.iso2 = opt.iso2;
         btn.onclick = () => selectQuizOption(btn, opt);
         container.appendChild(btn);
@@ -1337,7 +1346,7 @@ let shopTab = "themes";
 
     function selectQuizOption(btn, chosen) {
       if (state.quizLocked) return;
-      state.quizLocked = true;
+      state.quizLocked = true;track(state.quizCurrent,chosen.iso2===state.quizCurrent.iso2);
       if (chosen.iso2 === state.quizCurrent.iso2) {
         btn.className = "quiz-opt-btn w-full py-4 px-5 rounded-3xl bg-emerald-500 border-2 border-emerald-600 font-bold text-white text-base shadow-md scale-[1.02]";
         state.quizScore++;
@@ -1463,7 +1472,7 @@ let shopTab = "themes";
     }
 
     // ==================== GAME 2: MAPA Y ESCRITURA ====================
-    async function startMapType() {
+    async function startMapType() {state.practice=false;state.sessionCoins=0;
       state.streak = 0; updateUI();
       showScreen("maptype");
       state.mapTypePool = shuffle(getFilteredCountries());
@@ -1484,7 +1493,7 @@ let shopTab = "themes";
     function nextMapTypeCountry() {
       const remaining = state.mapTypePool.filter(c => !state.mapTypeFound.has(c.num));
       if (!remaining.length) {
-        showToast("¡Mapa completado!", "🎉");
+        state.mapTypeCurrent=null;best("map",state.mapTypeFound.size,state.mapTypePool.length);finish("map",state.mapTypeFound.size,state.mapTypePool.length);
         return;
       }
       state.mapTypeCurrent = remaining[0];
@@ -1498,7 +1507,8 @@ let shopTab = "themes";
       const inputEl = document.getElementById("maptype-input");
       const val = normalizeText(inputEl.value);
       if (!val) return;
-      const valid = [state.mapTypeCurrent.name, ...(state.mapTypeCurrent.aliases || [])].map(normalizeText);
+      const valid = [cname(state.mapTypeCurrent),state.mapTypeCurrent.name, ...(state.mapTypeCurrent.aliases || [])].map(normalizeText);
+      track(state.mapTypeCurrent,valid.includes(val));
       if (valid.includes(val)) {
         const justFound = state.mapTypeCurrent;
         state.mapTypeFound.add(justFound.num);
@@ -1570,12 +1580,12 @@ let shopTab = "themes";
     document.getElementById("maptype-input").addEventListener("keydown", e => { if (e.key === "Enter") checkMapTypeAnswer(); });
 
     // ==================== GAME 3: ARRASTRA AL MAPA ====================
-    async function startDragMap() {
+    async function startDragMap(practice=false) {state.practice=practice;state.sessionCoins=0;
       state.streak = 0; updateUI();
       showScreen("dragmap");
       state.dragPool = shuffle(getFilteredCountries());
       state.dragFound = new Set();
-      state.dragLives = 3;
+      state.dragLives = practice?Infinity:3;
       state.dragScore = 0;
       updateDragHUD();
       await initMap("dragmap", "dragmap-svg-container", (numId, d, pathEl) => checkDragDrop(numId, pathEl));
@@ -1584,13 +1594,13 @@ let shopTab = "themes";
 
     function updateDragHUD() {
       document.getElementById("drag-found-count").textContent = state.dragScore;
-      document.getElementById("drag-lives").textContent = "❤️".repeat(Math.max(0, state.dragLives)) || "💔";
+      document.getElementById("drag-lives").textContent = state.practice?"∞":("❤️".repeat(Math.max(0,state.dragLives))||"💔");
     }
 
     function nextDragCountry() {
       const remaining = state.dragPool.filter(c => !state.dragFound.has(c.num));
       if (!remaining.length) {
-        showToast("¡Todas las banderas colocadas!", "🎉");
+        state.dragCurrent=null;if(!state.practice)best("drag",state.dragScore,state.dragPool.length);finish("drag",state.dragScore,state.dragPool.length);
         return;
       }
       state.dragCurrent = remaining[0];
@@ -1601,6 +1611,7 @@ let shopTab = "themes";
 
     function checkDragDrop(targetNumId, pathEl) {
       if (!state.dragCurrent || EXCLUDED_NUMS.has(targetNumId)) return;
+      track(state.dragCurrent,targetNumId===state.dragCurrent.num);
       if (targetNumId === state.dragCurrent.num) {
         state.dragFound.add(targetNumId);
         state.dragScore++;
@@ -1612,17 +1623,17 @@ let shopTab = "themes";
         nextDragCountry();
       } else {
         const wrong = COUNTRY_BY_NUM.get(targetNumId);
-        state.dragLives--;
+        if(!state.practice)state.dragLives--;
         breakStreak();
         updateDragHUD();
         d3.select(pathEl).classed("country-wrong", true);
         setTimeout(() => d3.select(pathEl).classed("country-wrong", false), 450);
         document.getElementById("drag-feedback").innerHTML = `<span class="text-rose-500">Ese es ${wrong ? wrong.name : "otro territorio"}.</span>`;
-        if (state.dragLives <= 0) {
+        if (state.dragLives <= 0) {state.dragCurrent=null;best("drag",state.dragScore,state.dragPool.length);
           document.getElementById("results-title").textContent = "Sin vidas";
           document.getElementById("results-subtitle").textContent = `Colocaste ${state.dragScore} banderas.`;
           document.getElementById("results-score").textContent = state.dragScore;
-          document.getElementById("results-coins").textContent = `+${state.dragScore * 25}`;
+          document.getElementById("results-coins").textContent = `+${state.sessionCoins}`;
           document.getElementById("results-retry-btn").onclick = () => { closeModal("results-modal"); startDragMap(); };
           document.getElementById("results-modal").classList.remove("hidden");
         }
@@ -1690,6 +1701,13 @@ let shopTab = "themes";
       });
     })();
 
+    function track(c,ok){const d=L.countries[c.iso2]||{correct:0,wrong:0};d[ok?"correct":"wrong"]++;L.countries[c.iso2]=d;L[ok?"correct":"wrong"]++;if(ok)L.review=L.review.filter(x=>x!==c.iso2);else if(!L.review.includes(c.iso2))L.review.push(c.iso2);persist();}
+    function best(mode,n,total){const k=state.region+":"+mode+":"+total;L.records[k]=Math.max(L.records[k]||0,n);persist();}
+    function review(){if(!L.review.length){showToast(tr("Sin errores pendientes","No mistakes to review"));return;}startQuiz("all",true);}
+    function finish(mode,n,total){document.getElementById("results-title").textContent=tr("¡Mapa completado!","Map completed!");document.getElementById("results-subtitle").textContent="";document.getElementById("results-score").textContent=n+"/"+total;document.getElementById("results-coins").textContent="+"+state.sessionCoins;const p=state.practice;document.getElementById("results-retry-btn").onclick=()=>{closeModal("results-modal");mode==="map"?startMapType():startDragMap(p);};document.getElementById("results-modal").classList.remove("hidden");}
+    function progress(){const mastered=c=>(L.countries[c.iso2]?.correct||0)>=2&&!L.review.includes(c.iso2);const total=L.correct+L.wrong;document.getElementById("progress-data").innerHTML='<div class="grid grid-cols-2 gap-3 mb-4">'+[[tr("Aciertos","Correct"),L.correct],[tr("Precisión","Accuracy"),total?Math.round(100*L.correct/total)+"%":"—"],[tr("Dominados","Mastered"),COUNTRIES.filter(mastered).length+"/"+COUNTRIES.length],[tr("Para repasar","To review"),L.review.length]].map(([k,v])=>'<div class="glass-card rounded-3xl p-4">'+k+'<strong class="block text-2xl">'+v+'</strong></div>').join("")+'</div>'+Object.keys(REGION_LABELS).map(region=>{const pool=region==="all"?COUNTRIES:COUNTRIES.filter(c=>c.region===region),n=pool.filter(mastered).length;return '<div class="glass-card rounded-3xl p-4 mb-2"><strong>'+REGION_LABELS[region]+' '+(n===pool.length?"🏅":"")+'</strong><span class="float-right">'+n+'/'+pool.length+'</span><div class="h-2 bg-sand-200 rounded-full mt-2"><div class="h-2 bg-mango-500 rounded-full" style="width:'+100*n/pool.length+'%"></div></div><p class="text-xs mt-2">'+Object.entries(L.records).filter(([k])=>k.startsWith(region+":")).map(([k,v])=>{const [,m,t]=k.split(":");return ({quiz:tr("Banderas","Flags"),map:tr("Escritura","Typing"),drag:tr("Mapa","Map")}[m])+": "+v+"/"+t;}).join(" · ")+'</p></div>';}).join("")+'<p class="text-xs">'+tr("Insignia: dos aciertos por país y ningún error pendiente. Datos locales.","Badge: two correct answers per country and no outstanding mistakes. Local data.")+'</p>';document.getElementById("progress-modal").classList.remove("hidden");}
+    async function shareScore(){const text=tr("Mi resultado en GeoKuest: ","My GeoKuest score: ")+document.getElementById("results-score").textContent+" https://geokuest.pages.dev/";try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);showToast(tr("Copiado","Copied"));}}catch(e){if(e.name!=="AbortError")window.prompt("Copy",text);}}
+    if(en){document.documentElement.lang="en";document.title="GeoKuest — Free geography games";document.getElementById("lang-link").href="/";document.getElementById("lang-link").textContent="Español";Object.assign(REGION_LABELS,{all:"Worldwide",Europe:"Europe",Americas:"Americas",Africa:"Africa",Oceania:"Oceania"});const d={"Adivina las banderas del":"Guess the flags of the","mundo":"world","banderas del mundo":"world flags","Elige un modo, acumula monedas y desbloquea temas.":"Choose a mode, earn coins and unlock themes.","Todo el mundo":"Worldwide","Europa":"Europe","América":"Americas","África":"Africa","Oceanía":"Oceania","Tienda":"Shop","Temas":"Themes","Fondos":"Backgrounds","Ayudas":"Hints","Quiz de Banderas":"Flag Quiz","Quiz de banderas":"Flag Quiz","Mapa y Escritura":"Map & Typing","Arrastra al Mapa":"Drag to Map","Jugar":"Play","Jugar de nuevo":"Play again","Volver al inicio":"Back home","Puntuación":"Score","Monedas":"Coins","¡Quiz completado!":"Quiz completed!","Sin vidas":"Out of lives","Pista":"Hint","Saltar":"Skip","Inicio":"Home","Reclamar recompensa diaria (+50 🪙)":"Claim daily reward (+50 🪙)"};function translate(n){if(n.nodeType===3){const v=n.nodeValue.trim();if(d[v])n.nodeValue=n.nodeValue.replace(v,d[v]);}else if(n.nodeType===1&&!["SCRIPT","STYLE"].includes(n.tagName)){if(n.dataset.en){if(n.textContent!==n.dataset.en)n.textContent=n.dataset.en;}else Array.from(n.childNodes).forEach(translate);}}translate(document.body);new MutationObserver(ms=>ms.forEach(m=>{if(m.type==="characterData")translate(m.target);else m.addedNodes.forEach(translate);})).observe(document.body,{subtree:true,childList:true,characterData:true});}
     // Init
     updateUI();
     const entry = new URLSearchParams(location.search);
