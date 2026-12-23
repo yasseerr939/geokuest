@@ -466,6 +466,14 @@
           <button data-quiz-size="50" class="py-3.5 rounded-2xl bg-sand-200 hover:bg-mango-500 hover:text-white font-bold text-cocoa-900 transition-colors">50 banderas</button>
           <button data-quiz-size="all" onclick="startQuiz('all')" class="py-3.5 rounded-2xl bg-gradient-to-r from-mango-500 to-mango-600 text-white font-bold shadow-btn-mango hover:scale-[1.02] transition-transform">¡Todas!</button>
         </div>
+        <form id="quiz-custom-form" class="mb-5 text-left" onsubmit="event.preventDefault();const n=document.getElementById('quiz-custom-count');if(n.reportValidity()&&Number.isInteger(n.valueAsNumber)&&n.valueAsNumber>=1&&n.valueAsNumber<=getFilteredCountries().length)startQuiz(n.valueAsNumber);">
+          <label for="quiz-custom-count" class="block text-xs font-bold text-cocoa-800 mb-2">Cantidad personalizada</label>
+          <div class="flex gap-2">
+            <input id="quiz-custom-count" type="number" inputmode="numeric" min="1" step="1" required class="min-w-0 flex-1 rounded-2xl bg-sand-200 text-cocoa-900 px-4 py-3 font-bold" placeholder="Cantidad">
+            <button type="submit" class="rounded-2xl bg-gradient-to-r from-mango-500 to-mango-600 text-white font-bold px-5 py-3 shadow-btn-mango">Jugar</button>
+          </div>
+          <p id="quiz-custom-range" class="text-xs text-cocoa-800 opacity-70 mt-2"></p>
+        </form>
         <button onclick="document.getElementById('quiz-setup-modal').classList.add('hidden')" class="text-xs font-bold text-cocoa-800 opacity-70 hover:opacity-100">Cancelar</button>
       </div>
     </div>
@@ -1208,6 +1216,11 @@ let shopTab = "themes";
     function openQuizSetup() {
       const modal = document.getElementById("quiz-setup-modal");
       const total = getFilteredCountries().length;
+      const custom = document.getElementById("quiz-custom-count");
+      custom.max = String(total);
+      custom.value = "";
+      custom.placeholder = "1–"+total;
+      document.getElementById("quiz-custom-range").textContent = "Entre 1 y "+total+" banderas";
       const used = new Set();
       [10,25,50].forEach((original,i)=>{
         const btn = modal.querySelector('button[data-quiz-size="'+original+'"]');
