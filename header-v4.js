@@ -1,0 +1,2 @@
+
+(()=>{const header=document.getElementById("site-header");if(!header)return;let pending=false;const sync=()=>{header.classList.toggle("is-scrolled",Math.max(window.scrollY,document.documentElement.scrollTop,document.body.scrollTop)>8);pending=false};window.addEventListener("scroll",()=>{if(!pending){pending=true;requestAnimationFrame(sync)}},{passive:true});document.addEventListener("scroll",sync,{capture:true,passive:true});sync();})();
