@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6612344076230304" crossorigin="anonymous"></script>
+  
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GeoKuest</title>
@@ -640,52 +640,16 @@
         <h2 class="font-display font-extrabold text-2xl text-cocoa-900">❓ Preguntas Frecuentes</h2>
         <button onclick="closeModal('faq-modal')" class="w-8 h-8 rounded-full bg-sand-200 font-bold text-cocoa-900">✕</button>
       </div>
-      <div class="space-y-4 text-sm text-cocoa-800">
-        <div class="bg-sand-100 p-4 rounded-2xl border border-peach-200">
-          <h3 class="font-bold text-cocoa-900 mb-1">¿Cómo se consiguen y gastan las monedas?</h3>
-          <p>Ganas <strong>+10 🪙</strong> en Quiz, <strong>+15 🪙</strong> en Mapa y Escritura, y <strong>+25 🪙</strong> en Arrastra al Mapa además de <strong>+5 🪙</strong> extra cada 3 aciertos seguidos y <strong>+50 🪙</strong> diarios. Puedes gastarlas en pistas y en desbloquear temas en la Tienda.</p>
-        </div>
-        <div class="bg-sand-100 p-4 rounded-2xl border border-peach-200">
-          <h3 class="font-bold text-cocoa-900 mb-1">¿GeoKuest es gratis?</h3>
-          <p>Sí. Todos los modos de juego y el contenido educativo son gratuitos. La web puede mostrar publicidad discreta para ayudar a mantener el proyecto.</p>
-        </div>
-        <div class="bg-sand-100 p-4 rounded-2xl border border-peach-200">
-          <h3 class="font-bold text-cocoa-900 mb-1">¿Se guarda mi progreso?</h3>
-          <p>Las monedas, el tema y los datos de juego se guardan localmente en este dispositivo mediante el almacenamiento del navegador. Si cambias de dispositivo o navegador, el progreso puede no transferirse.</p>
-        </div>
-        <div class="bg-sand-100 p-4 rounded-2xl border border-peach-200">
-          <h3 class="font-bold text-cocoa-900 mb-1">¿Por qué no aparece un territorio concreto?</h3>
-          <p>La base de datos de GeoKuest ha sido configurada siguiendo las directrices editoriales del creador de la plataforma, excluyendo dicho territorio de los modos de juego y manteniéndolo inactivo en el mapa.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL: LEGAL Y PRIVACIDAD ==================== -->
+      <div class="space-y-3 text-sm text-cocoa-800"><details class="bg-sand-100 p-4 rounded-2xl border border-peach-200"><summary class="font-bold cursor-pointer">¿Es gratis?</summary><p class="mt-2">Sí. No hay suscripciones ni compras con dinero real.</p></details><details class="bg-sand-100 p-4 rounded-2xl border border-peach-200"><summary class="font-bold cursor-pointer">¿Cómo juego?</summary><p class="mt-2">Elige banderas, escritura o ubicación en el mapa y selecciona una región.</p></details><details class="bg-sand-100 p-4 rounded-2xl border border-peach-200"><summary class="font-bold cursor-pointer">¿Cómo funciona el desafío diario?</summary><p class="mt-2">Diez banderas comunes para todos, sin pistas. Se renueva a las 00:00 UTC. El resultado se guarda en tu navegador.</p></details><details class="bg-sand-100 p-4 rounded-2xl border border-peach-200"><summary class="font-bold cursor-pointer">¿Dónde está mi progreso?</summary><p class="mt-2">En el almacenamiento local del navegador. No hay cuentas ni sincronización entre dispositivos.</p></details><details class="bg-sand-100 p-4 rounded-2xl border border-peach-200"><summary class="font-bold cursor-pointer">¿Para qué sirven las monedas?</summary><p class="mt-2">Son puntos virtuales sin valor monetario, destinados a temas y mejoras del juego.</p></details><details class="bg-sand-100 p-4 rounded-2xl border border-peach-200"><summary class="font-bold cursor-pointer">¿Puedo jugar sin aceptar publicidad?</summary><p class="mt-2">Sí. Actualmente la publicidad está desactivada mientras se configura el consentimiento.</p></details><details class="bg-sand-100 p-4 rounded-2xl border border-peach-200"><summary class="font-bold cursor-pointer">¿Cómo borro mi progreso?</summary><p class="mt-2">Elimina los datos del sitio desde los ajustes de tu navegador. Esta acción no se puede deshacer.</p></details><details class="bg-sand-100 p-4 rounded-2xl border border-peach-200"><summary class="font-bold cursor-pointer">¿Por qué algunas fronteras o banderas difieren?</summary><p class="mt-2">Las representaciones geográficas pueden variar según la fuente y el contexto histórico. No constituyen una declaración de reconocimiento político.</p></details></div></div></div>
+<!-- ==================== MODAL: LEGAL Y PRIVACIDAD ==================== -->
   <div id="legal-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="modal-surface rounded-4xl max-w-lg w-full p-6 shadow-warm-lg animate-pop max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
         <h2 class="font-display font-extrabold text-2xl text-cocoa-900">⚖️ Aviso Legal y Privacidad</h2>
         <button onclick="closeModal('legal-modal')" class="w-8 h-8 rounded-full bg-sand-200 font-bold text-cocoa-900">✕</button>
       </div>
-      <div class="space-y-4 text-xs sm:text-sm text-cocoa-800 leading-relaxed">
-        <div>
-          <h3 class="font-bold text-cocoa-900 mb-1">1. Aviso Legal</h3>
-          <p>GeoKuest es una aplicación web educativa de entretenimiento geográfico. Las banderas se sirven desde FlagCDN y la cartografía mundial procede de World Atlas (TopoJSON / Natural Earth).</p>
-        </div>
-        <div>
-          <h3 class="font-bold text-cocoa-900 mb-1">2. Política de Privacidad</h3>
-          <p>No recopilamos ni enviamos datos de progreso a servidores propios. La información del juego (monedas, temas desbloqueados y fecha de recompensa diaria) se almacena en el <code>localStorage</code> de tu dispositivo.</p>
-        </div>
-        <div>
-          <h3 class="font-bold text-cocoa-900 mb-1">3. Cookies y Publicidad</h3>
-          <p>GeoKuest podrá mostrar publicidad discreta y claramente identificada. Los anuncios reales solo se cargarán tras integrar una red publicitaria y los controles de consentimiento necesarios.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL: RESULTS ==================== -->
+      <div class="space-y-4 text-sm"><p>Consulta nuestras condiciones y políticas actualizadas.</p><a class="btn-plump btn-plump-sand" href="/legal/">Términos, privacidad y cookies →</a></div></div></div>
+<!-- ==================== MODAL: RESULTS ==================== -->
   <div id="results-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-card rounded-4xl p-6 max-w-sm w-full text-center shadow-warm-lg animate-pop border border-peach-200">
       <div class="text-5xl mb-2">🎉</div>
@@ -1679,5 +1643,5 @@ let shopTab = "themes";
     else if (entry.get('game') === 'map') startMapType();
     else if (entry.get('game') === 'drag') startDragMap();
   </script>
-</body>
+<div style="text-align:center;padding:12px;font-size:12px"><a href="/legal/">Términos · Privacidad · Cookies</a> · <a href="/ayuda/">Preguntas frecuentes</a></div></body>
 </html>
