@@ -385,11 +385,19 @@
 
 <link rel="icon" href="/brand-v3.svg" type="image/svg+xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"GeoKuest","url":"https://geokuest.pages.dev/","inLanguage":"es"}</script>
+<style>
+#site-header > .glass-card { background:var(--bg-main); background:color-mix(in srgb,var(--bg-main) 96%,var(--bg-card)); transition:background .28s ease,box-shadow .28s ease,border-color .28s ease; }
+@supports ((backdrop-filter:blur(20px)) or (-webkit-backdrop-filter:blur(20px))) {
+ #site-header.is-scrolled > .glass-card {background:color-mix(in srgb,var(--bg-main) 79%,transparent);backdrop-filter:blur(20px) saturate(135%);-webkit-backdrop-filter:blur(20px) saturate(135%);box-shadow:0 6px 24px var(--shadow-color);}
+}
+#site-header .nav-panel {background:var(--bg-main);}
+@media(prefers-reduced-motion:reduce){#site-header > .glass-card{transition:none}}
+</style>
 </head>
 <body class="flex flex-col antialiased">
 
   <!-- ==================== HEADER ==================== -->
-  <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3 pb-2">
+  <header id="site-header" class="sticky top-0 z-40 px-3 sm:px-6 pt-3 pb-2">
     <div class="max-w-6xl mx-auto glass-card rounded-3xl shadow-warm px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
       <!-- Logo -->
       <button onclick="showScreen('home')" class="flex items-center gap-2.5 group focus:outline-none">
@@ -1672,5 +1680,8 @@ let shopTab = "themes";
     else if (entry.get('game') === 'map') startMapType();
     else if (entry.get('game') === 'drag') startDragMap();
   </script>
+<script>
+(()=>{const header=document.getElementById("site-header");if(!header)return;let pending=false;const sync=()=>{header.classList.toggle("is-scrolled",window.scrollY>16);pending=false};window.addEventListener("scroll",()=>{if(!pending){pending=true;requestAnimationFrame(sync)}},{passive:true});sync();})();
+</script>
 </body>
 </html>
