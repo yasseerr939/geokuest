@@ -461,10 +461,10 @@
         <h2 class="font-display font-extrabold text-2xl text-cocoa-900 mb-1">Quiz de Banderas</h2>
         <p class="text-xs font-medium text-cocoa-800 opacity-80 mb-5">Selecciona cuántas banderas quieres jugar:</p>
         <div class="grid grid-cols-2 gap-3 mb-5">
-          <button onclick="startQuiz(10)" class="py-3.5 rounded-2xl bg-sand-200 hover:bg-mango-500 hover:text-white font-bold text-cocoa-900 transition-colors">10 banderas</button>
-          <button onclick="startQuiz(25)" class="py-3.5 rounded-2xl bg-sand-200 hover:bg-mango-500 hover:text-white font-bold text-cocoa-900 transition-colors">25 banderas</button>
-          <button onclick="startQuiz(50)" class="py-3.5 rounded-2xl bg-sand-200 hover:bg-mango-500 hover:text-white font-bold text-cocoa-900 transition-colors">50 banderas</button>
-          <button onclick="startQuiz('all')" class="py-3.5 rounded-2xl bg-gradient-to-r from-mango-500 to-mango-600 text-white font-bold shadow-btn-mango hover:scale-[1.02] transition-transform">¡Todas!</button>
+          <button data-quiz-size="10" class="py-3.5 rounded-2xl bg-sand-200 hover:bg-mango-500 hover:text-white font-bold text-cocoa-900 transition-colors">10 banderas</button>
+          <button data-quiz-size="25" class="py-3.5 rounded-2xl bg-sand-200 hover:bg-mango-500 hover:text-white font-bold text-cocoa-900 transition-colors">25 banderas</button>
+          <button data-quiz-size="50" class="py-3.5 rounded-2xl bg-sand-200 hover:bg-mango-500 hover:text-white font-bold text-cocoa-900 transition-colors">50 banderas</button>
+          <button data-quiz-size="all" onclick="startQuiz('all')" class="py-3.5 rounded-2xl bg-gradient-to-r from-mango-500 to-mango-600 text-white font-bold shadow-btn-mango hover:scale-[1.02] transition-transform">¡Todas!</button>
         </div>
         <button onclick="document.getElementById('quiz-setup-modal').classList.add('hidden')" class="text-xs font-bold text-cocoa-800 opacity-70 hover:opacity-100">Cancelar</button>
       </div>
@@ -1206,7 +1206,20 @@ let shopTab = "themes";
 
     // ==================== GAME 1: QUIZ ====================
     function openQuizSetup() {
-      document.getElementById("quiz-setup-modal").classList.remove("hidden");
+      const modal = document.getElementById("quiz-setup-modal");
+      const total = getFilteredCountries().length;
+      const used = new Set();
+      [10,25,50].forEach((original,i)=>{
+        const btn = modal.querySelector('button[data-quiz-size="'+original+'"]');
+        const count = Math.max(1,Math.round(total*[0.2,0.5,0.75][i]));
+        btn.classList.toggle("hidden",count>=total||used.has(count));
+        used.add(count);
+        btn.textContent = count+" banderas";
+        btn.onclick = ()=>startQuiz(count);
+      });
+      const all = modal.querySelector('button[data-quiz-size="all"]');
+      all.textContent = "¡Todas! ("+total+")";
+      modal.classList.remove("hidden");
     }
 
     function startQuiz(count,reviewMode=false,daily=false) {state.daily=daily;state.dailyDay=dayKey();state.quizRun=(state.quizRun||0)+1;state.practice=state.reviewMode=reviewMode;state.sessionCoins=0;
