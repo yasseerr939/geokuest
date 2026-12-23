@@ -199,6 +199,13 @@
       --map-land: #3D354A;
     }
 
+    #streak-pill:not([hidden]) { display:flex; }
+    #streak-pill[hidden] { display:none !important; }
+[data-theme="lavender"]{--bg-main:#f8f4ff;--bg-alt:#e9dff7;--bg-deep:#e9dff7;--bg-card:#f8f4ff;--surface-soft:#e9dff7;--border-soft:#c9b5ed;--border-mid:#c9b5ed;--accent-light:#c9b5ed;--accent:#7955a8;--accent-dark:#7955a8;--accent-deep:#302143;--text-main:#302143;--text-muted:#59446f;--shadow-color:#00000018;--shadow-color-strong:#00000030;--btn-shadow:#00000028;--ocean-bg:#e9dff7;--map-land:#c9b5ed;}
+[data-theme="coral"]{--bg-main:#fff5f1;--bg-alt:#f9dcd4;--bg-deep:#f9dcd4;--bg-card:#fff5f1;--surface-soft:#f9dcd4;--border-soft:#f2a5a0;--border-mid:#f2a5a0;--accent-light:#f2a5a0;--accent:#b94b50;--accent-dark:#b94b50;--accent-deep:#442525;--text-main:#442525;--text-muted:#744747;--shadow-color:#00000018;--shadow-color-strong:#00000030;--btn-shadow:#00000028;--ocean-bg:#f9dcd4;--map-land:#f2a5a0;}
+[data-theme="arctic"]{--bg-main:#f1fbff;--bg-alt:#d9edf5;--bg-deep:#d9edf5;--bg-card:#f1fbff;--surface-soft:#d9edf5;--border-soft:#a5dce7;--border-mid:#a5dce7;--accent-light:#a5dce7;--accent:#24748d;--accent-dark:#24748d;--accent-deep:#183744;--text-main:#183744;--text-muted:#395c69;--shadow-color:#00000018;--shadow-color-strong:#00000030;--btn-shadow:#00000028;--ocean-bg:#d9edf5;--map-land:#a5dce7;}
+[data-theme="midnight"]{--bg-main:#20243a;--bg-alt:#2c324d;--bg-deep:#2c324d;--bg-card:#20243a;--surface-soft:#2c324d;--border-soft:#b4c3ff;--border-mid:#b4c3ff;--accent-light:#b4c3ff;--accent:#8c9fea;--accent-dark:#8c9fea;--accent-deep:#f5f6ff;--text-main:#f5f6ff;--text-muted:#d3daf4;--shadow-color:#00000018;--shadow-color-strong:#00000030;--btn-shadow:#00000028;--ocean-bg:#2c324d;--map-land:#b4c3ff;}
+[data-background="dots"] body{background-image:radial-gradient(var(--border-mid) 1px,transparent 1px),linear-gradient(135deg,var(--bg-main),var(--bg-alt));background-size:22px 22px,100% 100%}[data-background="grid"] body{background-image:linear-gradient(var(--border-soft) 1px,transparent 1px),linear-gradient(90deg,var(--border-soft) 1px,transparent 1px),linear-gradient(135deg,var(--bg-main),var(--bg-alt));background-size:32px 32px,32px 32px,100% 100%}[data-background="waves"] body{background-image:repeating-radial-gradient(ellipse at 0% 100%,transparent 0 35px,var(--border-soft) 36px 38px,transparent 39px 65px),linear-gradient(135deg,var(--bg-main),var(--bg-alt))}.shop-preview{height:88px;border-radius:20px;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px;overflow:hidden}.shop-preview span{width:24px;height:24px;border-radius:50%;border:2px solid #ffffff99}.shop-tabs button[aria-pressed="true"]{background:var(--text-main);color:var(--bg-main)}.shop-tabs button{border:1px solid var(--border-soft);border-radius:16px;padding:10px 12px;font-weight:800;font-size:13px}.shop-item{border:2px solid var(--border-soft);background:var(--bg-card);border-radius:24px;padding:14px;display:flex;flex-direction:column;gap:8px}.shop-item button{margin-top:auto}.shop-item button:disabled{opacity:.55;cursor:default}
     body {
       background: linear-gradient(135deg, var(--bg-main) 0%, var(--bg-alt) 100%);
       color: var(--text-main);
@@ -395,7 +402,7 @@
       <!-- Actions -->
       <div class="flex items-center gap-2 sm:gap-2.5">
         <!-- Streak -->
-        <div class="hidden sm:flex items-center gap-1.5 bg-peach-100 border border-peach-200 px-3 py-1.5 rounded-2xl text-sm font-bold text-cocoa-900" title="Racha actual">
+        <div id="streak-pill" hidden class="items-center gap-1.5 bg-peach-100 border border-peach-200 px-3 py-1.5 rounded-2xl text-sm font-bold text-cocoa-900" title="Racha actual">
           <span>🔥</span>
           <span id="header-streak">0</span>
         </div>
@@ -403,7 +410,7 @@
         <!-- Shop Button -->
         <button onclick="openShopModal()" class="flex items-center gap-1.5 bg-sand-200 hover:bg-peach-100 border border-peach-200 px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-bold text-cocoa-900 transition-colors" title="Tienda de temas y mejoras">
           <span>🎨</span>
-          <span class="hidden md:inline">Temas</span>
+          <span class="hidden md:inline">Tienda</span>
         </button>
 
         <!-- Coins (opens daily reward / shop) -->
@@ -647,7 +654,7 @@
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
       <p>© 2026 <strong>GeoKuest</strong> — Aprende geografía jugando.</p>
       <div class="flex items-center gap-4">
-        <button onclick="openShopModal()" class="hover:text-mango-600 transition-colors">Tienda de Temas</button>
+        <button onclick="openShopModal()" class="hover:text-mango-600 transition-colors">Tienda</button>
         <button onclick="openFaqModal()" class="hover:text-mango-600 transition-colors">Q&A / Ayuda</button>
         <button onclick="openLegalModal()" class="hover:text-mango-600 transition-colors">Legal y Privacidad</button>
       </div>
@@ -656,20 +663,19 @@
 
   <!-- ==================== MODAL: TIENDA DE TEMAS Y MEJORAS ==================== -->
   <div id="shop-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="modal-surface rounded-4xl max-w-2xl w-full p-6 shadow-warm-lg animate-pop max-h-[90vh] overflow-y-auto">
+    <div class="modal-surface rounded-4xl max-w-3xl w-full p-6 shadow-warm-lg animate-pop max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
         <div>
           <h2 class="font-display font-extrabold text-2xl text-cocoa-900">Tienda GeoKuest</h2>
-          <p class="text-xs text-cocoa-800 opacity-80">Gasta tus monedas en mejoras útiles y temas visuales.</p>
+          <p class="text-xs text-cocoa-800 opacity-80">Personaliza tu aventura.</p>
         </div>
         <button onclick="closeModal('shop-modal')" class="w-8 h-8 rounded-full bg-sand-200 font-bold text-cocoa-900">✕</button>
       </div>
 
-      <h3 class="font-display font-bold text-sm uppercase tracking-wider text-mango-600 mb-2.5">⚡ Potenciadores y Comodines</h3>
-      <div id="shop-powerups-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6"></div>
-
-      <h3 class="font-display font-bold text-sm uppercase tracking-wider text-mango-600 mb-2.5">🎨 Temas Visuales</h3>
-      <div id="shop-themes-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-2"></div>
+      <div class="flex justify-between items-center bg-sand-200 rounded-3xl p-4 mb-4"><span class="font-bold">Tus monedas</span><strong id="shop-balance" class="text-xl"></strong></div>
+      <div class="shop-tabs flex flex-wrap gap-2 mb-4" aria-label="Categorías de tienda"><button data-shop="themes" onclick="openShopModal('themes')">🎨 Temas</button><button data-shop="backgrounds" onclick="openShopModal('backgrounds')">▧ Fondos</button><button data-shop="powerups" onclick="openShopModal('powerups')">💡 Ayudas</button></div>
+      <div id="shop-catalog" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      <p class="text-xs text-cocoa-800 mt-4">Monedas virtuales ganadas jugando. Sin dinero real.</p>
     </div>
   </div>
 
@@ -981,11 +987,13 @@
       { id: "night", name: "Noche del Desierto", price: 500, colors: ["#FF9F1C", "#433754", "#18141F"] },
     ];
 
+    const BACKGROUNDS = [{id:"plain",name:"Liso",price:0,pattern:"linear-gradient(135deg,#fff8ee,#ffdfab)"},{id:"dots",name:"Constelación",price:120,pattern:"radial-gradient(#b68a50 1px,transparent 1px) 0 0/14px 14px,#fff8ee"},{id:"grid",name:"Atlas",price:180,pattern:"linear-gradient(#b5d1d8 1px,transparent 1px) 0 0/18px 18px,linear-gradient(90deg,#b5d1d8 1px,transparent 1px) 0 0/18px 18px,#eff8fc"},{id:"waves",name:"Ondas",price:240,pattern:"repeating-radial-gradient(ellipse at 0% 100%,#e0efe0 0 12px,#86b884 13px 15px,#e0efe0 16px 25px)"}];
+    THEMES.push(...[{"id":"lavender","name":"Lavanda","price":250,"colors":["#7955a8","#c9b5ed","#f8f4ff"]},{"id":"coral","name":"Arrecife Coral","price":350,"colors":["#b94b50","#f2a5a0","#fff5f1"]},{"id":"arctic","name":"Glaciar Ártico","price":450,"colors":["#24748d","#a5dce7","#f1fbff"]},{"id":"midnight","name":"Medianoche","price":650,"colors":["#8c9fea","#b4c3ff","#20243a"]}]);
     // Useful In-Game Power-Ups Catalog
     const POWERUPS = [
-      { id: "fifty", name: "Comodín 50/50", desc: "Elimina 2 opciones erróneas en el Quiz sin gastar monedas en partida.", price: 60, icon: "💡", qty: 3 },
+      { id: "fifty", name: "Comodín 50/50", desc: "Elimina 2 opciones erróneas en el Quiz sin gastar monedas en partida.", price: 45, icon: "💡", qty: 3 },
       { id: "shield", name: "Escudo de Racha", desc: "Protege tu racha automáticamente si fallas una respuesta.", price: 80, icon: "🛡️", qty: 2 },
-      { id: "doubleCoins", name: "Doble Monedas (x2)", desc: "Duplica las monedas ganadas durante tus próximos 10 aciertos.", price: 120, icon: "✨", qty: 10 },
+      { id: "doubleCoins", name: "Doble Monedas (x2)", desc: "Duplica las monedas ganadas durante tus próximos 10 aciertos.", price: 260, icon: "✨", qty: 10 },
       { id: "hints", name: "Paquete de Pistas (+5)", desc: "5 pistas gratis para Letra o Ubicar en Mapa y Arrastra al Mapa.", price: 100, icon: "📍", qty: 5 },
     ];
 
@@ -996,6 +1004,8 @@
       theme: "default",
       unlockedThemes: ["default"],
       lastDaily: 0,
+      background: "plain",
+      unlockedBackgrounds: ["plain"],
       inventory: { fifty: 0, shield: 0, doubleCoins: 0, hints: 0 },
     };
 
@@ -1129,6 +1139,7 @@
       document.getElementById("header-streak").textContent = state.streak;
       document.getElementById("home-country-total").textContent = COUNTRIES.length;
 
+      document.documentElement.setAttribute("data-background", saved.background || "plain");
       // Apply Theme
       if (saved.theme === "default") document.documentElement.removeAttribute("data-theme");
       else document.documentElement.setAttribute("data-theme", saved.theme);
@@ -1197,6 +1208,8 @@
 
     // Navigation & Modals
     function showScreen(name) {
+      document.getElementById("streak-pill").hidden = name === "home";
+      if (name === "home") { state.streak = 0; updateUI(); }
       ["home", "quiz", "maptype", "dragmap"].forEach(id => {
         const el = document.getElementById(`screen-${id}`);
         el.classList.add("hidden");
@@ -1211,46 +1224,27 @@
     function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
 function openFaqModal() { document.getElementById("faq-modal").classList.remove("hidden"); }
     function openLegalModal() { document.getElementById("legal-modal").classList.remove("hidden"); }
-function openShopModal() {
-      const pGrid = document.getElementById("shop-powerups-grid");
-      pGrid.innerHTML = "";
-      POWERUPS.forEach(p => {
-        const owned = saved.inventory[p.id] || 0;
-        const card = document.createElement("div");
-        card.className = "p-4 rounded-3xl border-2 border-peach-200 bg-sand-100 flex flex-col justify-between";
-        card.innerHTML = `
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <span class="text-2xl">${p.icon}</span>
-              <span class="text-[11px] font-extrabold bg-peach-100 text-cocoa-900 px-2.5 py-0.5 rounded-full">Tienes: ${owned}</span>
-            </div>
-            <h4 class="font-bold text-sm text-cocoa-900">${p.name}</h4>
-            <p class="text-[11px] text-cocoa-800 opacity-80 mt-0.5 mb-3">${p.desc}</p>
-          </div>
-          <button onclick="buyPowerup('${p.id}')" class="btn-plump btn-plump-amber w-full">Comprar (${p.price} 🪙)</button>
-        `;
-        pGrid.appendChild(card);
-      });
-
-      const grid = document.getElementById("shop-themes-grid");
-      grid.innerHTML = "";
-      THEMES.forEach(t => {
-        const unlocked = saved.unlockedThemes.includes(t.id);
-        const active = saved.theme === t.id;
-        const card = document.createElement("div");
-        card.className = `p-4 rounded-3xl border-2 transition-all ${active ? "border-mango-500 bg-peach-100/60" : "border-peach-200 bg-sand-100"}`;
-        card.innerHTML = `
-          <div class="flex items-center gap-1.5 mb-2">
-            ${t.colors.map(c => `<span class="w-5 h-5 rounded-full border border-white shadow-sm" style="background:${c}"></span>`).join("")}
-          </div>
-          <h3 class="font-bold text-sm text-cocoa-900 mb-3">${t.name}</h3>
-          <button onclick="selectOrBuyTheme('${t.id}')" class="btn-plump w-full ${active ? "btn-plump-emerald" : unlocked ? "btn-plump-sand" : "btn-plump-amber"}">
-            ${active ? "Activo ✓" : unlocked ? "Aplicar" : `Comprar (${t.price} 🪙)`}
-          </button>
-        `;
-        grid.appendChild(card);
-      });
+let shopTab = "themes";
+    function openShopModal(tab = shopTab) {
+      shopTab = tab;
+      document.getElementById("shop-balance").textContent = saved.coins + " 🪙";
+      document.querySelectorAll("[data-shop]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.shop===tab)));
+      const grid=document.getElementById("shop-catalog");
+      const items=tab==="themes"?THEMES:tab==="backgrounds"?BACKGROUNDS:POWERUPS;
+      grid.innerHTML=items.map(t=>{
+        const cosmetic=tab!=="powerups";
+        const owned=tab==="themes"?saved.unlockedThemes.includes(t.id):tab==="backgrounds"?saved.unlockedBackgrounds.includes(t.id):false;
+        const active=tab==="themes"?saved.theme===t.id:tab==="backgrounds"?saved.background===t.id:false;
+        const action=tab==="themes"?"selectOrBuyTheme":tab==="backgrounds"?"selectOrBuyBackground":"buyPowerup";
+        const preview=tab==="themes"?'<div class="shop-preview" style="background:linear-gradient(135deg,'+t.colors[2]+','+t.colors[1]+')">'+t.colors.map(c=>'<span style="background:'+c+'"></span>').join("")+'</div>':tab==="backgrounds"?'<div class="shop-preview" style="background:'+t.pattern+'"></div>':'<div class="shop-preview bg-sand-200 text-4xl">'+t.icon+'</div>';
+        return '<article class="shop-item">'+preview+'<h3 class="font-display font-extrabold text-lg">'+t.name+'</h3><p class="text-xs text-cocoa-800">'+(cosmetic?(owned?"En tu colección":"Desbloqueo permanente"):t.desc+" · Tienes "+(saved.inventory[t.id]||0))+'</p><button '+(active||(!owned&&saved.coins<t.price)?"disabled ":"")+'onclick="'+action+'(\''+t.id+'\')" class="btn-plump btn-plump-amber w-full">'+(active?"Equipado ✓":owned?"Equipar":(saved.coins<t.price?"Faltan "+(t.price-saved.coins)+" 🪙":t.price+" 🪙 · "+(cosmetic?"Desbloquear":"Comprar")))+'</button></article>';
+      }).join("");
       document.getElementById("shop-modal").classList.remove("hidden");
+    }
+    function selectOrBuyBackground(id){
+      const item=BACKGROUNDS.find(x=>x.id===id);if(!item)return;
+      if(!saved.unlockedBackgrounds.includes(id)){if(!spendCoins(item.price))return;saved.unlockedBackgrounds.push(id);}
+      saved.background=id;persist();updateUI();openShopModal();showToast("Fondo aplicado","🎨");
     }
 
     function buyPowerup(id) {
@@ -1298,6 +1292,7 @@ function openShopModal() {
       closeModal("quiz-setup-modal");
       const filtered = shuffle(getFilteredCountries());
       state.quizPool = count === "all" ? filtered : filtered.slice(0, Math.min(count, filtered.length));
+      state.streak = 0; updateUI();
       state.quizRound = 0;
       state.quizScore = 0;
       document.getElementById("quiz-score").textContent = "0";
@@ -1469,6 +1464,7 @@ function openShopModal() {
 
     // ==================== GAME 2: MAPA Y ESCRITURA ====================
     async function startMapType() {
+      state.streak = 0; updateUI();
       showScreen("maptype");
       state.mapTypePool = shuffle(getFilteredCountries());
       state.mapTypeFound = new Set();
@@ -1575,6 +1571,7 @@ function openShopModal() {
 
     // ==================== GAME 3: ARRASTRA AL MAPA ====================
     async function startDragMap() {
+      state.streak = 0; updateUI();
       showScreen("dragmap");
       state.dragPool = shuffle(getFilteredCountries());
       state.dragFound = new Set();
