@@ -4,7 +4,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6612344076230304" crossorigin="anonymous"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Práctica — GeoKuest</title>
+  <title>GeoKuest</title>
 <meta name="description" content="Aprende geografía jugando gratis: quiz de banderas, países en el mapa y retos por continentes.">
 <link rel="canonical" href="https://geokuest.pages.dev/practica/">
 
@@ -397,7 +397,7 @@
       
       <!-- Actions -->
       <div class="flex items-center gap-2 sm:gap-2.5">
-        <details id="main-menu" class="nav-menu"><summary aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="hidden sm:inline" data-en="Menu">Menú</span></summary><div class="nav-panel"><a href="/" data-page="" data-en="Home">Inicio</a><a href="/progreso/" data-page="progreso" data-en="My progress">Mi progreso</a><a href="/practica/" data-page="practica" data-en="Practice">Práctica</a><a href="/tienda/" data-page="tienda" data-en="Shop">Tienda</a><a href="/ajustes/" data-page="ajustes" data-en="Settings">Ajustes</a><a href="/ayuda/" data-page="ayuda" data-en="Help">Ayuda</a><a id="lang-link" href="/en/">English</a></div></details>
+        <details id="main-menu" class="nav-menu"><summary aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="hidden sm:inline" data-en="Menu">Menú</span></summary><div class="nav-panel"><a href="/" data-page="" data-en="Home">Inicio</a><a href="/progreso/" data-page="progreso" data-en="My progress">Mi progreso</a><a href="/practica/" data-page="practica" data-en="Practice">Práctica</a><a href="/tienda/" data-page="tienda" data-en="Shop">Tienda</a><a href="/ajustes/" data-page="ajustes" data-en="Settings">Ajustes</a><a href="/ayuda/" data-page="ayuda" data-en="Help">Ayuda</a><a href="/desafio/">Desafío diario</a></div></details>
         <!-- Streak -->
         <div id="streak-pill" hidden class="items-center gap-1.5 bg-peach-100 border border-peach-200 px-3 py-1.5 rounded-2xl text-sm font-bold text-cocoa-900" title="Racha actual">
           <span>🔥</span>
@@ -432,7 +432,7 @@
         </p>
       </div>
 
-      <!-- Daily Reward Pill -->
+      <button id="daily-challenge" onclick="location.href='/desafio/'" class="glass-card rounded-3xl p-4 mb-5 w-full max-w-5xl text-left flex items-center justify-between gap-3"><span><strong class="block text-lg">Desafío diario</strong><span id="challenge-status" class="text-sm">10 banderas · Un reto nuevo cada día</span></span><span class="btn-plump btn-plump-amber">Jugar →</span></button><!-- Daily Reward Pill -->
       <button id="daily-reward-btn" onclick="claimDailyReward()" class="mb-5 flex items-center gap-2.5 bg-gradient-to-r from-amber-400 to-mango-500 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-btn-mango hover:scale-105 transition-transform">
         <span>🎁</span>
         <span id="daily-reward-text">Reclamar recompensa diaria (+50 🪙)</span>
@@ -977,7 +977,7 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (e) {}
     }
 
-    const L=saved.learning; const en=new URLSearchParams(location.search).get("lang")==="en"||location.pathname.startsWith("/en/"); const tr=(a,b)=>en?b:a; const cname=c=>en?new Intl.DisplayNames(["en"],{type:"region"}).of(c.iso2.toUpperCase()):c.name;
+    const L=saved.learning; const en=false; const tr=(a,b)=>en?b:a; const cname=c=>en?new Intl.DisplayNames(["en"],{type:"region"}).of(c.iso2.toUpperCase()):c.name;
     const state = { practice:false,reviewMode:false,screen:"home",sessionCoins:0,
       streak: 0,
       region: "all",
@@ -1165,7 +1165,7 @@
     }
 
     // Navigation & Modals
-    function showScreen(name) { if(name==="home"&&["tienda","progreso","practica","ajustes","ayuda"].includes(currentPage)){location.href=pageUrl("");return;}document.querySelectorAll(".standalone-panel,.standalone-content").forEach(el=>el.classList.add("hidden"));state.screen=name;if(name==="home"){state.practice=false;state.reviewMode=false;}
+    function showScreen(name) { if(name==="home"&&["tienda","progreso","practica","ajustes","ayuda","desafio"].includes(currentPage)){location.href=pageUrl("");return;}document.querySelectorAll(".standalone-panel,.standalone-content").forEach(el=>el.classList.add("hidden"));state.screen=name;if(name==="home"){state.practice=false;state.reviewMode=false;}
       document.getElementById("streak-pill").hidden = name === "home";
       if (name === "home") { state.streak = 0; updateUI(); }
       ["home", "quiz", "maptype", "dragmap"].forEach(id => {
@@ -1246,9 +1246,9 @@ let shopTab = "themes";
       document.getElementById("quiz-setup-modal").classList.remove("hidden");
     }
 
-    function startQuiz(count,reviewMode=false) {state.practice=state.reviewMode=reviewMode;state.sessionCoins=0;
+    function startQuiz(count,reviewMode=false,daily=false) {state.daily=daily;state.dailyDay=dayKey();state.quizRun=(state.quizRun||0)+1;state.practice=state.reviewMode=reviewMode;state.sessionCoins=0;
       closeModal("quiz-setup-modal");
-      const filtered = shuffle(reviewMode?COUNTRIES.filter(c=>L.review.includes(c.iso2)):getFilteredCountries());
+      const filtered = daily?dailyPool(state.dailyDay):shuffle(reviewMode?COUNTRIES.filter(c=>L.review.includes(c.iso2)):getFilteredCountries());
       state.quizPool = count === "all" ? filtered : filtered.slice(0, Math.min(count, filtered.length));
       state.streak = 0; updateUI();
       state.quizRound = 0;
@@ -1262,13 +1262,13 @@ let shopTab = "themes";
 
     function nextQuizQuestion() {
       if(state.screen!=="quiz")return;
-      if (state.quizRound >= state.quizPool.length) {if(!state.reviewMode)best("quiz",state.quizScore,state.quizPool.length);
+      if (state.quizRound >= state.quizPool.length) {if(state.daily){saved.dailyChallenge={day:state.dailyDay,score:state.quizScore};persist();refreshChallenge();}else if(!state.reviewMode)best("quiz",state.quizScore,state.quizPool.length);
         if (typeof confetti === "function") confetti({ particleCount: 60, spread: 70, origin: { y: 0.6 } });
-        document.getElementById("results-title").textContent = "¡Quiz completado!";
+        document.getElementById("results-title").textContent = state.daily?"¡Desafío diario completado!":"¡Quiz completado!";
         document.getElementById("results-subtitle").textContent = `Acertaste ${state.quizScore} de ${state.quizPool.length}.`;
         document.getElementById("results-score").textContent = `${state.quizScore}/${state.quizPool.length}`;
         document.getElementById("results-coins").textContent = `+${state.sessionCoins}`;
-        document.getElementById("results-retry-btn").onclick = () => { closeModal("results-modal"); openQuizSetup(); };
+        document.getElementById("results-retry-btn").onclick = () => { closeModal("results-modal"); if(state.daily)location.href="/desafio/";else openQuizSetup(); };
         document.getElementById("results-modal").classList.remove("hidden");
         return;
       }
@@ -1301,9 +1301,9 @@ let shopTab = "themes";
         btn.className = "quiz-opt-btn w-full py-4 px-5 rounded-3xl bg-emerald-500 border-2 border-emerald-600 font-bold text-white text-base shadow-md scale-[1.02]";
         state.quizScore++;
         state.streak++;
-        const earned = addCoins(10);
+        const earned = state.daily?0:addCoins(10);
         document.getElementById("quiz-score").textContent = state.quizScore;
-        document.getElementById("quiz-feedback").innerHTML = `<span class="text-emerald-500">¡Correcto! +${earned} 🪙</span>`;
+        document.getElementById("quiz-feedback").innerHTML = `<span class="text-emerald-500">¡Correcto! ${state.daily?"":"+"+earned+" 🪙"}</span>`;
       } else {
         btn.className = "quiz-opt-btn w-full py-4 px-5 rounded-3xl bg-rose-500 border-2 border-rose-600 font-bold text-white text-base shadow-md animate-shake";
         breakStreak();
@@ -1314,10 +1314,10 @@ let shopTab = "themes";
         });
         document.getElementById("quiz-feedback").innerHTML = `<span class="text-rose-500">Era ${cname(state.quizCurrent)}</span>`;
       }
-      setTimeout(nextQuizQuestion, 950);
+      const run=state.quizRun;setTimeout(()=>{if(state.quizRun===run)nextQuizQuestion();},950);
     }
 
-    function useQuizHint() {
+    function useQuizHint() {if(state.daily){showToast("El desafío diario no permite pistas.");return;}
       if (state.quizLocked) return;
       if (saved.inventory.fifty > 0) {
         saved.inventory.fifty--;
@@ -1664,10 +1664,15 @@ let shopTab = "themes";
     function pageUrl(p){return (en?"/en/":"/")+(p?p+"/":"");}
     const currentPage=location.pathname.replace(/^\/en(?=\/)/,"").split("/").filter(Boolean)[0]||"";
     document.querySelectorAll("[data-page]").forEach(a=>a.href=pageUrl(a.dataset.page));
-    function mountPage(){const ids={tienda:"shop-modal",progreso:"progress-modal",ayuda:"faq-modal"};if(ids[currentPage]){const el=document.getElementById(ids[currentPage]);document.getElementById("screen-home").classList.add("hidden");el.classList.add("standalone-panel");document.querySelector("main").append(el);const close=el.querySelector('button[onclick^="closeModal"]');if(close){close.textContent="←";close.onclick=()=>location.href=pageUrl("");}if(currentPage==="tienda")openShopModal();if(currentPage==="progreso")progress();if(currentPage==="ayuda")openFaqModal();}else if(["practica","ajustes"].includes(currentPage)){document.getElementById("screen-home").classList.add("hidden");const el=document.createElement("section");el.className="standalone-content glass-card rounded-4xl";el.innerHTML=currentPage==="practica"?'<h1>'+tr("Práctica","Practice")+'</h1><p>'+tr("Aprende a tu ritmo.","Learn at your own pace.")+'</p><button class="btn-plump btn-plump-amber" onclick="review()">'+tr("Repasar errores","Review mistakes")+' ('+L.review.length+')</button><button class="btn-plump btn-plump-sand" onclick="startDragMap(true)">'+tr("Mapa sin vidas","Unlimited map practice")+'</button>':'<h1>'+tr("Ajustes","Settings")+'</h1><p>'+tr("Idioma","Language")+'</p><a class="btn-plump btn-plump-sand" href="/ajustes/">Español</a><a class="btn-plump btn-plump-sand" href="/en/ajustes/">English</a><p>'+tr("Personalización","Customization")+'</p><a class="btn-plump btn-plump-amber" href="'+pageUrl("tienda")+'">'+tr("Temas y mapas","Themes and maps")+'</a>';document.querySelector("main").append(el);}}
+    function mountPage(){const ids={tienda:"shop-modal",progreso:"progress-modal",ayuda:"faq-modal"};if(ids[currentPage]){const el=document.getElementById(ids[currentPage]);document.getElementById("screen-home").classList.add("hidden");el.classList.add("standalone-panel");document.querySelector("main").append(el);const close=el.querySelector('button[onclick^="closeModal"]');if(close){close.textContent="←";close.onclick=()=>location.href=pageUrl("");}if(currentPage==="tienda")openShopModal();if(currentPage==="progreso")progress();if(currentPage==="ayuda")openFaqModal();}else if(["practica","ajustes"].includes(currentPage)){document.getElementById("screen-home").classList.add("hidden");const el=document.createElement("section");el.className="standalone-content glass-card rounded-4xl";el.innerHTML=currentPage==="practica"?'<h1>'+tr("Práctica","Practice")+'</h1><p>'+tr("Aprende a tu ritmo.","Learn at your own pace.")+'</p><button class="btn-plump btn-plump-amber" onclick="review()">'+tr("Repasar errores","Review mistakes")+' ('+L.review.length+')</button><button class="btn-plump btn-plump-sand" onclick="startDragMap(true)">'+tr("Mapa sin vidas","Unlimited map practice")+'</button>':'<h1>'+tr("Ajustes","Settings")+'</h1><p>'+tr("Personalización","Customization")+'</p><a class="btn-plump btn-plump-amber" href="'+pageUrl("tienda")+'">'+tr("Temas y mapas","Themes and maps")+'</a>';document.querySelector("main").append(el);}}
+    function dayKey(){return new Date().toISOString().slice(0,10);}
+    function dailyPool(day){let seed=2166136261;for(const ch of day)seed=Math.imul(seed^ch.charCodeAt(0),16777619)>>>0;const pool=[...COUNTRIES].sort((a,b)=>a.iso2<b.iso2?-1:a.iso2>b.iso2?1:0);for(let i=pool.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=seed%(i+1);[pool[i],pool[j]]=[pool[j],pool[i]];}return pool.slice(0,10);}
+    function refreshChallenge(){const d=saved.dailyChallenge;document.getElementById("challenge-status").textContent=d?.day===dayKey()?"Completado hoy · "+d.score+"/10":"10 banderas · Un reto nuevo cada día";}
+    function startDaily(){if(saved.dailyChallenge?.day===dayKey()){showToast("Ya completaste el reto de hoy.");return;}state.region="all";startQuiz(10,false,true);}
+    function mountDaily(){if(currentPage!=="desafio")return;document.getElementById("screen-home").classList.add("hidden");const el=document.createElement("section");el.className="standalone-content glass-card rounded-4xl";const done=saved.dailyChallenge?.day===dayKey();el.innerHTML='<h1>Desafío diario</h1><p>10 banderas iguales para todos. Sin pistas. Nuevo reto a las 00:00 UTC.</p>'+(done?'<strong>Tu resultado de hoy: '+saved.dailyChallenge.score+'/10</strong><p>Vuelve mañana.</p>':'<button class="btn-plump btn-plump-amber" onclick="startDaily()">Empezar desafío →</button>')+'<a href="/">Volver al inicio</a>';document.querySelector("main").append(el);}
     // Init
     updateUI();
-    mountPage();
+    mountPage();refreshChallenge();mountDaily();
     const entry = new URLSearchParams(location.search);
     if (Object.keys(REGION_LABELS).includes(entry.get('region'))) setRegion(entry.get('region'));
     if (entry.get('game') === 'quiz') openQuizSetup();
