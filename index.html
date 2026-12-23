@@ -223,7 +223,7 @@
       background: linear-gradient(135deg, var(--bg-main) 0%, var(--bg-alt) 100%);
       color: var(--text-main);
       min-height: 100vh;
-      overflow-x: hidden;
+      overflow-x: clip;
       -webkit-tap-highlight-color: transparent;
       transition: background 0.35s ease, color 0.35s ease;
     }
@@ -386,9 +386,10 @@
 <link rel="icon" href="/brand-v3.svg" type="image/svg+xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"GeoKuest","url":"https://geokuest.pages.dev/","inLanguage":"es"}</script>
 <style>
+#site-header {position:sticky;top:0;z-index:40;flex-shrink:0;} 
 #site-header > .glass-card { background:var(--bg-main); background:color-mix(in srgb,var(--bg-main) 96%,var(--bg-card)); transition:background .28s ease,box-shadow .28s ease,border-color .28s ease; }
 @supports ((backdrop-filter:blur(20px)) or (-webkit-backdrop-filter:blur(20px))) {
- #site-header.is-scrolled > .glass-card {background:color-mix(in srgb,var(--bg-main) 79%,transparent);backdrop-filter:blur(20px) saturate(135%);-webkit-backdrop-filter:blur(20px) saturate(135%);box-shadow:0 6px 24px var(--shadow-color);}
+ #site-header.is-scrolled > .glass-card {background:color-mix(in srgb,var(--bg-main) 60%,transparent);backdrop-filter:blur(16px) saturate(135%);-webkit-backdrop-filter:blur(16px) saturate(135%);box-shadow:0 6px 24px var(--shadow-color);}
 }
 #site-header .nav-panel {background:var(--bg-main);}
 @media(prefers-reduced-motion:reduce){#site-header > .glass-card{transition:none}}
@@ -1681,7 +1682,7 @@ let shopTab = "themes";
     else if (entry.get('game') === 'drag') startDragMap();
   </script>
 <script>
-(()=>{const header=document.getElementById("site-header");if(!header)return;let pending=false;const sync=()=>{header.classList.toggle("is-scrolled",window.scrollY>16);pending=false};window.addEventListener("scroll",()=>{if(!pending){pending=true;requestAnimationFrame(sync)}},{passive:true});sync();})();
+(()=>{const header=document.getElementById("site-header");if(!header)return;let pending=false;const sync=()=>{header.classList.toggle("is-scrolled",Math.max(window.scrollY,document.documentElement.scrollTop,document.body.scrollTop)>8);pending=false};window.addEventListener("scroll",()=>{if(!pending){pending=true;requestAnimationFrame(sync)}},{passive:true});document.addEventListener("scroll",sync,{capture:true,passive:true});sync();})();
 </script>
 </body>
 </html>
