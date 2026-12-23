@@ -4,7 +4,9 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6612344076230304" crossorigin="anonymous"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>GeoKuest — Adivina Banderas del Mundo</title>
+  <title>GeoKuest — Juegos de geografía y banderas gratis</title>
+<meta name="description" content="Aprende geografía jugando gratis: quiz de banderas, países en el mapa y retos por continentes.">
+<link rel="canonical" href="https://geokuest.pages.dev/">
 
   <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -629,7 +631,8 @@
   </main>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer class="mt-auto px-4 py-5 text-center text-xs font-semibold text-cocoa-800 opacity-80">
+  <nav aria-label="Juegos y continentes" class="max-w-5xl mx-auto flex flex-wrap justify-center gap-3 px-4 py-4 text-sm font-bold"><a href="/">Inicio</a><a class="hover:text-mango-600 underline" href="/banderas">Juego de banderas del mundo</a><a class="hover:text-mango-600 underline" href="/mapas">Adivina el país en el mapa</a><a class="hover:text-mango-600 underline" href="/arrastrar-banderas">Banderas interactivas</a><a class="hover:text-mango-600 underline" href="/europa">Geografía de Europa</a><a class="hover:text-mango-600 underline" href="/africa">Geografía de África</a><a class="hover:text-mango-600 underline" href="/asia">Geografía de Asia</a><a class="hover:text-mango-600 underline" href="/america">Geografía de América</a><a class="hover:text-mango-600 underline" href="/oceania">Geografía de Oceanía</a></nav>
+<footer class="mt-auto px-4 py-5 text-center text-xs font-semibold text-cocoa-800 opacity-80">
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
       <p>© 2026 <strong>GeoKuest</strong> — Aprende geografía jugando.</p>
       <div class="flex items-center gap-4">
@@ -1676,6 +1679,11 @@ function openShopModal() {
 
     // Init
     updateUI();
+    const entry = new URLSearchParams(location.search);
+    if (Object.keys(REGION_LABELS).includes(entry.get('region'))) setRegion(entry.get('region'));
+    if (entry.get('game') === 'quiz') openQuizSetup();
+    else if (entry.get('game') === 'map') startMapType();
+    else if (entry.get('game') === 'drag') startDragMap();
   </script>
 </body>
 </html>
