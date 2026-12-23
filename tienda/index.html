@@ -605,10 +605,8 @@
 <footer class="mt-auto px-4 py-5 text-center text-xs font-semibold text-cocoa-800 opacity-80">
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
       <p>© 2026 <strong>GeoKuest</strong> — Aprende geografía jugando.</p>
-      <div class="flex items-center gap-4">
-        <button onclick="openShopModal()" class="hover:text-mango-600 transition-colors">Tienda</button>
-        <button onclick="openFaqModal()" class="hover:text-mango-600 transition-colors">Q&A / Ayuda</button>
-        <button onclick="openLegalModal()" class="hover:text-mango-600 transition-colors">Legal y Privacidad</button>
+      <div class="flex flex-wrap justify-center items-center gap-4">
+        <a href="/tienda/">Tienda</a><a href="/ayuda/">Preguntas frecuentes</a><a href="/legal/#terminos">Términos</a><a href="/legal/#privacidad">Privacidad y cookies</a>
       </div>
     </div>
   </footer>
@@ -963,6 +961,7 @@
     };
     const flagImageSources = (iso2) => {
       const code = String(iso2 || "").trim().toLowerCase();
+      if(code==="af")return ["https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_the_Taliban.svg"];
       // Tres fuentes independientes: PNG y dos CDNs de SVG.
       return [
         `https://flagcdn.com/w320/${code}.png`,
@@ -1643,5 +1642,5 @@ let shopTab = "themes";
     else if (entry.get('game') === 'map') startMapType();
     else if (entry.get('game') === 'drag') startDragMap();
   </script>
-<div style="text-align:center;padding:12px;font-size:12px"><a href="/legal/">Términos · Privacidad · Cookies</a> · <a href="/ayuda/">Preguntas frecuentes</a></div></body>
+</body>
 </html>
