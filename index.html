@@ -3,7 +3,7 @@
 <head>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6612344076230304" crossorigin="anonymous"></script>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GeoKuest — Juegos de geografía y banderas gratis</title>
 <meta name="description" content="Aprende geografía jugando gratis: quiz de banderas, países en el mapa y retos por continentes.">
 <link rel="canonical" href="https://geokuest.pages.dev/">
@@ -61,11 +61,10 @@
   </script>
 
   <!-- D3.js v7 & TopoJSON Client v3 -->
-  <script src="https://d3js.org/d3.v7.min.js"></script>
-  <script src="https://unpkg.com/topojson-client@3"></script>
+
 
   <!-- Canvas Confetti -->
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
   <style>
     /* Theme CSS Variables — Default: Atardecer Mango */
@@ -362,6 +361,18 @@
   <link rel="preconnect" href="https://flagcdn.com" crossorigin>
   <link rel="preconnect" href="https://flagcdn.io" crossorigin>
   <link rel="preconnect" href="https://flags.restcountries.com" crossorigin>
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GeoKuest">
+<meta property="og:title" content="GeoKuest — Juegos de geografía y banderas gratis">
+<meta property="og:description" content="Aprende geografía jugando gratis: quiz de banderas, países en el mapa y retos por continentes.">
+<meta property="og:url" content="https://geokuest.pages.dev/">
+<meta property="og:image" content="https://geokuest.pages.dev/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"GeoKuest","url":"https://geokuest.pages.dev/","inLanguage":"es"}</script>
 </head>
 <body class="flex flex-col antialiased">
 
@@ -1386,11 +1397,16 @@ function openShopModal() {
       throw new Error("No se pudo cargar el atlas mundial.");
     }
 
+    let mapLibrariesPromise;
+    function loadMapLibraries() {
+      if (!mapLibrariesPromise) mapLibrariesPromise = Promise.all([["https://d3js.org/d3.v7.min.js","d3"],["https://unpkg.com/topojson-client@3","topojson"]].map(([url,key])=>new Promise((resolve,reject)=>{if(window[key])return resolve();const script=document.createElement("script");script.src=url;script.onload=resolve;script.onerror=()=>{script.remove();reject(new Error("No se pudo cargar el mapa. Inténtalo de nuevo."));};document.head.appendChild(script);}))).catch(e=>{mapLibrariesPromise=null;throw e;});
+      return mapLibrariesPromise;
+    }
     async function initMap(key, containerId, onCountryClick) {
       const container = document.getElementById(containerId);
       container.innerHTML = `<div class="w-full h-full flex items-center justify-center text-sm font-bold text-cocoa-800">Cargando mapa mundial...</div>`;
       try {
-        const topo = await loadWorldData();
+        const [, topo] = await Promise.all([loadMapLibraries(), loadWorldData()]);
         const countriesGeo = topojson.feature(topo, topo.objects.countries);
         const width = 960, height = 500;
         container.innerHTML = "";
