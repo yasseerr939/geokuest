@@ -335,3 +335,14 @@
 .setup-review{color:var(--text-main);border:1px solid var(--border-soft);border-radius:12px}
 .simple-setup :focus-visible{outline:2px solid var(--accent-deep);outline-offset:3px}
 @media(max-width:350px){.setup-fields .game-config{grid-template-columns:1fr}}
+
+/* Wear multiple purchased emblems without widening the navigation indefinitely. */
+#personal-emblem.emblem-stack:not([hidden]){display:inline-flex!important;width:auto;height:auto;flex-shrink:0;align-items:center}
+.emblem-stack-link{display:inline-flex;align-items:center;gap:4px;text-decoration:none;color:var(--text-main)}
+.equipped-emblem-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 24px;width:24px;height:24px}
+.equipped-emblem-icon svg{display:block;width:100%;height:100%;fill:currentColor;stroke:currentColor}
+.emblem-extra,.emblem-mobile-count{font-size:11px;font-weight:800;line-height:1;color:var(--text-muted)}
+.emblem-mobile-count{display:none}
+.emblem-collection{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.emblem-collection .equipped-emblem-icon{width:42px;height:42px;flex-basis:42px;padding:5px;border:1px solid var(--border-soft);border-radius:11px;background:var(--surface-soft)}
+@media(max-width:640px){.emblem-stack-link .equipped-emblem-icon:not(:first-child),.emblem-stack-link .emblem-extra{display:none}.emblem-mobile-count{display:inline}.emblem-stack-link{gap:2px}.emblem-stack-link .equipped-emblem-icon{width:20px;height:20px;flex-basis:20px}}
