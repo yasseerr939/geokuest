@@ -527,30 +527,36 @@ let shopTab = "themes";
     }
 
     // ==================== GAME 1: QUIZ ====================
-    function openQuizSetup(mode="quiz") {stopGame();gameHud();state.quizSetupCapital=mode==="capital";bindConfig(document.getElementById("quiz-setup-modal"));
-      const modal=document.getElementById("quiz-setup-modal"),cap=state.quizSetupCapital;if(cap&&CAPITALS.size<COUNTRIES.length){showToast("No se pudieron cargar las capitales. Recarga la página.");return;}
-      modal.querySelector("h2").textContent=cap?"Quiz de Capitales":"Quiz de Banderas";
-      document.getElementById("quiz-setup-description").textContent=cap?"¿Cuántas capitales quieres practicar?":"Selecciona cuántas banderas quieres jugar:";
-      const total=getFilteredCountries().length,custom=document.getElementById("quiz-custom-count");
-      custom.max=String(total);custom.value="";custom.placeholder="1–"+total;
-      document.getElementById("quiz-custom-range").textContent="Entre 1 y "+total+(cap?" capitales":" banderas");
-      const used=new Set();
-      [10,25,50].forEach((original,i)=>{
-        const btn=modal.querySelector('button[data-quiz-size="'+original+'"]');
-        const count=cap?Math.min(original,total):Math.max(1,Math.round(total*[0.2,0.5,0.75][i]));
-        btn.classList.toggle("hidden",count>=total||used.has(count));used.add(count);
-        btn.textContent=count+(cap?" capitales":" banderas");btn.onclick=()=>startQuiz(count,false,false,cap);
-      });
-      const all=modal.querySelector('button[data-quiz-size="all"]');all.textContent="¡Todas! ("+total+")";all.onclick=()=>startQuiz("all",false,false,cap);
-      document.getElementById("quiz-custom-form").onsubmit=e=>{e.preventDefault();if(custom.reportValidity()&&Number.isInteger(custom.valueAsNumber)&&custom.valueAsNumber>=1&&custom.valueAsNumber<=total)startQuiz(custom.valueAsNumber,false,false,cap);};
+    function openQuizSetup(mode="quiz") {
+      stopGame();gameHud();state.quizSetupCapital=mode==="capital";
+      const modal=document.getElementById("quiz-setup-modal"),cap=state.quizSetupCapital;
+      if(cap&&CAPITALS.size<COUNTRIES.length){showToast("No se pudieron cargar las capitales. Recarga la página.");return;}
+      const total=getFilteredCountries().length, select=modal.querySelector(".setup-count"),custom=modal.querySelector(".setup-custom"),customWrap=modal.querySelector(".setup-custom-wrap"),start=modal.querySelector(".setup-start"),form=modal.querySelector("form");
+      modal.querySelector("h2").textContent=cap?"Capitales":"Quiz de banderas";
+      modal.querySelector("details").open=false;
+      select.replaceChildren();
+      for(const n of [10,25,50].filter(n=>n<total))select.add(new Option(n+" preguntas",String(n)));
+      select.add(new Option("Todas ("+total+")","all"));
+      select.add(new Option("Otra cantidad","custom"));
+      select.value=total>10?"10":"all";custom.max=String(total);custom.value="";
+      const count=()=>select.value==="all"?total:select.value==="custom"?custom.valueAsNumber:Number(select.value);
+      function refresh(){
+        const n=count(),valid=Number.isInteger(n)&&n>=1&&n<=total;
+        customWrap.hidden=select.value!=="custom";custom.required=select.value==="custom";custom.disabled=select.value!=="custom";
+        modal.querySelector(".setup-summary").textContent=(valid?n+(n===1?" pregunta":" preguntas"):"Elige la cantidad")+" · "+settingsSummary();
+        start.textContent=valid?"Jugar "+n+(n===1?" pregunta":" preguntas")+" →":"Jugar →";
+        start.disabled=!valid;
+      }
+      bindConfig(modal,refresh);select.onchange=refresh;custom.oninput=refresh;
+      form.onsubmit=e=>{e.preventDefault();const n=count();if(Number.isInteger(n)&&n>=1&&n<=total&&form.reportValidity())startQuiz(select.value==="all"?"all":n,false,false,cap);};
       const reviewBtn=document.getElementById("capital-review-btn"),pending=getFilteredCountries().filter(c=>L.capitalReview.includes(c.iso2)).length;
       reviewBtn.hidden=!cap||!pending;reviewBtn.textContent="Repasar errores ("+pending+")";reviewBtn.onclick=()=>startQuiz("all",true,false,true);
-      modal.classList.remove("hidden");
+      refresh();modal.classList.remove("hidden");start.focus();
     }
 
     function startQuiz(count,reviewMode=false,daily=false,capitalMode=false) {state.quizCapital=!!capitalMode&&!daily&&!expedition;state.daily=daily;state.dailyDay=dayKey();state.quizRun=(state.quizRun||0)+1;state.practice=state.reviewMode=reviewMode;state.sessionCoins=0;
       closeModal("quiz-setup-modal");
-      const filtered = expedition?shuffle(expedition.pool):daily?dailyPool(state.dailyDay):shuffle(reviewMode?(state.quizCapital?getFilteredCountries().filter(c=>L.capitalReview.includes(c.iso2)):COUNTRIES.filter(c=>L.review.includes(c.iso2))):getFilteredCountries());
+      const filtered = expedition?shuffle(expedition.pool):daily?dailyPool(state.dailyDay):shuffle(reviewMode?(state.quizCapital?getFilteredCountries().filter(c=>L.capitalReview.includes(c.iso2)):COUNTRIES.filter(c=>L.review.includes(c.iso2))):shuffle(getFilteredCountries()));
       state.quizPool = count === "all" ? filtered : filtered.slice(0, Math.min(count, filtered.length));
       state.streak = 0; updateUI();
       state.quizRound = 0;
@@ -1015,8 +1021,19 @@ function checkDeadline(){if(gameActive&&gameEnd&&Date.now()>=gameEnd){endGameEar
 function loseLife(){if(!gameActive||gameMax===Infinity)return false;gameLives=Math.max(0,gameLives-1);gameHud();if(!gameLives){endGameEarly("Sin vidas");return true;}return false;}
 function endGameEarly(reason){if(!gameActive)return;showLastLearning();expedition=null;const m=gameMode;stopGame();gameHud();state.quizLocked=true;state.quizRun=(state.quizRun||0)+1;state.mapTypeCurrent=null;state.dragCurrent=null;const n=m==="quiz"?state.quizScore:m==="map"?state.mapTypeFound.size:state.dragScore;const total=m==="quiz"?state.quizPool.length:m==="map"?state.mapTypePool.length:state.dragPool.length;if(m==="quiz"&&state.quizCapital&&!state.practice)best("capital",n,total);resultDetails(n);document.getElementById("results-title").textContent=reason;document.getElementById("results-subtitle").textContent="Partida finalizada · "+(state.runErrors||0)+" errores · "+Math.floor((Date.now()-state.runStarted)/1000)+" s";document.getElementById("results-score").textContent=n+"/"+total;document.getElementById("results-coins").textContent="+"+state.sessionCoins;document.getElementById("results-retry-btn").onclick=()=>{closeModal("results-modal");m==="quiz"?openQuizSetup(state.quizCapital?"capital":"quiz"):openGameSetup(m);};document.getElementById("results-modal").classList.remove("hidden");}
 function configMarkup(){return '<div class="game-config"><label>Dificultad<select class="difficulty-choice"><option value="5">Fácil · 5 vidas</option><option value="3">Normal · 3 vidas</option><option value="1">Experto · 1 vida</option></select></label><label>Tiempo<select class="time-choice"><option value="0">Sin límite</option><option value="30">30 segundos</option><option value="60">1 minuto</option><option value="120">2 minutos</option><option value="300">5 minutos</option></select></label></div>';}
-function bindConfig(el){const d=el.querySelector(".difficulty-choice"),t=el.querySelector(".time-choice");d.value=String(prefs.difficulty);t.value=String(prefs.time);d.onchange=()=>{prefs.difficulty=Number(d.value);persist();};t.onchange=()=>{prefs.time=Number(t.value);persist();};}
-function openGameSetup(mode){const el=document.getElementById("game-config-modal");el.querySelector("h2").textContent=mode==="map"?"Escribe el país":"Ubica el país";bindConfig(el);el.querySelector(".start-config").onclick=()=>{closeModal("game-config-modal");mode==="map"?startMapType():startDragMap();};el.classList.remove("hidden");}
+function settingsSummary(){const d=Number(prefs.difficulty)||3,t=Number(prefs.time)||0;return ({5:"Fácil",3:"Normal",1:"Experto"}[d]||"Normal")+" · "+(t?t<60?t+" s":t/60+" min":"Sin límite de tiempo");}
+function bindConfig(el,onChange=()=>{}){const d=el.querySelector(".difficulty-choice"),t=el.querySelector(".time-choice");d.value=String(prefs.difficulty);t.value=String(prefs.time);d.onchange=()=>{prefs.difficulty=Number(d.value);persist();onChange();};t.onchange=()=>{prefs.time=Number(t.value);persist();onChange();};}
+function mountSetupDialogs(){
+  for(const id of ["quiz-setup-modal","game-config-modal"]){
+    const modal=document.getElementById(id),quiz=id==="quiz-setup-modal";
+    if(!modal)continue;
+    const surface=modal.querySelector(".modal-surface");
+    surface.classList.add("simple-setup");modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");modal.setAttribute("aria-labelledby",id+"-title");
+    surface.innerHTML=`<h2 class="font-display font-extrabold setup-title" id="${id}-title"></h2><p class="setup-summary" aria-live="polite"></p><form class="setup-form"><details class="setup-details"><summary>Personalizar partida</summary><div class="setup-fields">${quiz?'<label class="setup-quantity">Cantidad de preguntas<select class="setup-count"></select></label><label class="setup-custom-wrap" hidden>Otra cantidad<input class="setup-custom" type="number" min="1" step="1" inputmode="numeric"></label>':''}${configMarkup()}</div></details><button class="setup-start btn-plump btn-plump-amber w-full" type="submit">Jugar →</button></form>${quiz?'<button id="capital-review-btn" class="setup-review" type="button" hidden>Repasar capitales</button>':''}<button type="button" class="setup-cancel">Cancelar</button>`;
+    surface.querySelector(".setup-cancel").onclick=()=>closeModal(id);
+  }
+}
+function openGameSetup(mode){const el=document.getElementById("game-config-modal");el.querySelector("h2").textContent=mode==="map"?"Escribe el país":"Ubica el país";el.querySelector("details").open=false;const refresh=()=>{el.querySelector(".setup-summary").textContent=REGION_LABELS[state.region]+" · "+settingsSummary();};bindConfig(el,refresh);refresh();el.querySelector("form").onsubmit=e=>{e.preventDefault();closeModal("game-config-modal");mode==="map"?startMapType():startDragMap();};el.classList.remove("hidden");el.querySelector(".setup-start").focus();}
 function mountGameSettings(){if(currentPage!=="ajustes")return;const el=document.querySelector(".standalone-content");if(!el)return;el.innerHTML='<h1>Ajustes</h1><p>Personaliza tu experiencia de juego.</p><div class="settings-section"><h2>Partidas</h2>'+configMarkup()+'</div><div class="settings-section"><h2>Accesibilidad</h2><label class="setting-toggle">Animaciones <input type="checkbox" id="pref-motion"></label><label class="setting-toggle">Avisos de logros <input type="checkbox" id="pref-notifications"></label><label>Estilo del mapa<select id="pref-map"><option value="theme">Según el tema</option><option value="atlas">Atlas</option><option value="mono">Monocromo</option><option value="contrast">Alto contraste</option></select></label></div><div class="settings-section"><h2>Apariencia</h2><a href="/tienda/">Temas y fondos →</a></div><div class="settings-section"><h2>Tus datos</h2><button id="export-progress">Descargar copia de mi progreso</button><small>Los datos se guardan en este navegador.</small></div>';bindConfig(el);for(const k of ["motion","notifications"]){const input=document.getElementById("pref-"+k);input.checked=prefs[k]!==false;input.onchange=()=>{prefs[k]=input.checked;persist();applyPrefs();};}const map=document.getElementById("pref-map");map.value=saved.mapStyle||"theme";map.onchange=()=>{saved.mapStyle=map.value;persist();updateUI();};document.getElementById("export-progress").onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(saved,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="geokuest-progreso.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};}
 
     document.addEventListener("keydown",e=>{if(state.screen!=="quiz"||!gameActive||state.quizLocked||e.repeat||e.ctrlKey||e.altKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||document.querySelector("#main-menu[open]"))return;if(/^[1-4]$/.test(e.key)){const b=document.querySelectorAll(".quiz-opt-btn")[Number(e.key)-1];if(b&&!b.disabled){e.preventDefault();b.click();}}});
@@ -1052,7 +1069,7 @@ function extraSettings(){if(currentPage!=="ajustes")return;const el=document.que
 
     document.addEventListener("keydown",e=>{if(!gameActive||state.screen!=="quiz"||!state.quizCapital||e.repeat||e.altKey||e.ctrlKey||e.metaKey||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))return;const b=document.getElementById("capital-continue");if(e.key==="Enter"&&!b.hidden){e.preventDefault();b.click();return;}if(/^[1-4]$/.test(e.key)&&!state.quizLocked){const opt=document.querySelectorAll(".quiz-opt-btn")[Number(e.key)-1];if(opt&&!opt.disabled){e.preventDefault();opt.click();}}});
     // Init
-    document.getElementById("map-config").innerHTML=configMarkup();document.getElementById("quiz-setup-modal").querySelector("h2").insertAdjacentHTML("afterend",configMarkup());applyPrefs();
+    mountSetupDialogs();applyPrefs();
     updateUI();
     mountPage();refreshChallenge();mountDaily();mountAchievements();mountGameSettings();equipOptions();mountPassport();mountExtras();extraSettings();
     const entry = new URLSearchParams(location.search);
