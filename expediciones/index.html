@@ -87,10 +87,10 @@
 <link rel="icon" href="/brand-v3.svg" type="image/svg+xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"GeoKuest","url":"https://geokuest.pages.dev/","inLanguage":"es"}</script>
 
-<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#28563d"><link rel="stylesheet" href="/app-core-v4.css">
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#28563d"><link rel="stylesheet" href="/app-core-v4.css?v=20261224-emblems">
 <link rel="stylesheet" href="/atlas-renewal.css">
 <script src="/atlas-renewal.js"></script>
-<link rel="stylesheet" href="/navigation-v5.css">
+<link rel="stylesheet" href="/navigation-v5.css"><link rel="stylesheet" href="/learning.css">
 </head>
 <body class="flex flex-col antialiased">
 
@@ -215,13 +215,13 @@
           </button>
         </div>
 
-        <div class="w-fit max-w-full rounded-2xl overflow-hidden shadow-warm-lg border-4 border-white flex items-center justify-center">
+        <p id="capital-prompt" class="capital-prompt font-display font-extrabold text-center" hidden></p><div class="w-fit max-w-full rounded-2xl overflow-hidden shadow-warm-lg border-4 border-white flex items-center justify-center">
           <img id="quiz-flag-img" src="" alt="Bandera" class="block w-auto h-auto max-w-[min(20rem,80vw)] max-h-56 object-contain" />
         </div>
       </div>
 
       <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 w-full mb-3"></div>
-      <div id="quiz-feedback" class="h-7 text-center font-bold text-sm"></div>
+      <div id="quiz-feedback" class="h-7 text-center font-bold text-sm" role="status"></div><button id="capital-continue" class="btn-plump btn-plump-amber capital-continue" hidden>Continuar →</button>
     </section>
 
     <!-- ==================== 4. GAME 2: MAPA Y ESCRITURA ==================== -->
@@ -382,7 +382,7 @@
           <p class="font-display font-extrabold text-2xl text-mango-500" id="results-coins">+0</p>
         </div>
       </div>
-      <div id="result-details" class="result-details"></div><button onclick="shareCard()" class="btn-plump btn-plump-sand w-full mb-2" data-en="Share score card">Compartir tarjeta</button><button onclick="shareScore()" class="btn-plump btn-plump-sand w-full mb-2" data-en="Share result">Compartir resultado</button>
+      <div id="result-details" class="result-details"></div><p id="result-learning-note" class="answer-note text-left text-sm" hidden></p><button onclick="shareCard()" class="btn-plump btn-plump-sand w-full mb-2" data-en="Share score card">Compartir tarjeta</button><button onclick="shareScore()" class="btn-plump btn-plump-sand w-full mb-2" data-en="Share result">Compartir resultado</button>
       <button id="results-retry-btn" class="w-full py-3 rounded-2xl bg-gradient-to-r from-mango-500 to-mango-600 text-white font-bold shadow-btn-mango mb-2">Jugar de nuevo</button>
       <button onclick="closeModal('results-modal'); showScreen('home');" class="w-full py-2.5 rounded-2xl bg-sand-200 text-cocoa-900 font-bold text-sm">Volver al inicio</button>
     </div>
@@ -398,7 +398,7 @@
   </div>
 
   <!-- ==================== JAVASCRIPT ==================== -->
-  <script src="/app-core-v4.js"></script>
+  <script src="/learning-data.js"></script><script src="/app-core-v4.js?v=20261224-expeditions"></script>
 <script src="/header-v4.js"></script>
 <script src="/discovery-v4.js"></script></body>
 </html>
