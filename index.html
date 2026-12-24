@@ -161,7 +161,7 @@
       <!-- Active Power-Ups Bar -->
       <div id="active-boosts-bar" class="hidden flex-wrap items-center justify-center gap-2 mb-5"></div>
 
-      <div id="rank-summary" class="rank-summary"></div><div class="home-games grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 w-full max-w-5xl"><button onclick="openQuizSetup()" class="visual-game glass-card rounded-4xl text-left"><div class="demo-wrap"><div class="game-demo demo-quiz"><span class="demo-flag" aria-hidden="true"></span><div class="demo-options"><span>Italia ✓</span><span>Francia</span><span>Irlanda</span><span>México</span></div></div></div><h2 data-en="Flags">Banderas</h2><p data-en="Pick the answer">Elige la respuesta</p><div class="play-cta"><span data-en="Play">Jugar</span><span>→</span></div></button><button onclick="openGameSetup('map')" class="visual-game glass-card rounded-4xl text-left"><div class="demo-wrap"><div class="game-demo demo-type"><span class="demo-flag" aria-hidden="true"></span><div class="demo-input">Italia<span>✓</span></div></div></div><h2 data-en="Name the country">Escribe el país</h2><p data-en="Type its name">Escribe su nombre</p><div class="play-cta"><span data-en="Play">Jugar</span><span>→</span></div></button><button onclick="openGameSetup('drag')" class="visual-game glass-card rounded-4xl text-left"><div class="demo-wrap"><div class="game-demo demo-map"><svg viewBox="0 0 220 100" aria-hidden="true"><path d="M25 25 48 13 74 20 85 40 65 51 58 76 43 65 39 44Z M105 23 130 10 165 17 194 29 177 49 151 43 139 60 126 45 110 43Z M110 48 134 50 144 66 128 90 114 75Z M171 70 195 64 207 79 183 87Z" fill="#c2d7b6" stroke="#fff" stroke-width="2"/><circle cx="128" cy="40" r="9" fill="#43805a" stroke="#fff" stroke-width="3"/><path d="M128 40 160 72" stroke="#43805a" stroke-width="2" stroke-dasharray="4 4"/></svg><span class="demo-flag" aria-hidden="true"></span></div></div><h2 data-en="Locate the country">Ubica el país</h2><p data-en="Find it on the map">Encuéntralo en el mapa</p><div class="play-cta"><span data-en="Play">Jugar</span><span>→</span></div></button><a id="capital-mode-link" href="/capitales/" class="visual-game glass-card rounded-4xl text-left"><div class="demo-wrap"><div class="game-demo capital-demo" aria-hidden="true"><div class="capital-pin"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 28s10-10 10-17a10 10 0 0 0-20 0c0 7 10 17 10 17Z"/><circle cx="16" cy="11" r="3"/></svg></div><div><strong>Japón</strong><span>Tokio ✓</span></div></div></div><h2>Capitales</h2><p>Aprende sus ciudades capitales</p><div class="play-cta"><span>Jugar</span><span>→</span></div></a></div>
+      <div id="rank-summary" class="rank-summary"></div><div class="home-games grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 w-full max-w-5xl"><button onclick="openQuizSetup()" class="visual-game glass-card rounded-4xl text-left"><div class="demo-wrap"><div class="game-demo demo-quiz"><span class="demo-flag" aria-hidden="true"></span><div class="demo-options"><span>Italia ✓</span><span>Francia</span><span>Irlanda</span><span>México</span></div></div></div><h2 data-en="Flags">Banderas</h2><p data-en="Pick the answer">Elige la respuesta</p><div class="play-cta"><span data-en="Play">Jugar</span><span>→</span></div></button><button onclick="openGameSetup('map')" class="visual-game glass-card rounded-4xl text-left"><div class="demo-wrap"><div class="game-demo demo-type"><span class="demo-flag" aria-hidden="true"></span><div class="demo-input">Italia<span>✓</span></div></div></div><h2 data-en="Name the country">Escribe el país</h2><p data-en="Type its name">Escribe su nombre</p><div class="play-cta"><span data-en="Play">Jugar</span><span>→</span></div></button><button onclick="openGameSetup('drag')" class="visual-game glass-card rounded-4xl text-left"><div class="demo-wrap"><div class="game-demo demo-map"><svg viewBox="0 0 220 100" aria-hidden="true"><path d="M25 25 48 13 74 20 85 40 65 51 58 76 43 65 39 44Z M105 23 130 10 165 17 194 29 177 49 151 43 139 60 126 45 110 43Z M110 48 134 50 144 66 128 90 114 75Z M171 70 195 64 207 79 183 87Z" fill="#c2d7b6" stroke="#fff" stroke-width="2"/><circle cx="128" cy="40" r="9" fill="#43805a" stroke="#fff" stroke-width="3"/><path d="M128 40 160 72" stroke="#43805a" stroke-width="2" stroke-dasharray="4 4"/></svg><span class="demo-flag" aria-hidden="true"></span></div></div><h2 data-en="Locate the country">Ubica el país</h2><p data-en="Find it on the map">Encuéntralo en el mapa</p><div class="play-cta"><span data-en="Play">Jugar</span><span>→</span></div></button><a id="capital-mode-link" href="/capitales/" onclick="event.preventDefault();openQuizSetup('capital')" class="visual-game glass-card rounded-4xl text-left"><div class="demo-wrap"><div class="game-demo demo-capital" aria-hidden="true"><span class="demo-flag"></span><div class="demo-options capital-demo-options"><span>Roma ✓</span><span>París</span><span>Lisboa</span><span>Madrid</span></div></div></div><h2>Capitales</h2><p>Identifica su capital</p><div class="play-cta"><span>Jugar</span><span>→</span></div></a></div>
 <a href="/biblioteca/" class="library-entrance"><span class="library-mark" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8Q9 3 3 7v19q7-4 13 0 6-4 13 0V7Q23 3 16 8v18"/><path d="M7 11h5m8 0h5M7 15h5m8 0h5"/></svg></span><span><strong>Biblioteca geográfica</strong><small>Atlas, cursos, 195 fichas y herramientas</small></span><b aria-hidden="true">›</b></a>
 </section>
 
@@ -170,7 +170,7 @@
       <div class="modal-surface rounded-4xl p-6 max-w-sm w-full shadow-warm-lg animate-pop text-center">
         <div class="text-4xl mb-2">⚡</div>
         <h2 class="font-display font-extrabold text-2xl text-cocoa-900 mb-1">Quiz de Banderas</h2>
-        <p class="text-xs font-medium text-cocoa-800 opacity-80 mb-5">Selecciona cuántas banderas quieres jugar:</p>
+        <p id="quiz-setup-description" class="text-xs font-medium text-cocoa-800 opacity-80 mb-5">Selecciona cuántas banderas quieres jugar:</p>
         <div class="grid grid-cols-2 gap-3 mb-5">
           <button data-quiz-size="10" class="py-3.5 rounded-2xl bg-sand-200 hover:bg-mango-500 hover:text-white font-bold text-cocoa-900 transition-colors">10 banderas</button>
           <button data-quiz-size="25" class="py-3.5 rounded-2xl bg-sand-200 hover:bg-mango-500 hover:text-white font-bold text-cocoa-900 transition-colors">25 banderas</button>
@@ -185,7 +185,7 @@
           </div>
           <p id="quiz-custom-range" class="text-xs text-cocoa-800 opacity-70 mt-2"></p>
         </form>
-        <button onclick="document.getElementById('quiz-setup-modal').classList.add('hidden')" class="text-xs font-bold text-cocoa-800 opacity-70 hover:opacity-100">Cancelar</button>
+        <button id="capital-review-btn" class="btn-plump btn-plump-sand w-full mb-3" hidden>Repasar capitales</button><button onclick="document.getElementById('quiz-setup-modal').classList.add('hidden')" class="text-xs font-bold text-cocoa-800 opacity-70 hover:opacity-100">Cancelar</button>
       </div>
     </div>
 
@@ -215,13 +215,13 @@
           </button>
         </div>
 
-        <div class="w-fit max-w-full rounded-2xl overflow-hidden shadow-warm-lg border-4 border-white flex items-center justify-center">
+        <p id="capital-prompt" class="capital-prompt font-display font-extrabold text-center" hidden></p><div class="w-fit max-w-full rounded-2xl overflow-hidden shadow-warm-lg border-4 border-white flex items-center justify-center">
           <img id="quiz-flag-img" src="" alt="Bandera" class="block w-auto h-auto max-w-[min(20rem,80vw)] max-h-56 object-contain" />
         </div>
       </div>
 
       <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 w-full mb-3"></div>
-      <div id="quiz-feedback" class="h-7 text-center font-bold text-sm"></div>
+      <div id="quiz-feedback" class="h-7 text-center font-bold text-sm" role="status"></div><button id="capital-continue" class="btn-plump btn-plump-amber capital-continue" hidden>Continuar →</button>
     </section>
 
     <!-- ==================== 4. GAME 2: MAPA Y ESCRITURA ==================== -->
