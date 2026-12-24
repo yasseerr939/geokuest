@@ -1055,4 +1055,5 @@ function extraSettings(){if(currentPage!=="ajustes")return;const el=document.que
     if (entry.get('game') === 'quiz') openQuizSetup();
     else if (entry.get('game') === 'map') startMapType();
     else if (entry.get('game') === 'drag') startDragMap();
+    else if(entry.get('coins')==='1'&&!currentPage){const u=new URL(location.href);u.searchParams.delete('coins');history.replaceState(null,'',u.pathname+u.search+u.hash);openCoinsInfo();}
   
