@@ -86,6 +86,7 @@
 <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#28563d"><link rel="stylesheet" href="/daily-core-v4.css">
 <link rel="stylesheet" href="/atlas-renewal.css">
 <script src="/atlas-renewal.js"></script>
+<link rel="stylesheet" href="/navigation-v5.css">
 </head>
 <body class="flex flex-col antialiased">
 
@@ -102,7 +103,7 @@
       
       <!-- Actions -->
       <div class="flex items-center gap-2 sm:gap-2.5">
-        <span id="personal-emblem" hidden></span><a id="rank-header" class="rank-header" href="/progreso/"></a><details id="main-menu" class="nav-menu"><summary aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="hidden sm:inline" data-en="Menu">Menú</span></summary><div class="nav-panel"><a href="/" data-page="" data-en="Home">Inicio</a><a href="/progreso/" data-page="progreso" data-en="My progress">Mi progreso</a><a href="/practica/" data-page="practica" data-en="Practice">Práctica</a><a href="/tienda/" data-page="tienda" data-en="Shop">Tienda</a><a href="/ajustes/" data-page="ajustes" data-en="Settings">Ajustes</a><a href="/ayuda/" data-page="ayuda" data-en="Help">Ayuda</a><a href="/logros/" data-page="logros">Logros</a><a href="/pasaporte/" data-page="pasaporte">Pasaporte</a><a href="/inventario/" data-page="inventario">Inventario</a><a href="/misiones/" data-page="misiones">Misiones</a><a href="/expediciones/" data-page="expediciones">Expediciones</a><a href="/desafio/">Desafío diario</a></div></details>
+        <span id="personal-emblem" hidden></span><a id="rank-header" class="rank-header" href="/progreso/"></a><details id="main-menu" class="nav-menu"><summary aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="hidden sm:inline" data-en="Menu">Menú</span></summary><div class="nav-panel grouped-menu"><div class="menu-group"><small>Jugar</small><a href="/" data-page="">Inicio</a><a href="/desafio/">Desafío diario</a><a href="/practica/" data-page="practica">Práctica</a><a href="/misiones/" data-page="misiones">Misiones</a></div><div class="menu-group"><small>Explorar</small><a href="/biblioteca/" data-page="biblioteca">Biblioteca</a><a href="/expediciones/" data-page="expediciones">Expediciones</a><a href="/pasaporte/" data-page="pasaporte">Pasaporte</a></div><div class="menu-group"><small>Mi perfil</small><a href="/progreso/" data-page="progreso">Mi progreso</a><a href="/logros/" data-page="logros">Logros</a><a href="/ajustes/" data-page="ajustes">Ajustes</a><a href="/ayuda/" data-page="ayuda">Ayuda</a></div><div class="menu-group"><small>Tienda</small><a href="/tienda/" data-page="tienda">Tienda</a><a href="/inventario/" data-page="inventario">Inventario</a></div></div></details>
         <!-- Streak -->
         <div id="streak-pill" hidden class="items-center gap-1.5 bg-peach-100 border border-peach-200 px-3 py-1.5 rounded-2xl text-sm font-bold text-cocoa-900" title="Racha actual">
           <span>🔥</span>
@@ -157,6 +158,7 @@
       <div id="active-boosts-bar" class="hidden flex-wrap items-center justify-center gap-2 mb-5"></div>
 
       <div id="rank-summary" class="rank-summary"></div><div class="home-games grid grid-cols-1 md:grid-cols-3 w-full max-w-5xl"><button onclick="openQuizSetup()" class="visual-game glass-card rounded-4xl text-left"><div class="demo-wrap"><div class="game-demo demo-quiz"><span class="demo-flag" aria-hidden="true"></span><div class="demo-options"><span>Italia ✓</span><span>Francia</span><span>Irlanda</span><span>México</span></div></div></div><h2 data-en="Flags">Banderas</h2><p data-en="Pick the answer">Elige la respuesta</p><div class="play-cta"><span data-en="Play">Jugar</span><span>→</span></div></button><button onclick="openGameSetup('map')" class="visual-game glass-card rounded-4xl text-left"><div class="demo-wrap"><div class="game-demo demo-type"><span class="demo-flag" aria-hidden="true"></span><div class="demo-input">Italia<span>✓</span></div></div></div><h2 data-en="Name the country">Escribe el país</h2><p data-en="Type its name">Escribe su nombre</p><div class="play-cta"><span data-en="Play">Jugar</span><span>→</span></div></button><button onclick="openGameSetup('drag')" class="visual-game glass-card rounded-4xl text-left"><div class="demo-wrap"><div class="game-demo demo-map"><svg viewBox="0 0 220 100" aria-hidden="true"><path d="M25 25 48 13 74 20 85 40 65 51 58 76 43 65 39 44Z M105 23 130 10 165 17 194 29 177 49 151 43 139 60 126 45 110 43Z M110 48 134 50 144 66 128 90 114 75Z M171 70 195 64 207 79 183 87Z" fill="#c2d7b6" stroke="#fff" stroke-width="2"/><circle cx="128" cy="40" r="9" fill="#43805a" stroke="#fff" stroke-width="3"/><path d="M128 40 160 72" stroke="#43805a" stroke-width="2" stroke-dasharray="4 4"/></svg><span class="demo-flag" aria-hidden="true"></span></div></div><h2 data-en="Locate the country">Ubica el país</h2><p data-en="Find it on the map">Encuéntralo en el mapa</p><div class="play-cta"><span data-en="Play">Jugar</span><span>→</span></div></button></div>
+<a href="/biblioteca/" class="library-entrance"><span class="library-mark" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8Q9 3 3 7v19q7-4 13 0 6-4 13 0V7Q23 3 16 8v18"/><path d="M7 11h5m8 0h5M7 15h5m8 0h5"/></svg></span><span><strong>Biblioteca geográfica</strong><small>Guías, capitales y fichas de países</small></span><b aria-hidden="true">›</b></a>
 </section>
 
     <!-- ==================== 2. QUIZ SETUP MODAL ==================== -->
@@ -319,7 +321,7 @@
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
       <p>© 2026 <strong>GeoKuest</strong> — Aprende geografía jugando.</p>
       <div class="flex flex-wrap justify-center items-center gap-4">
-        <a href="/tienda/">Tienda</a><a href="/ayuda/">Preguntas frecuentes</a><a href="/legal/#terminos">Términos</a><a href="/legal/#privacidad">Privacidad y cookies</a>
+        <a href="/sobre/">Sobre GeoKuest</a><a href="/contacto/">Contacto</a><a href="/ayuda/">Preguntas frecuentes</a><a href="/legal/#terminos">Términos</a><a href="/legal/#privacidad">Privacidad</a><a href="/legal/#cookies">Cookies</a>
       </div>
     </div>
   </footer>
