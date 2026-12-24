@@ -5,3 +5,7 @@
 /robots.txt
   Content-Type: text/plain; charset=UTF-8
   Cache-Control: public, max-age=300, must-revalidate
+
+/sitemap.txt
+  Content-Type: text/plain; charset=UTF-8
+  Cache-Control: public, max-age=300, must-revalidate
