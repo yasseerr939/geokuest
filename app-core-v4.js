@@ -516,7 +516,7 @@ let shopTab = "themes";
     }
 
     function setRegion(region) {
-      state.region = region;
+      state.region = region;const capitalLink=document.getElementById("capital-mode-link");if(capitalLink)capitalLink.href="/capitales/?region="+encodeURIComponent(region);
       document.querySelectorAll(".region-pill").forEach(btn => {
         if (btn.dataset.region === region) {
           btn.className = "region-pill whitespace-nowrap px-4 py-2 rounded-2xl text-sm font-bold transition-all bg-cocoa-900 text-sand-100 shadow-sm";
