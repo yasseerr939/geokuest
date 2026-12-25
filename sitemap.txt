@@ -1,5 +1,10 @@
 https://geokuest.pages.dev/
+https://geokuest.pages.dev/africa
+https://geokuest.pages.dev/america
+https://geokuest.pages.dev/arrastrar-banderas
+https://geokuest.pages.dev/asia
 https://geokuest.pages.dev/ayuda/
+https://geokuest.pages.dev/banderas
 https://geokuest.pages.dev/biblioteca/
 https://geokuest.pages.dev/biblioteca/africa/
 https://geokuest.pages.dev/biblioteca/america/
@@ -209,8 +214,10 @@ https://geokuest.pages.dev/biblioteca/relieve/
 https://geokuest.pages.dev/capitales/
 https://geokuest.pages.dev/contacto/
 https://geokuest.pages.dev/desafio/
-https://geokuest.pages.dev/en/
+https://geokuest.pages.dev/europa
 https://geokuest.pages.dev/expediciones/
 https://geokuest.pages.dev/legal/
+https://geokuest.pages.dev/mapas
+https://geokuest.pages.dev/oceania
 https://geokuest.pages.dev/practica/
 https://geokuest.pages.dev/sobre/
