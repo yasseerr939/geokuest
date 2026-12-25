@@ -346,3 +346,67 @@
 .emblem-collection{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
 .emblem-collection .equipped-emblem-icon{width:42px;height:42px;flex-basis:42px;padding:5px;border:1px solid var(--border-soft);border-radius:11px;background:var(--surface-soft)}
 @media(max-width:640px){.emblem-stack-link .equipped-emblem-icon:not(:first-child),.emblem-stack-link .emblem-extra{display:none}.emblem-mobile-count{display:inline}.emblem-stack-link{gap:2px}.emblem-stack-link .equipped-emblem-icon{width:20px;height:20px;flex-basis:20px}}
+
+/* Consistent, contrast-safe controls across all saved themes. */
+:root{--ui-on-accent:#000000;--ui-brand:#2D1B14}
+[data-theme="oasis"]{--ui-on-accent:#000000;--ui-brand:#0F2E24}
+[data-theme="dune"]{--ui-on-accent:#000000;--ui-brand:#332414}
+[data-theme="ocean"]{--ui-on-accent:#000000;--ui-brand:#0C2A3B}
+[data-theme="cedar"]{--ui-on-accent:#ffffff;--ui-brand:#427A43}
+[data-theme="night"]{--ui-on-accent:#000000;--ui-brand:#FF9F1C}
+[data-theme="lavender"]{--ui-on-accent:#ffffff;--ui-brand:#7955a8}
+[data-theme="coral"]{--ui-on-accent:#ffffff;--ui-brand:#b94b50}
+[data-theme="arctic"]{--ui-on-accent:#ffffff;--ui-brand:#24748d}
+[data-theme="midnight"]{--ui-on-accent:#000000;--ui-brand:#8c9fea}
+[data-theme="silk"]{--ui-on-accent:#000000;--ui-brand:#392c22}
+[data-theme="alpine"]{--ui-on-accent:#ffffff;--ui-brand:#38634e}
+[data-theme="kyoto"]{--ui-on-accent:#ffffff;--ui-brand:#a64c63}
+[data-theme="astral"]{--ui-on-accent:#ffffff;--ui-brand:#52659a}
+[data-theme="heritage"]{--ui-on-accent:#ffffff;--ui-brand:#3e3426}
+[data-theme="caribbean"]{--ui-on-accent:#ffffff;--ui-brand:#007f83}
+[data-theme="papaya"]{--ui-on-accent:#000000;--ui-brand:#542b24}
+[data-theme="hibiscus"]{--ui-on-accent:#ffffff;--ui-brand:#a91c66}
+[data-theme="lagoon"]{--ui-on-accent:#ffffff;--ui-brand:#244bc4}
+[data-theme="matcha"]{--ui-on-accent:#ffffff;--ui-brand:#343d27}
+[data-theme="terracotta"]{--ui-on-accent:#ffffff;--ui-brand:#a34e38}
+[data-theme="neonlime"]{--ui-on-accent:#000000;--ui-brand:#b9fa24}
+[data-theme="ultraviolet"]{--ui-on-accent:#000000;--ui-brand:#c49aff}
+[data-theme="cyber"]{--ui-on-accent:#000000;--ui-brand:#35f4e4}
+[data-theme="rosewood"]{--ui-on-accent:#000000;--ui-brand:#dba1a1}
+[data-theme="saffron"]{--ui-on-accent:#ffffff;--ui-brand:#a95b00}
+[data-theme="obsidian"]{--ui-on-accent:#000000;--ui-brand:#d5d9df}
+[data-theme="peacock"]{--ui-on-accent:#000000;--ui-brand:#e7c36a}
+#site-header .rank-header,#site-header .nav-menu>summary,#site-header button[title^="Tienda"],#site-header button[title^="Tus monedas"],#site-header #coins-pill,#site-header #streak-pill:not([hidden]){
+  background:var(--bg-main);color:var(--text-main);border:1px solid var(--border-mid);min-height:44px;border-radius:14px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;line-height:1.2;font-size:13px;font-weight:800;white-space:nowrap;
+}
+#site-header .nav-menu>summary:hover,#site-header button[title^="Tienda"]:hover,#site-header button[title^="Tus monedas"]:hover,#site-header #coins-pill:hover,#site-header .rank-header:hover{background:var(--surface-soft)}
+#site-header .text-mango-500{color:var(--ui-brand,var(--text-main))}
+#site-header :is(button,a,summary):focus-visible{outline:2px solid var(--text-main);outline-offset:3px}
+#site-header #header-coins{font-variant-numeric:tabular-nums}
+.play-cta,.btn-plump-amber,#daily-reward-btn{background:var(--accent);color:var(--ui-on-accent,#000);border-color:var(--accent-dark);box-shadow:0 6px 14px -5px var(--btn-shadow)}
+.play-cta,.btn-plump-amber,#daily-reward-btn{filter:none}
+.btn-plump-amber:hover{filter:none;box-shadow:0 6px 16px -3px var(--btn-shadow)}
+#daily-challenge .btn-plump{flex:none;white-space:nowrap}
+#daily-challenge.is-completed .btn-plump{background:var(--bg-main);color:var(--text-main);border-color:var(--border-mid);box-shadow:none;border-bottom-width:1px}
+.rank-track{width:50%;min-width:0}
+.rank-track .rank-next{margin-top:3px;line-height:1.3}
+.rank-track .achievement-meter{margin-bottom:4px}
+#shop-catalog .shop-item .shop-preview-action{margin-top:6px;padding:10px 12px;border-radius:13px;border:1px solid var(--border-mid);color:var(--text-main);background:var(--bg-main);font-size:13px;font-weight:700;min-height:44px;line-height:1.2}
+#shop-catalog .shop-item .shop-preview-action:hover{background:var(--surface-soft)}
+#shop-catalog .shop-item .btn-plump{min-height:44px}
+#shop-catalog .shop-item .btn-plump:disabled{opacity:1;color:var(--text-muted);background:var(--bg-main);border:1px solid var(--border-soft);box-shadow:none;transform:none;filter:none}
+@media(max-width:640px){
+  #site-header{padding:8px 8px 5px}
+  #site-header>.glass-card{padding:7px 9px;gap:5px;border-radius:20px}
+  #site-header>.glass-card>button:first-child{gap:6px;min-width:0;flex-shrink:0}
+  #site-header>.glass-card>div:last-child{gap:4px;min-width:0}
+  #site-header .brand-mark{width:36px;height:36px}
+  #site-header .rank-header{display:none}
+  #site-header .nav-menu>summary,#site-header button[title^="Tienda"],#site-header button[title^="Tus monedas"],#site-header #coins-pill,#site-header #streak-pill:not([hidden]){padding:7px 8px;min-width:44px;min-height:44px;font-size:12px;border-radius:12px}
+  #site-header .nav-panel{top:68px;right:8px;max-width:calc(100vw - 16px)}
+  #site-header .emblem-stack-link{min-height:44px}
+  #site-header:has(#streak-pill:not([hidden])) #personal-emblem{display:none!important}
+  .rank-summary{gap:12px;padding:12px 14px}
+}
+@media(max-width:520px){#site-header>.glass-card>button:first-child>div{display:none}}
+@media(max-width:380px){#site-header #personal-emblem{display:none!important}#site-header .brand-mark{width:34px;height:34px}#daily-challenge{gap:8px;padding:12px}#daily-challenge .btn-plump{padding:9px 10px;font-size:12px}}
