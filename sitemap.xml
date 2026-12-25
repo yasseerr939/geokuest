@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://geokuest.pages.dev/</loc></url>
+  <url><loc>https://geokuest.pages.dev/africa</loc></url>
+  <url><loc>https://geokuest.pages.dev/america</loc></url>
+  <url><loc>https://geokuest.pages.dev/arrastrar-banderas</loc></url>
+  <url><loc>https://geokuest.pages.dev/asia</loc></url>
   <url><loc>https://geokuest.pages.dev/ayuda/</loc></url>
+  <url><loc>https://geokuest.pages.dev/banderas</loc></url>
   <url><loc>https://geokuest.pages.dev/biblioteca/</loc></url>
   <url><loc>https://geokuest.pages.dev/biblioteca/africa/</loc></url>
   <url><loc>https://geokuest.pages.dev/biblioteca/america/</loc></url>
@@ -211,9 +216,11 @@
   <url><loc>https://geokuest.pages.dev/capitales/</loc></url>
   <url><loc>https://geokuest.pages.dev/contacto/</loc></url>
   <url><loc>https://geokuest.pages.dev/desafio/</loc></url>
-  <url><loc>https://geokuest.pages.dev/en/</loc></url>
+  <url><loc>https://geokuest.pages.dev/europa</loc></url>
   <url><loc>https://geokuest.pages.dev/expediciones/</loc></url>
   <url><loc>https://geokuest.pages.dev/legal/</loc></url>
+  <url><loc>https://geokuest.pages.dev/mapas</loc></url>
+  <url><loc>https://geokuest.pages.dev/oceania</loc></url>
   <url><loc>https://geokuest.pages.dev/practica/</loc></url>
   <url><loc>https://geokuest.pages.dev/sobre/</loc></url>
 </urlset>
