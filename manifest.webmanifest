@@ -1,1 +1,1 @@
-{"name":"GeoKuest","short_name":"GeoKuest","start_url":"/","scope":"/","display":"standalone","background_color":"#fff8ee","theme_color":"#28563d","icons":[{"src":"/brand-v3.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{"name":"GeoKuest","short_name":"GeoKuest","start_url":"/","scope":"/","display":"standalone","background_color":"#fff8ee","theme_color":"#28563d","icons":[{"src":"/brand-v3.svg","sizes":"any","type":"image/svg+xml","purpose":"any"},{"src":"/icon-maskable.svg","sizes":"any","type":"image/svg+xml","purpose":"maskable"}]}
