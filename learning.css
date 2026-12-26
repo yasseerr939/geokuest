@@ -5,3 +5,38 @@
 .home-games a.visual-game{text-decoration:none;display:flex;flex-direction:column}.game-learning-note{text-align:center;max-width:100%;overflow-wrap:anywhere}.game-learning-note:empty{min-height:1.75rem}#result-learning-note{margin:8px 0 14px;padding:12px;line-height:1.45}
 .atlas-country{fill:color-mix(in srgb,var(--map-land,#97b99d) 45%,#739a79);stroke:color-mix(in srgb,var(--learn-text) 45%,var(--learn-card));stroke-width:.65}.atlas-country:hover,.atlas-country:focus{fill:#e2b76c}.atlas-other{fill:#b3bfc0;stroke:#e6eeea}.learn-hero{padding:clamp(22px,3vw,34px)}.learn-hero p:last-child{margin-bottom:0}.learn-hero+.capital-game{margin-top:0}main:has(.capital-game) .learn-hero{padding:20px 26px;margin-bottom:16px}main:has(#capital-round:not([hidden])) .learn-hero{padding:12px 24px;margin-top:3px;margin-bottom:12px}main:has(#capital-round:not([hidden])) .learn-hero .eyebrow,main:has(#capital-round:not([hidden])) .learn-hero p:last-child{display:none}main:has(#capital-round:not([hidden])) .learn-hero h1{font-size:30px;margin:0}main:has(#capital-round:not([hidden])) .crumbs{margin-bottom:5px}main:has(#capital-round:not([hidden])) #capital-question{margin:8px 0}main:has(#capital-round:not([hidden])) #capital-question .learn-flag{width:128px;height:80px}.more-countries{display:inline-flex;margin-top:10px;font-size:13px;font-weight:750;color:var(--text-main);text-decoration:underline;text-underline-offset:3px}.learn-tool:first-child:hover{box-shadow:0 6px 15px #21382224}
 .demo-capital{background:transparent!important}.capital-demo-options{max-width:210px}.capital-prompt{font-size:clamp(19px,3.8vw,27px);line-height:1.28;margin:0 0 16px;color:var(--text-main)}.capital-quiz #quiz-flag-img{max-height:116px;max-width:178px}.capital-quiz #quiz-feedback{width:100%;min-height:30px;line-height:1.55}.capital-quiz .game-learning-note:not(:empty){border-radius:16px;background:var(--surface-soft);border:1px solid var(--border-soft);padding:11px 15px;font-weight:650;color:var(--text-main)}.capital-continue{min-width:160px;margin-top:12px;align-self:center}#capital-continue[hidden],#capital-review-btn[hidden],#capital-prompt[hidden]{display:none!important}
+.worksheet-head{border-bottom:1px solid var(--learn-line);padding-bottom:8px;margin-bottom:12px}.worksheet-brand{font-size:12px;font-weight:650}.worksheet-questions li .worksheet-prompt{display:inline-block}.worksheet-questions .answer-line{max-width:none;min-width:100px}.worksheet-geo .answer-line{display:block;width:100%;margin:7px 0 0}.worksheet-key ol{column-gap:24px}
+
+/* Kuest: impresión económica A4 */
+@media print{
+ @page{size:A4;margin:12mm 13mm}
+ html,body{background:#fff!important;color:#111!important;background-image:none!important;min-height:0!important}
+ body:before,body:after{display:none!important}
+ body.editorial-page #worksheet{background:#fff!important;color:#111!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;max-width:none!important;width:100%!important;padding:0!important;margin:0!important;font:10.5pt/1.35 Arial,sans-serif!important}
+ body.editorial-page #worksheet *{color:#111!important;background-color:transparent!important;background-image:none!important;box-shadow:none!important;text-shadow:none!important}
+ body.editorial-page #worksheet h1{font-size:17pt!important;line-height:1.15!important;margin:0 0 5pt!important}
+ body.editorial-page #worksheet h2{font-size:13pt!important;line-height:1.2!important;margin:8pt 0 4pt!important;break-after:avoid}
+ body.editorial-page #worksheet h3,body.editorial-page #worksheet h4{font-size:10.5pt!important;line-height:1.2!important;margin:6pt 0 3pt!important;break-after:avoid}
+ body.editorial-page #worksheet p{margin:3pt 0 5pt!important;orphans:2;widows:2}
+ body.editorial-page #worksheet table{width:100%!important;border-collapse:collapse!important;margin:4pt 0 7pt!important;break-inside:auto;font-size:10pt!important}
+ body.editorial-page #worksheet thead{display:table-header-group}
+ body.editorial-page #worksheet tr{break-inside:avoid}
+ body.editorial-page #worksheet th,body.editorial-page #worksheet td{border:0!important;border-bottom:.5pt solid #aaa!important;padding:2.5pt 4pt!important;vertical-align:top;overflow-wrap:normal!important}
+ body.editorial-page #worksheet th{border-bottom:.75pt solid #555!important;text-align:left}
+ body.editorial-page #worksheet li{break-inside:avoid;margin:4pt 0!important}
+ body.editorial-page #worksheet hr{border:0;border-bottom:.5pt solid #aaa;margin:5pt 0}
+}
+
+@media print{
+ body.editorial-page:has(#worksheet) #contenido>*:not(#worksheet){display:none!important}
+ body.editorial-page:has(#worksheet) #contenido{display:block!important;max-width:none!important;margin:0!important;padding:0!important}
+ #worksheet .worksheet-head{border-bottom:.5pt solid #777;padding:0 0 4pt;margin:0 0 5pt}
+ #worksheet .worksheet-brand{font-size:9pt}
+ #worksheet .worksheet-questions{padding-left:17pt;margin:4pt 0;column-gap:17pt}
+ #worksheet .worksheet-capital,#worksheet .worksheet-flag{columns:2}
+ #worksheet .worksheet-questions li{margin:0 0 7pt!important;break-inside:avoid}
+ #worksheet .answer-line{display:block;width:100%;min-width:0;max-width:none;margin:0;height:12pt;border-bottom:.5pt solid #888}
+ #worksheet .worksheet-flag .learn-flag{width:38mm;height:22mm;object-fit:contain;print-color-adjust:exact;-webkit-print-color-adjust:exact;border:0;border-radius:0}
+ #worksheet .worksheet-key{break-before:page}
+ #worksheet .worksheet-key[hidden]{display:none!important}
+}
