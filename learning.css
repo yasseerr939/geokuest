@@ -40,3 +40,5 @@
  #worksheet .worksheet-key{break-before:page}
  #worksheet .worksheet-key[hidden]{display:none!important}
 }
+
+@media screen{body.editorial-page #worksheet{background:#fff!important;color:#171717!important;border:1px solid #ddd!important;border-radius:4px!important;box-shadow:none!important}body.editorial-page #worksheet *{color:#171717!important;background-color:transparent!important;box-shadow:none!important}#worksheet .worksheet-head{border-color:#aaa}#worksheet .answer-line{border-color:#aaa}}
