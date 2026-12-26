@@ -221,3 +221,7 @@ https://geokuest.pages.dev/mapas
 https://geokuest.pages.dev/oceania
 https://geokuest.pages.dev/practica/
 https://geokuest.pages.dev/sobre/
+https://geokuest.pages.dev/guias/coordenadas/
+https://geokuest.pages.dev/guias/escalas/
+https://geokuest.pages.dev/guias/aprender-mapas/
+https://geokuest.pages.dev/guias/

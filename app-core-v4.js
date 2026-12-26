@@ -439,7 +439,7 @@ const retiredThemeIds=new Set(["dune","arctic","alpine","kyoto","astral","herita
       saved.coins += 50;
       persist();
       updateUI();
-      if (prefs.motion!==false && typeof confetti === "function") confetti({ particleCount: 40, spread: 55, origin: { y: 0.6 } });
+      if (prefs.motion!==false) kuestCelebrate(14);
       showToast("¡+50 monedas diarias!", "🎁");
     }
 
@@ -571,7 +571,7 @@ let shopTab = "themes";
     function nextQuizQuestion() {
       if(state.screen!=="quiz"||!gameActive)return;
       if (state.quizRound >= state.quizPool.length) {stopGame();gameHud();achievementFinish(state.quizCapital?"capital":"quiz",state.quizScore,state.quizPool.length);if(state.daily){saved.dailyChallenge={day:state.dailyDay,score:state.quizScore};persist();refreshChallenge();}else if(!state.reviewMode)best(state.quizCapital?"capital":"quiz",state.quizScore,state.quizPool.length);
-        if (prefs.motion!==false && typeof confetti === "function") confetti({ particleCount: 60, spread: 70, origin: { y: 0.6 } });
+        if (prefs.motion!==false) kuestCelebrate(22);
         document.getElementById("results-title").textContent = state.daily?"¡Desafío diario completado!":state.quizCapital?"¡Capitales completado!":"¡Quiz completado!";
         document.getElementById("results-subtitle").textContent = `Acertaste ${state.quizScore} de ${state.quizPool.length}.`;
         resultDetails(state.quizScore);document.getElementById("results-score").textContent = `${state.quizScore}/${state.quizPool.length}`;
@@ -1141,3 +1141,17 @@ function extraSettings(){if(currentPage!=="ajustes")return;const el=document.que
     else if (entry.get('game') === 'drag') startDragMap();
     else if(entry.get('coins')==='1'&&!currentPage){const u=new URL(location.href);u.searchParams.delete('coins');history.replaceState(null,'',u.pathname+u.search+u.hash);openCoinsInfo();}
   
+function kuestCelebrate(count=14){
+  if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||!document.body.animate)return;
+  const layer=document.createElement('div');layer.setAttribute('aria-hidden','true');
+  Object.assign(layer.style,{position:'fixed',inset:'0',pointerEvents:'none',zIndex:'90',overflow:'hidden'});
+  document.body.append(layer);
+  const colors=['#4b8b65','#e6b958','#79a6a0','#f2d89b'];
+  for(let i=0;i<Math.min(count,24);i++){
+    const dot=document.createElement('span');
+    Object.assign(dot.style,{position:'absolute',left:'50%',top:'60%',width:'7px',height:'7px',borderRadius:'2px',background:colors[i%colors.length]});
+    layer.append(dot);const angle=Math.PI*2*i/count,d=80+Math.random()*70;
+    dot.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+Math.cos(angle)*d+'px,'+(Math.sin(angle)*d+50)+'px) rotate(230deg)',opacity:0}],{duration:550+Math.random()*250,easing:'ease-out'});
+  }
+  setTimeout(()=>layer.remove(),850);
+}

@@ -77,7 +77,6 @@
 
 
   <!-- Canvas Confetti -->
-  <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
   
   <link rel="preconnect" href="https://flagcdn.com" crossorigin>
@@ -89,7 +88,7 @@
 
 <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#28563d"><link rel="stylesheet" href="/app-core-v4.css">
 <link rel="stylesheet" href="/atlas-renewal.css">
-<script src="/atlas-renewal.js"></script>
+<script defer src="/atlas-renewal.js"></script>
 <link rel="stylesheet" href="/navigation-v5.css"><link rel="stylesheet" href="/learning.css">
 </head>
 <body class="flex flex-col antialiased">
@@ -163,7 +162,7 @@
 
       <div id="rank-summary" class="rank-summary"></div><div class="home-games grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 w-full max-w-5xl"><button onclick="openQuizSetup()" class="visual-game glass-card rounded-4xl text-left"><div class="demo-wrap"><div class="game-demo demo-quiz"><span class="demo-flag" aria-hidden="true"></span><div class="demo-options"><span>Italia ✓</span><span>Francia</span><span>Irlanda</span><span>México</span></div></div></div><h2 data-en="Flags">Banderas</h2><p data-en="Pick the answer">Elige la respuesta</p><div class="play-cta"><span data-en="Play">Jugar</span><span>→</span></div></button><button onclick="openGameSetup('map')" class="visual-game glass-card rounded-4xl text-left"><div class="demo-wrap"><div class="game-demo demo-type"><span class="demo-flag" aria-hidden="true"></span><div class="demo-input">Italia<span>✓</span></div></div></div><h2 data-en="Name the country">Escribe el país</h2><p data-en="Type its name">Escribe su nombre</p><div class="play-cta"><span data-en="Play">Jugar</span><span>→</span></div></button><button onclick="openGameSetup('drag')" class="visual-game glass-card rounded-4xl text-left"><div class="demo-wrap"><div class="game-demo demo-map"><svg viewBox="0 0 220 100" aria-hidden="true"><path d="M25 25 48 13 74 20 85 40 65 51 58 76 43 65 39 44Z M105 23 130 10 165 17 194 29 177 49 151 43 139 60 126 45 110 43Z M110 48 134 50 144 66 128 90 114 75Z M171 70 195 64 207 79 183 87Z" fill="#c2d7b6" stroke="#fff" stroke-width="2"/><circle cx="128" cy="40" r="9" fill="#43805a" stroke="#fff" stroke-width="3"/><path d="M128 40 160 72" stroke="#43805a" stroke-width="2" stroke-dasharray="4 4"/></svg><span class="demo-flag" aria-hidden="true"></span></div></div><h2 data-en="Locate the country">Ubica el país</h2><p data-en="Find it on the map">Encuéntralo en el mapa</p><div class="play-cta"><span data-en="Play">Jugar</span><span>→</span></div></button><a id="capital-mode-link" href="/capitales/" onclick="event.preventDefault();openQuizSetup('capital')" class="visual-game glass-card rounded-4xl text-left"><div class="demo-wrap"><div class="game-demo demo-capital" aria-hidden="true"><span class="demo-flag"></span><div class="demo-options capital-demo-options"><span>Roma ✓</span><span>París</span><span>Lisboa</span><span>Madrid</span></div></div></div><h2>Capitales</h2><p>Identifica su capital</p><div class="play-cta"><span>Jugar</span><span>→</span></div></a></div>
 <a href="/biblioteca/" class="library-entrance"><span class="library-mark" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8Q9 3 3 7v19q7-4 13 0 6-4 13 0V7Q23 3 16 8v18"/><path d="M7 11h5m8 0h5M7 15h5m8 0h5"/></svg></span><span><strong>Biblioteca geográfica</strong><small>Atlas, cursos, 195 fichas y herramientas</small></span><b aria-hidden="true">›</b></a>
-<div class="glass-card rounded-3xl w-full max-w-5xl px-5 py-4 text-left"><h2 class="font-display font-bold text-xl text-cocoa-900">Guías de geografía</h2><p class="text-sm text-cocoa-800 mb-2">Consulta países, banderas, capitales y mapas de cada continente.</p><nav aria-label="Guías por tema" class="flex flex-wrap gap-x-4 gap-y-2 text-sm font-bold"><a href="/banderas">Banderas</a><a href="/capitales/">Capitales</a><a href="/mapas">Mapas</a><a href="/europa">Europa</a><a href="/africa">África</a><a href="/america">América</a><a href="/asia">Asia</a><a href="/oceania">Oceanía</a></nav></div>
+<div class="glass-card rounded-3xl w-full max-w-5xl px-5 py-4 text-left"><h2 class="font-display font-bold text-xl text-cocoa-900">Guías de geografía</h2><p class="text-sm text-cocoa-800 mb-2">Aprende a leer mapas, calcular distancias y memorizar países. Consulta explicaciones, ejercicios resueltos y material imprimible.</p><nav aria-label="Guías por tema" class="flex flex-wrap gap-x-4 gap-y-2 text-sm font-bold"><a href="/guias/">Guías de estudio y ejercicios</a><a href="/banderas">Banderas</a><a href="/capitales/">Capitales</a><a href="/mapas">Mapas</a><a href="/europa">Europa</a><a href="/africa">África</a><a href="/america">América</a><a href="/asia">Asia</a><a href="/oceania">Oceanía</a></nav></div>
 </section>
 
     <!-- ==================== 2. QUIZ SETUP MODAL ==================== -->
@@ -326,7 +325,7 @@
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
       <p>© 2026 <strong>GeoKuest</strong> — Aprende geografía jugando.</p>
       <div class="flex flex-wrap justify-center items-center gap-4">
-        <a href="/sobre/">Sobre GeoKuest</a><a href="/contacto/">Contacto</a><a href="/ayuda/">Preguntas frecuentes</a><a href="/legal/#terminos">Términos</a><a href="/legal/#privacidad">Privacidad</a><a href="/legal/#cookies">Cookies</a>
+        <a href="/sobre/">Quiénes somos</a><a href="/contacto/">Contacto</a><a href="/ayuda/">Preguntas frecuentes</a><a href="/legal/#terminos">Términos</a><a href="/legal/#privacidad">Privacidad</a><a href="/legal/#cookies">Cookies</a>
       </div>
     </div>
   </footer>
@@ -399,7 +398,7 @@
   </div>
 
   <!-- ==================== JAVASCRIPT ==================== -->
-  <script src="/learning-data.js"></script><script src="/app-core-v4.js?v=20261226-mapfix"></script>
-<script src="/header-v4.js"></script>
-<script src="/discovery-v4.js"></script></body>
+  <script defer src="/learning-data.js"></script><script defer src="/app-core-v4.js?v=20261226-guides"></script>
+<script defer src="/header-v4.js"></script>
+<script defer src="/discovery-v4.js"></script></body>
 </html>
