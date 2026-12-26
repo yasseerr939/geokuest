@@ -661,11 +661,30 @@ let shopTab = "themes";
       if (!mapLibrariesPromise) mapLibrariesPromise = Promise.all([["https://d3js.org/d3.v7.min.js","d3"],["https://unpkg.com/topojson-client@3","topojson"]].map(([url,key])=>new Promise((resolve,reject)=>{if(window[key])return resolve();const script=document.createElement("script");script.src=url;script.onload=resolve;script.onerror=()=>{script.remove();reject(new Error("No se pudo cargar el mapa. Inténtalo de nuevo."));};document.head.appendChild(script);}))).catch(e=>{mapLibrariesPromise=null;throw e;});
       return mapLibrariesPromise;
     }
+    // Tiny-country locations from Natural Earth admin-0 tiny countries (public domain).
+    // Cape Verde and Seychelles use the locations of Praia and Victoria respectively.
+    const TINY_COUNTRY_POINTS = {"132":[-23.51,14.92],"174":[43.337943,-11.715556],"212":[-61.353676,15.431584],"275":[35.256649,32.101111],"296":[173.135158,1.364258],"308":[-61.676858,12.108371],"336":[12.450447,41.900704],"422":[35.808634,33.874486],"438":[9.539139,47.126776],"442":[6.090256,49.763919],"462":[73.502231,4.186659],"470":[14.438179,35.882081],"480":[57.58566,-20.302275],"492":[7.397135,43.75027],"520":[166.937483,-0.523069],"548":[166.927066,-15.367957],"583":[158.242015,6.885942],"584":[168.728966,7.31346],"585":[134.579241,7.507494],"659":[-62.578066,17.147172],"662":[-60.977964,13.878097],"670":[-61.201711,13.231854],"674":[12.458794,43.940943],"678":[6.617199,0.246807],"690":[55.45,-4.62],"702":[103.81482,1.359364],"776":[-175.235333,-21.158188],"780":[-61.255189,10.436803],"798":[179.203974,-8.499724],"882":[-172.41373,-13.63737],"052":[-59.554306,13.174672],"048":[50.553638,26.069443],"096":[114.567455,4.434669],"028":[-61.785804,17.072942],"020":[1.547698,42.536813]};
+    function mapFeatureNum(f) {
+      const id = String(f.id ?? "").padStart(3,"0");
+      if(COUNTRY_BY_NUM.has(id)||EXCLUDED_NUMS.has(id)) return id;
+      return ({France:"250",Norway:"578",Palestine:"275","West Bank":"275",Gaza:"275"})[f.properties?.name]||id;
+    }
+    function playableMapFeatures(features) {
+      const normalized=features.map(f=>({...f,id:mapFeatureNum(f)}));
+      return normalized.concat(Object.entries(TINY_COUNTRY_POINTS).map(([id,coordinates])=>({type:"Feature",id,properties:{marker:true},geometry:{type:"Point",coordinates}})));
+    }
+    function initMapRetry(container,key) {
+      container.innerHTML='<div class="w-full h-full flex flex-col gap-3 items-center justify-center p-4 text-center"><p role="alert">No se pudo cargar el mapa. Comprueba tu conexión.</p><button type="button" class="btn-plump btn-plump-amber">Reintentar</button></div>';
+      container.querySelector("button").onclick=()=>key==="dragmap"?startDragMap(state.practice):startMapType();
+    }
     async function initMap(key, containerId, onCountryClick) {
       const container = document.getElementById(containerId);
+      const tokenAtLoad=gameToken;
+      delete maps[key];
       container.innerHTML = `<div class="w-full h-full flex items-center justify-center text-sm font-bold text-cocoa-800">Cargando mapa mundial...</div>`;
       try {
         const [, topo] = await Promise.all([loadMapLibraries(), loadWorldData()]);
+        if(tokenAtLoad!==gameToken||state.screen!==key)return false;
         const countriesGeo = topojson.feature(topo, topo.objects.countries);
         const width = 960, height = 500;
         container.innerHTML = "";
@@ -678,28 +697,42 @@ let shopTab = "themes";
         const g = svg.append("g");
         const projection = d3.geoNaturalEarth1().fitSize([width - 24, height - 24], countriesGeo);
         const path = d3.geoPath(projection);
-        const zoom = d3.zoom().scaleExtent([1, 8]).on("zoom", (e) => g.attr("transform", e.transform));
+        const markerPath=d3.geoPath(projection);
+        const markerRadius=()=>Math.min(18,Math.max(4.5,6*width/Math.max(320,svg.node().clientWidth||width)));
+        const features=playableMapFeatures(countriesGeo.features);
+        const usable=new Set(features.filter(f=>COUNTRY_BY_NUM.has(f.id)&&f.geometry).map(f=>f.id));
+        const zoom = d3.zoom().scaleExtent([1, 32]).on("zoom", (e) => {
+          g.attr("transform", e.transform);
+          markerPath.pointRadius(markerRadius()/e.transform.k);
+          g.selectAll('.country-marker').attr('d',markerPath);
+        });
         svg.call(zoom);
+        markerPath.pointRadius(markerRadius());
 
         const paths = g.selectAll("path")
-          .data(countriesGeo.features)
+          .data(features)
           .enter()
           .append("path")
-          .attr("d", path)
+          .attr("d", d=>d.properties?.marker?markerPath(d):path(d))
           .attr("class", d => {
             const num = String(d.id).padStart(3, "0");
-            return EXCLUDED_NUMS.has(num) ? "country-path country-excluded" : "country-path";
+            return !COUNTRY_BY_NUM.has(num)||EXCLUDED_NUMS.has(num) ? "country-path country-excluded" : d.properties?.marker ? "country-path country-marker" : "country-path";
           })
+          .attr("vector-effect",d=>d.properties?.marker?"non-scaling-stroke":null)
+          .style("stroke",d=>d.properties?.marker?"#596a70":null)
+          .style("stroke-width",d=>d.properties?.marker?"1.1px":null)
           .attr("data-num", d => String(d.id).padStart(3, "0"))
           .on("click", function (e, d) {
             const num = String(d.id).padStart(3, "0");
-            if (EXCLUDED_NUMS.has(num)) return;
+            if (EXCLUDED_NUMS.has(num)||!COUNTRY_BY_NUM.has(num)) return;
             if (onCountryClick) onCountryClick(num, d, this);
           });
 
-        maps[key] = { svg, g, zoom, path, paths, features: countriesGeo.features, width, height };
+        maps[key] = { svg, g, zoom, path, paths, features, usable, width, height };
+        return true;
       } catch (err) {
-        container.innerHTML = `<div class="w-full h-full flex items-center justify-center text-sm font-bold text-rose-500 p-4 text-center">${err.message}</div>`;
+        if(tokenAtLoad===gameToken&&state.screen===key)initMapRetry(container,key);
+        return false;
       }
     }
 
@@ -712,12 +745,13 @@ let shopTab = "themes";
     function focusOnCountry(key, numId, highlightClass) {
       const m = maps[key];
       if (!m) return;
-      const feature = m.features.find(f => String(f.id).padStart(3, "0") === numId);
+      const matching=m.features.filter(f=>String(f.id).padStart(3,"0")===numId);
+      const feature=matching.find(f=>f.properties?.marker)||matching[0];
       if (!feature) return;
       const [[x0, y0], [x1, y1]] = m.path.bounds(feature);
       const dx = Math.max(10, x1 - x0), dy = Math.max(10, y1 - y0);
       const x = (x0 + x1) / 2, y = (y0 + y1) / 2;
-      const scale = Math.max(1.5, Math.min(5.5, 0.5 / Math.max(dx / m.width, dy / m.height)));
+      const scale = Math.max(1.5, Math.min(feature.properties?.marker?16:8, 0.5 / Math.max(dx / m.width, dy / m.height)));
       m.svg.transition().duration(650).call(
         m.zoom.transform,
         d3.zoomIdentity.translate(m.width / 2 - scale * x, m.height / 2 - scale * y).scale(scale)
@@ -731,12 +765,16 @@ let shopTab = "themes";
     async function startMapType() {stopGame();state.daily=false;state.practice=false;state.sessionCoins=0;
       state.streak = 0; updateUI();
       showScreen("maptype");
-      state.mapTypePool = shuffle(getFilteredCountries());
+      state.mapTypeCurrent=null;state.mapTypePool = shuffle(getFilteredCountries());
       state.mapTypeFound = new Set();
       document.getElementById("maptype-total").textContent = state.mapTypePool.length;
       updateMapTypeStats();
-      const token=gameToken;await initMap("maptype", "maptype-svg-container", null);
-      if(token!==gameToken||state.screen!=="maptype")return;beginGame("map");nextMapTypeCountry();
+      const token=gameToken;const ready=await initMap("maptype", "maptype-svg-container", null);
+      if(!ready||token!==gameToken||state.screen!=="maptype")return;
+      state.mapTypePool=state.mapTypePool.filter(c=>maps.maptype.usable.has(c.num));
+      document.getElementById("maptype-total").textContent=state.mapTypePool.length;updateMapTypeStats();
+      if(!state.mapTypePool.length){initMapRetry(document.getElementById("maptype-svg-container"),"maptype");return;}
+      beginGame("map");nextMapTypeCountry();
     }
 
     function updateMapTypeStats() {
@@ -839,13 +877,16 @@ let shopTab = "themes";
     async function startDragMap(practice=false) {stopGame();state.daily=false;state.practice=practice;state.sessionCoins=0;
       state.streak = 0; updateUI();
       showScreen("dragmap");
-      state.dragPool = shuffle(getFilteredCountries());
+      state.dragCurrent=null;state.dragPool = shuffle(getFilteredCountries());
       state.dragFound = new Set();
       state.dragLives = practice?Infinity:Number(prefs.difficulty)||3;
       state.dragScore = 0;
       updateDragHUD();
-      const token=gameToken;await initMap("dragmap", "dragmap-svg-container", (numId, d, pathEl) => checkDragDrop(numId, pathEl));
-      if(token!==gameToken||state.screen!=="dragmap")return;beginGame("drag",practice);nextDragCountry();
+      const token=gameToken;const ready=await initMap("dragmap", "dragmap-svg-container", (numId, d, pathEl) => checkDragDrop(numId, pathEl));
+      if(!ready||token!==gameToken||state.screen!=="dragmap")return;
+      state.dragPool=state.dragPool.filter(c=>maps.dragmap.usable.has(c.num));
+      if(!state.dragPool.length){initMapRetry(document.getElementById("dragmap-svg-container"),"dragmap");return;}
+      beginGame("drag",practice);nextDragCountry();
     }
 
     function updateDragHUD() {
@@ -862,7 +903,7 @@ let shopTab = "themes";
       state.dragCurrent = remaining[0];
       setFlagImage("drag-flag-img", state.dragCurrent);
       document.getElementById("drag-region-label").textContent = REGION_LABELS[state.dragCurrent.region];
-      document.getElementById("drag-feedback").textContent = "Arrastra la bandera o toca su país en el mapa.";
+      document.getElementById("drag-feedback").textContent = tr("Arrastra la bandera o toca su país. Los círculos representan países pequeños; amplía para distinguirlos.","Drag or tap the country. Circles represent small countries; zoom in to distinguish them.");
     }
 
     function checkDragDrop(targetNumId, pathEl) {
@@ -875,7 +916,7 @@ let shopTab = "themes";
         const earned = addCoins(25);
         updateDragHUD();
         showToast(`¡${cname(state.dragCurrent)}! +${earned} 🪙`, "📍");
-        d3.select(pathEl).classed("country-hint", false).classed("country-found", true);
+        maps.dragmap.paths.filter(d=>d.id===targetNumId).classed("country-hint", false).classed("country-found", true);
         nextDragCountry();
       } else {
         const wrong = COUNTRY_BY_NUM.get(targetNumId);
@@ -921,7 +962,7 @@ let shopTab = "themes";
       const sticker = document.getElementById("drag-sticker");
       let isDragging = false, clone = null, lastHovered = null;
       sticker.addEventListener("pointerdown", e => {
-        if (!state.dragCurrent) return;
+        if (!state.dragCurrent||!gameActive) return;
         isDragging = true;
         clone = sticker.cloneNode(true);
         clone.classList.add("sticker-floating");
@@ -945,16 +986,16 @@ let shopTab = "themes";
           lastHovered = null;
         }
       });
-      window.addEventListener("pointerup", () => {
+      window.addEventListener("pointercancel",()=>{if(!isDragging)return;isDragging=false;sticker.style.opacity="1";clone?.remove();clone=null;lastHovered?.classList.remove("country-drag-over");lastHovered=null;});
+      window.addEventListener("pointerup", e => {
         if (!isDragging) return;
         isDragging = false;
         sticker.style.opacity = "1";
         if (clone) { clone.remove(); clone = null; }
-        if (lastHovered) {
-          lastHovered.classList.remove("country-drag-over");
-          checkDragDrop(lastHovered.getAttribute("data-num"), lastHovered);
-          lastHovered = null;
-        }
+        if(lastHovered)lastHovered.classList.remove("country-drag-over");
+        lastHovered=null;
+        const target=document.elementFromPoint(e.clientX,e.clientY);
+        if(target?.classList.contains("country-path")&&!target.classList.contains("country-excluded"))checkDragDrop(target.getAttribute("data-num"),target);
       });
     })();
 
