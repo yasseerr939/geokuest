@@ -227,3 +227,4 @@ https://geokuest.pages.dev/guias/aprender-mapas/
 https://geokuest.pages.dev/guias/
 https://geokuest.pages.dev/guias/transferir-progreso/
 https://geokuest.pages.dev/guias/curso-aplicado/
+https://geokuest.pages.dev/descubrimiento-del-dia/
