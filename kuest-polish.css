@@ -121,3 +121,26 @@ body #kd-home a:focus-visible{outline:2px solid var(--ku-accent);outline-offset:
 .ku-editorial-credit{font-size:.875rem;flex-basis:100%;margin-top:8px;line-height:1.55}.ku-editorial-credit a{text-underline-offset:3px}
 
 .ku-study .ks-option>span:last-child{min-width:0;overflow-wrap:anywhere}.ku-study .ks-context{white-space:pre-line}.ku-study .ks-pills button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--ku-brand)}
+
+
+
+.ku-study .ks-overview strong{font-size:clamp(2rem,4vw,2.7rem);letter-spacing:-.04em}
+.ku-study .ks-overview progress::-webkit-progress-bar,.ku-study .ks-panel progress::-webkit-progress-bar{background:var(--ku-line);border-radius:8px}
+.ku-study .ks-overview progress::-webkit-progress-bar{background:#ffffff33}
+.ku-study .ks-overview progress::-webkit-progress-value{background:#e8c986;border-radius:8px}
+.ku-study .ks-panel progress::-webkit-progress-value{background:var(--ku-brand);border-radius:8px}
+.ku-study .ks-overview progress::-moz-progress-bar{background:#e8c986;border-radius:8px}
+.ku-study .ks-panel progress::-moz-progress-bar{background:var(--ku-brand);border-radius:8px}
+.ku-study .ks-option span:last-child{min-width:0;white-space:normal}
+.ku-menu-study{display:flex;align-items:center;margin:6px 0 0;padding:11px 12px;border-top:1px solid var(--ku-line);font-weight:750;color:var(--ku-accent);text-decoration:none;font-size:.88rem;min-height:44px}
+
+#screen-home:not(.hidden){padding:12px 0 36px}
+#screen-home #kd-home{max-width:64rem!important;margin-top:0!important;margin-bottom:20px!important}
+#screen-home .home-intro{margin:0 auto 21px}
+#screen-home .ku-study-link{margin:9px auto 16px}
+#site-header .ku-geo-nav{display:none;align-items:center;gap:3px;white-space:nowrap;min-width:0}
+#site-header .ku-geo-nav a{color:var(--text-main);font-size:.84rem;font-weight:750;padding:9px 10px;display:inline-flex;align-items:center;min-height:42px;text-decoration:none;border-radius:11px}
+#site-header .ku-geo-nav a[aria-current=page]{background:var(--surface-soft);color:var(--ui-brand,var(--text-main))}
+#site-header .ku-geo-nav a:hover{background:var(--surface-soft)}
+@media(min-width:1180px){#site-header .ku-geo-nav{display:flex}#site-header .nav-menu>summary .hidden{display:none!important}}
+@media(max-width:600px){#screen-home:not(.hidden){padding:8px 0 28px}#screen-home .home-intro{margin-bottom:16px}}
