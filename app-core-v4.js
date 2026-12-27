@@ -587,8 +587,8 @@ let shopTab = "themes";
       document.getElementById("quiz-progress").style.width = `${(state.quizRound / state.quizPool.length) * 100}%`;
       setFlagImage("quiz-flag-img", state.quizCurrent);
       document.getElementById("quiz-feedback").textContent = "";
-      const cap=state.quizCapital,now=CAPITALS.get(state.quizCurrent.iso2),prompt=document.getElementById("capital-prompt");prompt.hidden=!cap;prompt.textContent=cap?(state.quizCurrent.iso2==="nr"?"¿Dónde está la sede de gobierno de ":"¿Cuál es la capital de ")+cname(state.quizCurrent)+"?":"";document.getElementById("screen-quiz").classList.toggle("capital-quiz",cap);
-      let distractors;if(cap){const used=new Set([now?.capital]);const choices=shuffle(COUNTRIES.filter(c=>c.iso2!==state.quizCurrent.iso2&&CAPITALS.has(c.iso2)));const near=choices.filter(c=>c.region===state.quizCurrent.region),far=choices.filter(c=>c.region!==state.quizCurrent.region);distractors=[];for(const c of [...near,...far]){const city=CAPITALS.get(c.iso2).capital;if(!used.has(city)){used.add(city);distractors.push(c);}if(distractors.length===3)break;}}else distractors=shuffle(COUNTRIES.filter(c=>c.iso2!==state.quizCurrent.iso2)).slice(0,3);
+      const cap=state.quizCapital,now=CAPITALS.get(state.quizCurrent.iso2),prompt=document.getElementById("capital-prompt");prompt.hidden=!cap;const capitalRole={nr:"¿Cuál es la sede de gobierno de ",za:"¿Cuál es la capital administrativa de ",sz:"¿Cuál es la capital administrativa de ",bo:"¿Cuál es la capital constitucional de ",lk:"¿Cuál es la capital legislativa de ",ch:"¿Cuál es la ciudad federal de ",nl:"¿Cuál es la capital oficial de "};prompt.textContent=cap?(capitalRole[state.quizCurrent.iso2]||"¿Cuál es la capital de ")+cname(state.quizCurrent)+"?":"";document.getElementById("screen-quiz").classList.toggle("capital-quiz",cap);
+      let distractors;if(cap){const used=new Set([now?.capital]);const choices=shuffle(COUNTRIES.filter(c=>c.iso2!==state.quizCurrent.iso2&&CAPITALS.has(c.iso2)));const near=choices.filter(c=>c.region===state.quizCurrent.region),far=choices.filter(c=>c.region!==state.quizCurrent.region);distractors=[];for(const c of [...near,...far]){const city=CAPITALS.get(c.iso2).capital;if(!used.has(city)){used.add(city);distractors.push(c);}if(distractors.length===3)break;}}else {const current=state.quizCurrent,ambiguous=[["td","ro"],["id","mc"]],blocked=new Set(ambiguous.find(g=>g.includes(current.iso2))||[current.iso2]);const pool=shuffle(COUNTRIES.filter(c=>!blocked.has(c.iso2)&&c.iso2!==current.iso2));const near=pool.filter(c=>c.region===current.region),far=pool.filter(c=>c.region!==current.region);distractors=[...near.slice(0,2),...far,...near.slice(2)].slice(0,3);}
       const options = shuffle([state.quizCurrent, ...distractors]);
       const container = document.getElementById("quiz-options");
       container.innerHTML = "";
@@ -624,9 +624,9 @@ let shopTab = "themes";
             b.className = "quiz-opt-btn w-full py-4 px-5 rounded-3xl bg-emerald-500/20 border-2 border-emerald-500 font-bold text-emerald-600 text-base";
           }
         });
-        document.getElementById("quiz-feedback").innerHTML = `<span class="text-rose-500">Era ${cname(state.quizCurrent)}</span>`;learningFeedback("quiz-feedback",state.quizCurrent,state.quizCapital?"Respuesta:":"Era "+cname(state.quizCurrent)+".");
+        document.getElementById("quiz-feedback").innerHTML = `<span class="text-rose-500">${state.quizCapital?(CAPITALS.get(state.quizCurrent.iso2)?.capital||cname(state.quizCurrent)):cname(state.quizCurrent)}</span>`;learningFeedback("quiz-feedback",state.quizCurrent,state.quizCapital?"Respuesta:":"Era "+cname(state.quizCurrent)+".");
       }
-      if(!correct&&loseLife())return;const run=state.quizRun;const advance=()=>{if(state.quizRun===run&&gameActive){document.getElementById("capital-continue").hidden=true;nextQuizQuestion();}};if(state.quizCapital&&!correct&&!gameEnd){const next=document.getElementById("capital-continue");next.hidden=false;next.onclick=advance;return;}if(state.quizRound>=state.quizPool.length&&!state.quizCapital){advance();return;}setTimeout(advance,correct?850:3000);
+      if(!correct&&loseLife())return;const run=state.quizRun;const advance=()=>{if(state.quizRun===run&&gameActive){document.getElementById("capital-continue").hidden=true;nextQuizQuestion();}};if(!correct&&!gameEnd){const next=document.getElementById("capital-continue");next.hidden=false;next.onclick=advance;return;}setTimeout(advance,correct?850:3000);
     }
 
     function useQuizHint() {if(state.daily){showToast("El desafío diario no permite pistas.");return;}
@@ -876,7 +876,7 @@ let shopTab = "themes";
 
     function skipMapTypeCountry() {
       if (!gameActive||!checkDeadline()||!state.mapTypeCurrent) return;
-      state.mapTypePool.push(state.mapTypePool.shift());
+      state.mapTypePool=state.mapTypePool.filter(c=>c.num!==state.mapTypeCurrent.num).concat(state.mapTypeCurrent);
       breakStreak();if(loseLife())return;
       nextMapTypeCountry();
     }
@@ -962,7 +962,7 @@ let shopTab = "themes";
     function skipDragCountry() {
       if (!gameActive||!checkDeadline()||!state.dragCurrent) return;
       breakStreak();if(!state.practice){state.dragLives--;updateDragHUD();if(loseLife())return;}
-      state.dragPool.push(state.dragPool.shift());
+      state.dragPool=state.dragPool.filter(c=>c.num!==state.dragCurrent.num).concat(state.dragCurrent);
       nextDragCountry();
     }
 
