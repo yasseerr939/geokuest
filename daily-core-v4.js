@@ -450,7 +450,7 @@ const retiredThemeIds=new Set(["dune","arctic","alpine","kyoto","astral","herita
     }
 
     // Navigation & Modals
-    function showScreen(name) {if(name==="home"){if(gameActive&&!confirm("¿Salir de la partida? Perderás esta sesión."))return;stopGame();gameHud();expedition=null;state.quizRun=(state.quizRun||0)+1;state.quizLocked=true;state.mapTypeCurrent=null;state.dragCurrent=null;} if(name==="home"&&["tienda","progreso","practica","ajustes","ayuda","desafio","logros","pasaporte","inventario","misiones","expediciones"].includes(currentPage)){location.href=pageUrl("");return;}document.querySelectorAll(".standalone-panel,.standalone-content").forEach(el=>el.classList.add("hidden"));state.screen=name;if(name==="home"){state.practice=false;state.reviewMode=false;}
+    function showScreen(name) {if(name==="home"){if(gameActive&&!confirm("¿Salir de la partida? Perderás esta sesión."))return;stopGame();gameHud();expedition=null;state.quizRun=(state.quizRun||0)+1;state.quizLocked=true;state.mapTypeCurrent=null;state.dragCurrent=null;} if(name==="home"&&["tienda","progreso","practica","ajustes","ayuda","desafio","logros","pasaporte","inventario","misiones","expediciones"].includes(currentPage)){location.href=pageUrl("");return;}document.querySelectorAll(".standalone-panel,.standalone-content").forEach(el=>el.classList.add("hidden"));state.screen=name;document.body.classList.toggle("gk-focus-session",name!=="home");if(name==="home"){state.practice=false;state.reviewMode=false;}
       document.getElementById("streak-pill").hidden = name === "home";
       if (name === "home") { state.streak = 0; updateUI(); }
       ["home", "quiz", "maptype", "dragmap"].forEach(id => {
@@ -577,6 +577,7 @@ let shopTab = "themes";
       }
 
       state.quizLocked = false;
+      dailyNextButton().hidden=true;
       state.quizCurrent = state.quizPool[state.quizRound++];
       document.getElementById("quiz-round").textContent = state.quizRound;
       document.getElementById("quiz-progress").style.width = `${(state.quizRound / state.quizPool.length) * 100}%`;
@@ -617,7 +618,7 @@ let shopTab = "themes";
         });
         document.getElementById("quiz-feedback").innerHTML = `<span class="text-rose-500">Era ${cname(state.quizCurrent)}</span>`;
       }
-      if(chosen.iso2!==state.quizCurrent.iso2&&loseLife())return;const run=state.quizRun;if(state.quizRound>=state.quizPool.length){nextQuizQuestion();return;}setTimeout(()=>{if(state.quizRun===run)nextQuizQuestion();},950);
+      if(chosen.iso2!==state.quizCurrent.iso2&&loseLife())return;const run=state.quizRun;const advance=()=>{if(state.quizRun===run&&gameActive){dailyNextButton().hidden=true;nextQuizQuestion();}};if(!gameEnd){const next=dailyNextButton();next.hidden=false;next.textContent=state.quizRound>=state.quizPool.length?"Ver resultados":"Siguiente pregunta →";next.onclick=advance;}else setTimeout(advance,950);
     }
 
     function useQuizHint() {if(state.daily){showToast("El desafío diario no permite pistas.");return;}
@@ -1102,3 +1103,4 @@ file.onchange=async()=>{const id=++selection;pending=null;restore.hidden=true;pr
     else if (entry.get('game') === 'map') startMapType();
     else if (entry.get('game') === 'drag') startDragMap();
   
+function dailyNextButton(){let b=document.getElementById("capital-continue");if(!b){b=document.createElement("button");b.id="capital-continue";b.type="button";b.className="btn-plump btn-plump-amber capital-continue";b.hidden=true;document.getElementById("quiz-feedback").after(b);}return b;}

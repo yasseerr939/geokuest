@@ -410,3 +410,18 @@
 }
 @media(max-width:520px){#site-header>.glass-card>button:first-child>div{display:none}}
 @media(max-width:380px){#site-header #personal-emblem{display:none!important}#site-header .brand-mark{width:34px;height:34px}#daily-challenge{gap:8px;padding:12px}#daily-challenge .btn-plump{padding:9px 10px;font-size:12px}}
+
+/* Focus mode: preserve every play control and hide unrelated navigation */
+body.gk-focus-session #site-header,body.gk-focus-session #kd-home,body.gk-focus-session #explore,body.gk-focus-session .ku-footer{display:none!important}
+body.gk-focus-session main{padding-top:12px;padding-bottom:24px}
+body.gk-focus-session #screen-quiz:not(.hidden){justify-content:flex-start;max-width:680px}
+body.gk-focus-session #screen-quiz>div.glass-card{padding:clamp(12px,3vw,20px);margin-bottom:14px}
+body.gk-focus-session #quiz-options{gap:9px;margin-bottom:8px}
+body.gk-focus-session #quiz-options button{min-height:51px;padding:12px 14px;border-radius:16px}
+body.gk-focus-session #quiz-feedback{height:auto;min-height:24px;width:100%;line-height:1.5;margin:6px 0}
+body.gk-focus-session #capital-continue:not([hidden]){display:block;width:100%;min-height:48px;margin-top:8px}
+body.gk-focus-session #capital-continue[hidden],.gk-route-continuation[hidden]{display:none!important}
+body.gk-focus-session #game-status{margin:0 auto 10px;width:min(100%,680px)}
+body.gk-focus-session #results-modal>div{max-height:calc(100dvh - 24px);overflow:auto}
+.gk-route-continuation{margin:12px 0;padding:12px;border:1px solid currentColor;border-radius:14px;display:grid;gap:8px;text-align:left}
+.gk-route-continuation p{margin:0}
