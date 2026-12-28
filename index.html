@@ -89,8 +89,8 @@
 <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#28563d"><link rel="stylesheet" href="/app-core-v4.css">
 <link rel="stylesheet" href="/atlas-renewal.css">
 <script defer src="/atlas-renewal.js"></script>
-<link rel="stylesheet" href="/navigation-v5.css"><link rel="stylesheet" href="/learning.css">
-<noscript><style>.hidden{display:none!important} #screen-home{display:block!important} main{max-width:70rem;margin:auto;padding:1rem} a{text-decoration:underline}</style></noscript><link rel="stylesheet" href="/kuest-polish.css?v=3"></head>
+<link rel="stylesheet" href="/navigation-v5.css?v=20261228"><link rel="stylesheet" href="/learning.css">
+<noscript><style>.hidden{display:none!important} #screen-home{display:block!important} main{max-width:70rem;margin:auto;padding:1rem} a{text-decoration:underline}</style></noscript><link rel="stylesheet" href="/kuest-polish.css?v=3"><link rel="stylesheet" href="/home-renewal.css?v=1"></head>
 <body class="flex flex-col antialiased">
 
   <!-- ==================== HEADER ==================== -->
@@ -132,39 +132,43 @@
   <main class="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col"><div id="game-status" class="game-status" hidden></div>
 
     <!-- ==================== 1. HOME SCREEN ==================== -->
-    <section id="screen-home" class="flex-1 flex flex-col items-center animate-pop"><aside id="kd-home" aria-label="Descubrimiento del día"><div class="kd-home-text"><span class="kd-home-label">Descubrimiento del día</span><strong id="kd-home-word">Descubre una ficha nueva</strong><span id="kd-home-meaning">Significado, contexto y reto de comprensión.</span></div><a href="/descubrimiento-del-dia/">Ver ficha <span aria-hidden="true">→</span></a></aside>
-      <div class="home-intro text-center max-w-2xl mx-auto">
-        
-        <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-cocoa-900 tracking-tight mb-2 leading-tight" data-en="Explore the world with GeoKuest.">Explora el mundo con GeoKuest.</h1>
-        <p class="text-cocoa-800 text-sm sm:text-base font-medium opacity-85">
-          <span data-en="Learn geography for free with GeoKuest.">Aprende geografía gratis con GeoKuest: banderas, países y mapas.</span>
-        </p>
-      </div>
-
-      <button id="daily-challenge" onclick="location.href='/desafio/'" class="glass-card rounded-3xl p-4 mb-5 w-full max-w-5xl text-left flex items-center justify-between gap-3"><span><strong class="block text-lg">Desafío diario</strong><span id="challenge-status" class="text-sm">10 banderas · Un reto nuevo cada día</span></span><span class="btn-plump btn-plump-amber">Jugar →</span></button><!-- Daily Reward Pill -->
-      <button id="daily-reward-btn" onclick="claimDailyReward()" class="mb-5 flex items-center gap-2.5 bg-gradient-to-r from-amber-400 to-mango-500 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-btn-mango hover:scale-105 transition-transform">
-        <span>🎁</span>
-        <span id="daily-reward-text">Reclamar recompensa diaria (+50 🪙)</span>
-      </button>
-
-      <a href="/estudio/" class="ku-study-link"><span><strong>Centro de estudio</strong><small>Retos de razonamiento en tres niveles y acceso rápido a todos los recursos.</small></span><span class="ku-link-action">Abrir</span></a>
-      <!-- Region Quick Filter (Sin emojis, diseño limpio) -->
-      <div class="home-regions flex items-center justify-center flex-wrap gap-2 max-w-full">
-        <button data-region="all" onclick="setRegion('all')" class="region-pill whitespace-nowrap px-4 py-2 rounded-2xl text-sm font-bold transition-all bg-cocoa-900 text-sand-100 shadow-sm">Todo el mundo</button>
-        <button data-region="Europe" onclick="setRegion('Europe')" class="region-pill whitespace-nowrap px-4 py-2 rounded-2xl text-sm font-bold transition-all glass-card text-cocoa-800 hover:bg-peach-100">Europa</button>
-        <button data-region="Americas" onclick="setRegion('Americas')" class="region-pill whitespace-nowrap px-4 py-2 rounded-2xl text-sm font-bold transition-all glass-card text-cocoa-800 hover:bg-peach-100">América</button>
-        <button data-region="Asia" onclick="setRegion('Asia')" class="region-pill whitespace-nowrap px-4 py-2 rounded-2xl text-sm font-bold transition-all glass-card text-cocoa-800 hover:bg-peach-100">Asia</button>
-        <button data-region="Africa" onclick="setRegion('Africa')" class="region-pill whitespace-nowrap px-4 py-2 rounded-2xl text-sm font-bold transition-all glass-card text-cocoa-800 hover:bg-peach-100">África</button>
-        <button data-region="Oceania" onclick="setRegion('Oceania')" class="region-pill whitespace-nowrap px-4 py-2 rounded-2xl text-sm font-bold transition-all glass-card text-cocoa-800 hover:bg-peach-100">Oceanía</button>
-      </div>
-
-      <!-- Active Power-Ups Bar -->
-      <div id="active-boosts-bar" class="hidden flex-wrap items-center justify-center gap-2 mb-5"></div>
-
-      <div id="rank-summary" class="rank-summary"></div><div class="home-games grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 w-full max-w-5xl"><button onclick="openQuizSetup()" class="visual-game glass-card rounded-4xl text-left"><div class="demo-wrap"><div class="game-demo demo-quiz"><span class="demo-flag" aria-hidden="true"></span><div class="demo-options"><span>Italia ✓</span><span>Francia</span><span>Irlanda</span><span>México</span></div></div></div><h2 data-en="Flags">Banderas</h2><p data-en="Pick the answer">Elige la respuesta</p><div class="play-cta"><span data-en="Play">Jugar</span><span>→</span></div></button><button onclick="openGameSetup('map')" class="visual-game glass-card rounded-4xl text-left"><div class="demo-wrap"><div class="game-demo demo-type"><span class="demo-flag" aria-hidden="true"></span><div class="demo-input">Italia<span>✓</span></div></div></div><h2 data-en="Name the country">Escribe el país</h2><p data-en="Type its name">Escribe su nombre</p><div class="play-cta"><span data-en="Play">Jugar</span><span>→</span></div></button><button onclick="openGameSetup('drag')" class="visual-game glass-card rounded-4xl text-left"><div class="demo-wrap"><div class="game-demo demo-map"><svg viewBox="0 0 220 100" aria-hidden="true"><path d="M25 25 48 13 74 20 85 40 65 51 58 76 43 65 39 44Z M105 23 130 10 165 17 194 29 177 49 151 43 139 60 126 45 110 43Z M110 48 134 50 144 66 128 90 114 75Z M171 70 195 64 207 79 183 87Z" fill="#c2d7b6" stroke="#fff" stroke-width="2"/><circle cx="128" cy="40" r="9" fill="#43805a" stroke="#fff" stroke-width="3"/><path d="M128 40 160 72" stroke="#43805a" stroke-width="2" stroke-dasharray="4 4"/></svg><span class="demo-flag" aria-hidden="true"></span></div></div><h2 data-en="Locate the country">Ubica el país</h2><p data-en="Find it on the map">Encuéntralo en el mapa</p><div class="play-cta"><span data-en="Play">Jugar</span><span>→</span></div></button><a id="capital-mode-link" href="/capitales/" onclick="event.preventDefault();openQuizSetup('capital')" class="visual-game glass-card rounded-4xl text-left"><div class="demo-wrap"><div class="game-demo demo-capital" aria-hidden="true"><span class="demo-flag"></span><div class="demo-options capital-demo-options"><span>Roma ✓</span><span>París</span><span>Lisboa</span><span>Madrid</span></div></div></div><h2>Capitales</h2><p>Identifica su capital</p><div class="play-cta"><span>Jugar</span><span>→</span></div></a></div>
-<a href="/biblioteca/" class="library-entrance"><span class="library-mark" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8Q9 3 3 7v19q7-4 13 0 6-4 13 0V7Q23 3 16 8v18"/><path d="M7 11h5m8 0h5M7 15h5m8 0h5"/></svg></span><span><strong>Biblioteca geográfica</strong><small>Atlas, cursos, 195 fichas y herramientas</small></span><b aria-hidden="true">›</b></a>
-<div class="glass-card rounded-3xl w-full max-w-5xl px-5 py-4 text-left"><h2 class="font-display font-bold text-xl text-cocoa-900">Geografía aplicada</h2><a href="/guias/curso-aplicado/" class="inline-block font-bold my-2" style="text-decoration:underline">7 módulos · 76 actividades de aprendizaje →</a><p class="text-sm text-cocoa-800 mb-2">Aprende a leer mapas, calcular distancias y memorizar países. Consulta explicaciones, ejercicios resueltos y material imprimible.</p><a href="/guias/curso-aplicado/#entrenamiento" class="inline-block font-bold mb-3" style="text-decoration:underline">Entrenar cálculos, secuencias y puntos débiles →</a><nav aria-label="Guías por tema" class="flex flex-wrap gap-x-4 gap-y-2 text-sm font-bold"><a href="/guias/">Guías de estudio y ejercicios</a><a href="/guias/transferir-progreso/">Transferir progreso</a><a href="/banderas">Banderas</a><a href="/capitales/">Capitales</a><a href="/mapas">Mapas</a><a href="/europa">Europa</a><a href="/africa">África</a><a href="/america">América</a><a href="/asia">Asia</a><a href="/oceania">Oceanía</a></nav></div>
-</section>
+    <section id="screen-home" class="flex-1 flex flex-col animate-pop gk-home">
+        <div class="gk-hero">
+          <div class="gk-hero-copy">
+            <h1>Aprende geografía a tu ritmo.</h1>
+            <p>Reconoce banderas, descubre países y domina el mapa.</p>
+            <a class="gk-primary" href="#jugar">Elegir un juego <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="gk-hero-map" aria-hidden="true"><div class="gk-orbit"></div><div class="gk-globe"></div><span class="gk-mini-flag gk-f1"></span><span class="gk-mini-flag gk-f2"></span><span class="gk-mini-flag gk-f3"></span></div>
+        </div>
+        <section id="jugar" class="gk-section" aria-labelledby="gk-play-heading">
+          <div class="gk-section-head"><div><h2 id="gk-play-heading">¿Qué quieres practicar?</h2><p>Elige un modo de juego.</p></div><label class="gk-region">Región actual <select id="home-region" onchange="setRegion(this.value)"><option value="all">Todo el mundo</option><option value="Europe">Europa</option><option value="Americas">América</option><option value="Asia">Asia</option><option value="Africa">África</option><option value="Oceania">Oceanía</option></select></label></div>
+          <div class="gk-game-grid">
+            <button type="button" class="gk-mode" onclick="openQuizSetup()"><span class="gk-symbol gk-flag" aria-hidden="true"><i></i></span><span><strong>Banderas actuales</strong><small>Identifica el país</small></span><b aria-hidden="true">›</b></button>
+            <a class="gk-mode gk-history" href="/banderas-historicas/"><span class="gk-symbol gk-old" aria-hidden="true"><i></i></span><span><strong>Banderas históricas</strong><small>Imperios, reinos y más</small></span><b aria-hidden="true">›</b></a>
+            <button type="button" class="gk-mode" onclick="openGameSetup('map')"><span class="gk-symbol gk-type" aria-hidden="true">Aa</span><span><strong>Escribe el país</strong><small>Recuerda su nombre</small></span><b aria-hidden="true">›</b></button>
+            <button type="button" class="gk-mode" onclick="openGameSetup('drag')"><span class="gk-symbol gk-pin" aria-hidden="true"><i></i></span><span><strong>Ubica el país</strong><small>Encuéntralo en el mapa</small></span><b aria-hidden="true">›</b></button>
+            <a id="capital-mode-link" class="gk-mode" href="/capitales/" onclick="event.preventDefault();openQuizSetup('capital')"><span class="gk-symbol gk-cap" aria-hidden="true"><i></i></span><span><strong>Capitales</strong><small>Relaciona país y capital</small></span><b aria-hidden="true">›</b></a>
+            <a class="gk-mode" href="/practica/"><span class="gk-symbol gk-repeat" aria-hidden="true">↻</span><span><strong>Práctica libre</strong><small>Repaso y mapa sin vidas</small></span><b aria-hidden="true">›</b></a>
+          </div>
+          <div id="active-boosts-bar" class="hidden flex-wrap gap-2"></div>
+        </section>
+        <section class="gk-section" aria-labelledby="gk-today-heading"><div class="gk-section-head"><h2 id="gk-today-heading">Hoy en GeoKuest</h2></div>
+          <div class="gk-today-grid"><button id="daily-challenge" type="button" onclick="location.href='/desafio/'"><span><strong>Desafío diario</strong><small id="challenge-status">10 banderas · Un reto nuevo cada día</small></span><span class="btn-plump btn-plump-amber">Jugar →</span></button>
+          <aside id="kd-home" aria-label="Descubrimiento del día"><div class="kd-home-text"><span class="kd-home-label">Descubrimiento del día</span><strong id="kd-home-word">Descubre una ficha nueva</strong><span id="kd-home-meaning">Significado, contexto y reto de comprensión.</span></div><a href="/descubrimiento-del-dia/">Ver ficha <span aria-hidden="true">→</span></a></aside></div>
+        </section>
+        <section id="aprender" class="gk-section" aria-labelledby="gk-learn-heading"><div class="gk-section-head"><h2 id="gk-learn-heading">Explora y aprende</h2></div><div class="gk-resource-grid">
+          <a href="/biblioteca/"><strong>Biblioteca</strong><small>Atlas, fichas, relieve e imprimibles</small><span aria-hidden="true">›</span></a>
+          <a href="/estudio/"><strong>Centro de estudio</strong><small>Lecciones y retos por nivel</small><span aria-hidden="true">›</span></a>
+          <a href="/guias/curso-aplicado/"><strong>Geografía aplicada</strong><small>Mapas, distancias y actividades</small><span aria-hidden="true">›</span></a>
+          <a href="/expediciones/"><strong>Expediciones</strong><small>Recorre el mundo por etapas</small><span aria-hidden="true">›</span></a>
+        </div></section>
+        <section class="gk-section" aria-labelledby="gk-profile-heading"><div class="gk-section-head"><h2 id="gk-profile-heading">Mi GeoKuest</h2><a href="/progreso/" class="gk-textlink">Ver progreso →</a></div>
+          <div id="rank-summary" class="rank-summary"></div>
+          <div class="gk-resource-grid gk-profile-grid"><a href="/pasaporte/"><strong>Pasaporte</strong><span aria-hidden="true">›</span></a><a href="/misiones/"><strong>Misiones</strong><span aria-hidden="true">›</span></a><a href="/logros/"><strong>Logros</strong><span aria-hidden="true">›</span></a><a href="/tienda/"><strong>Tienda</strong><span aria-hidden="true">›</span></a></div>
+          <button id="daily-reward-btn" class="gk-reward" onclick="claimDailyReward()"><span id="daily-reward-text">Reclamar recompensa diaria (+50 monedas)</span></button>
+        </section>
+    </section>
 
     <!-- ==================== 2. QUIZ SETUP MODAL ==================== -->
     <div id="game-config-modal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-center justify-center p-4"><div class="modal-surface rounded-4xl p-6 max-w-sm w-full"><h2 class="font-display font-extrabold text-2xl"></h2><div id="map-config"></div><button class="start-config btn-plump btn-plump-amber w-full">Empezar partida</button><button class="w-full mt-3" onclick="closeModal('game-config-modal')">Cancelar</button></div></div><div id="quiz-setup-modal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-center justify-center p-4">
@@ -321,7 +325,7 @@
   </main>
 
   <!-- ==================== FOOTER ==================== -->
-  <nav id="explore" class="footer-directory" aria-label="GeoKuest"><a href="/banderas" data-en="Flags">Banderas</a><a href="/mapas" data-en="Guess the country">Adivina el país</a><a href="/arrastrar-banderas" data-en="Interactive map">Mapa interactivo</a><a href="/europa" data-en="Europe">Europa</a><a href="/africa" data-en="Africa">África</a><a href="/asia" data-en="Asia">Asia</a><a href="/america" data-en="Americas">América</a><a href="/oceania" data-en="Oceania">Oceanía</a></nav>
+  <nav id="explore" class="footer-directory" aria-label="GeoKuest"><a href="/banderas" data-en="Flags">Banderas actuales</a><a href="/banderas-historicas/">Banderas históricas</a><a href="/mapas" data-en="Guess the country">Adivina el país</a><a href="/arrastrar-banderas" data-en="Interactive map">Mapa interactivo</a><a href="/europa" data-en="Europe">Europa</a><a href="/africa" data-en="Africa">África</a><a href="/asia" data-en="Asia">Asia</a><a href="/america" data-en="Americas">América</a><a href="/oceania" data-en="Oceania">Oceanía</a></nav>
 <footer class="ku-footer"><div class="ku-foot-grid"><div class="ku-foot-intro"><a class="ku-foot-brand" href="/"><img src="/brand-v3.svg" width="36" height="36" alt="" loading="lazy">GeoKuest</a><p>Proyecto educativo independiente y gratuito. Aprende, practica y consulta a tu ritmo.</p></div><nav aria-label="Aprender"><b>Aprender</b><a href="/descubrimiento-del-dia/">Descubrimiento del día</a><a href="/estudio/">Centro de estudio</a><a href="/guias/">Guías de estudio</a><a href="/guias/curso-aplicado/">Curso aplicado</a></nav><nav aria-label="Consultar"><b>Consultar</b><a href="/biblioteca/">Biblioteca</a><a href="/biblioteca/atlas/">Atlas mundial</a><a href="/biblioteca/relieve/">Relieve</a><a href="/biblioteca/imprimibles/">Imprimibles</a><a href="/capitales/">Capitales</a></nav><nav aria-label="Información"><b>Información</b><a href="/sobre/">Quiénes somos</a><a href="/contacto/">Contacto</a><a href="/ayuda/">Ayuda</a><a href="/legal/#privacidad">Privacidad</a><a href="/legal/#terminos">Términos</a><a href="/legal/#cookies">Cookies</a><a href="/ajustes/">Ajustes</a></nav></div><div class="ku-foot-bottom"><span>© 2026 GeoKuest · <a href="/estudio/#creditos">Créditos y referencias</a></span><div class="ku-siblings" aria-label="Otras plataformas Kuest"><a href="https://latinkuest.pages.dev/">LatinKuest</a><a href="https://arabkuest.pages.dev/">ArabKuest</a><a href="https://histokuest.pages.dev/">HistoKuest</a></div></div></footer>
 
   <!-- ==================== MODAL: TIENDA DE TEMAS Y MEJORAS ==================== -->
@@ -393,7 +397,8 @@
 
   <!-- ==================== JAVASCRIPT ==================== -->
   <script defer src="/learning-data.js"></script><script defer src="/app-core-v4.js?v=20261227-audit"></script>
-<script defer src="/header-v4.js"></script>
+<script defer src="/header-v4.js?v=20261228"></script>
 <script defer src="/discovery-v4.js"></script><script defer src="/descubrimiento-del-dia/daily.js?v=2"></script></body>
 </html>
+
 
