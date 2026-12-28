@@ -64,38 +64,41 @@ function updateAvailability(){
 let run=[],idx=0,correct=0,answered=false,misses=[];
 function viewPractice(part){
  for(const id of ["setup","quiz","results"])$(id).hidden=id!==part;
+ document.body.classList.toggle("in-session",part!=="setup");
 }
 function start(review=false){
  const pool=review?progress.errors.map(id=>byId.get(id)).filter(Boolean):quizPool();
  if(!pool.length)return;
  const length=review||$("quiz-length").value==="all"?pool.length:Math.min(pool.length,Number($("quiz-length").value));
  run=shuffle(pool).slice(0,length);idx=0;correct=0;misses=[];answered=false;
- tab("practica");viewPractice("quiz");renderQuestion();
+ viewPractice("quiz");tab("practica",false);renderQuestion();
 }
 function renderQuestion(){
  const f=run[idx];answered=false;
  $("step").textContent="Pregunta "+(idx+1)+" de "+run.length;
- $("score").textContent=correct+" aciertos";$("quiz-fill").style.width=(idx/run.length*100)+"%";
+ $("score").textContent=correct+(correct===1?" acierto":" aciertos");$("quiz-fill").style.width=(idx/run.length*100)+"%";
  $("feedback").hidden=true;$("feedback").textContent="";$("next").hidden=true;
  paint($("question-flag"),f,true);
  // Las opciones provienen del catálogo, pero no se duplica ninguna entidad.
- const distractors=shuffle(flags.filter(candidate=>candidate.id!==f.id));
+ const other=flags.filter(candidate=>candidate.id!==f.id);
+ const sharesRegion=candidate=>candidate.region.split(" y ").some(region=>f.region.split(" y ").includes(region));
+ const distractors=[...shuffle(other.filter(c=>c.type===f.type)),...shuffle(other.filter(c=>c.type!==f.type&&sharesRegion(c))),...shuffle(other.filter(c=>c.type!==f.type&&!sharesRegion(c)))];
  const options=shuffle([f,...distractors.slice(0,3)]);
  $("options").innerHTML=options.map(o=>'<button class="option" data-id="'+o.id+'">'+esc(o.name)+'</button>').join("");
  $("options").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>answer(b.dataset.id)));
- $("question").tabIndex=-1;$("question").focus({preventScroll:true});
+ window.scrollTo({top:0,behavior:"auto"});$("question").tabIndex=-1;$("question").focus({preventScroll:true});
 }
 function answer(id){
  if(answered||!byId.has(id))return;answered=true;
  const f=run[idx],ok=id===f.id;
  if(ok){correct++;if(!progress.known.includes(f.id))progress.known.push(f.id);progress.errors=progress.errors.filter(e=>e!==f.id)}
  else{misses.push(f);if(!progress.errors.includes(f.id))progress.errors.push(f.id)}
- save();$("score").textContent=correct+" aciertos";
+ save();$("score").textContent=correct+(correct===1?" acierto":" aciertos");
  $("quiz-fill").style.width=((idx+1)/run.length*100)+"%";
  $("options").querySelectorAll("button").forEach(b=>{b.disabled=true;if(b.dataset.id===f.id){b.classList.add("correct");b.textContent="✓ "+b.textContent}else if(b.dataset.id===id){b.classList.add("wrong");b.textContent="✕ "+b.textContent}});
  $("feedback").innerHTML="<strong>"+(ok?"Correcto.":"La respuesta correcta es:")+" "+esc(f.name)+"</strong><p>"+esc(f.period)+" · "+esc(f.area)+"</p><p>"+esc(f.note)+"</p><a href='"+esc(f.source)+"' target='_blank' rel='noopener noreferrer'>Consultar fuente ↗</a>";
  $("feedback").hidden=false;$("next").textContent=idx+1===run.length?"Ver resultados":"Siguiente pregunta";$("next").hidden=false;
- $("next").focus({preventScroll:true});
+ $("feedback").scrollIntoView({block:"nearest",behavior:"auto"});$("next").focus({preventScroll:true});
 }
 function finish(){
  viewPractice("results");$("result-score").textContent=correct+" / "+run.length;
@@ -103,7 +106,7 @@ function finish(){
  $("result-review").innerHTML=misses.map(f=>'<div class="result-item"><strong>'+esc(f.name)+'</strong><span>'+esc(f.period)+'</span></div>').join("");
  updateProgress();$("results").scrollIntoView({block:"start"});
 }
-function setup(){tab("practica");viewPractice("setup");updateAvailability()}
+function setup(){viewPractice("setup");tab("practica");updateAvailability()}
 function goAtlas(){if(!$("quiz").hidden&&!confirm("¿Salir de esta sesión? Los aciertos y errores ya respondidos se conservan."))return;viewPractice("setup");tab("atlas")}
 $("open-atlas").addEventListener("click",goAtlas);$("atlas-tab").addEventListener("click",goAtlas);
 $("quiz-tab").addEventListener("click",()=>tab("practica"));
