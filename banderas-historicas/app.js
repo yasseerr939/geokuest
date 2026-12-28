@@ -75,6 +75,7 @@ function start(review=false){
 }
 function renderQuestion(){
  const f=run[idx];answered=false;
+ $("question").textContent=f.id==="reuss"?"¿Qué principado utilizó este tricolor hasta 1918?":f.id==="libya"?"¿Qué reino utilizó esta bandera entre 1951 y 1969?":"¿A qué entidad histórica pertenecía esta bandera?";
  $("step").textContent="Pregunta "+(idx+1)+" de "+run.length;
  $("score").textContent=correct+(correct===1?" acierto":" aciertos");$("quiz-fill").style.width=(idx/run.length*100)+"%";
  $("feedback").hidden=true;$("feedback").textContent="";$("next").hidden=true;
