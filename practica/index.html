@@ -87,11 +87,25 @@
 <link rel="stylesheet" href="/atlas-renewal.css">
 <script src="/atlas-renewal.js"></script>
 <link rel="stylesheet" href="/navigation-v5.css?v=20261228">
-<link rel="stylesheet" href="/kuest-polish.css?v=3"></head>
+<link rel="stylesheet" href="/kuest-polish.css?v=3"><style>
+.nav-panel.grouped-menu{width:min(380px,calc(100vw - 24px));display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px;max-height:calc(100dvh - 100px);overflow:auto;overscroll-behavior:contain}.grouped-menu .menu-group{display:flex;flex-direction:column;min-width:0;padding:4px 5px;border:1px solid var(--border-soft);border-radius:13px;background:var(--bg-card)}.grouped-menu .menu-group small{display:block;color:var(--text-muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:7px 8px 3px;font-weight:800}.grouped-menu .menu-group a{font-size:13px;line-height:1.2;padding:10px 8px;min-height:36px;border-radius:8px}.grouped-menu .menu-group a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.library-entrance{width:100%;max-width:64rem;display:flex;gap:14px;align-items:center;padding:15px 18px;margin-top:18px;border:1px solid var(--border-soft);border-radius:19px;background:var(--bg-card);color:var(--text-main);text-align:left}.library-entrance:hover{background:var(--surface-soft)}.library-mark{width:46px;height:46px;border-radius:13px;background:#dce9d7;color:#28563d;display:grid;place-items:center;flex-shrink:0}.library-entrance strong,.library-entrance small{display:block}.library-entrance strong{font-size:16px;line-height:1.25;font-weight:800}.library-entrance small{font-size:12px;color:var(--text-muted);margin-top:3px}.library-entrance b{margin-left:auto;font-size:23px;color:var(--accent-dark)}@media(max-width:480px){.nav-panel.grouped-menu{gap:7px;padding:9px}.grouped-menu .menu-group a{font-size:12px;padding:9px 7px}.library-entrance{padding:12px 14px}}
+
+/* Task-first navigation: four destinations remain visible on small screens. */
+#site-header.gk-nav-ready .ku-geo-nav{display:flex;justify-content:center;align-items:center;gap:3px;white-space:nowrap;min-width:0}
+#site-header.gk-nav-ready .ku-geo-nav a{min-height:42px;padding:8px 11px;border-radius:10px;font-size:13px;font-weight:750;color:var(--text-main);display:flex;align-items:center;justify-content:center;text-decoration:none}
+#site-header.gk-nav-ready .ku-geo-nav a[aria-current=page]{background:var(--surface-soft);color:var(--text-main)}
+#site-header.gk-nav-ready .ku-geo-nav a:hover{background:var(--surface-soft)}
+.gk-historic-library{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;margin:12px 0 18px;border:1px solid var(--border-soft);background:var(--bg-card);color:var(--text-main);border-radius:16px;text-decoration:none}
+.gk-historic-library strong{font-size:16px;font-weight:800}.gk-historic-library span{font-size:13px;color:var(--text-muted)}.gk-historic-library:hover{background:var(--surface-soft)}
+@media(max-width:1020px){#site-header.gk-nav-ready>.glass-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;padding:8px 11px}#site-header.gk-nav-ready>.glass-card>button:first-child{grid-column:1;grid-row:1;justify-self:start}#site-header.gk-nav-ready>.glass-card>div:last-child{grid-column:2;grid-row:1;justify-self:end}#site-header.gk-nav-ready .ku-geo-nav{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding-top:5px;border-top:1px solid var(--border-soft)}#site-header.gk-nav-ready .ku-geo-nav a{min-height:38px;padding:6px 4px;font-size:12px}#site-header.gk-nav-ready .nav-panel{top:calc(100% + 6px)}}
+@media(max-width:520px){#site-header.gk-nav-ready>.glass-card>button:first-child>div{display:block}#site-header.gk-nav-ready>.glass-card>button:first-child>div>span{font-size:15px;white-space:nowrap}#site-header.gk-nav-ready button[title^="Tienda"]{display:none}.gk-historic-library{display:block;padding:13px}.gk-historic-library span{display:block;margin-top:3px}}
+@media(max-width:380px){#site-header.gk-nav-ready>.glass-card>button:first-child>div{display:none}}
+
+</style></head>
 <body class="flex flex-col antialiased">
 
   <!-- ==================== HEADER ==================== -->
-  <header id="site-header" class="sticky top-0 z-40 px-3 sm:px-6 pt-3 pb-2">
+  <header id="site-header" class="gk-nav-ready sticky top-0 z-40 px-3 sm:px-6 pt-3 pb-2">
     <div class="max-w-6xl mx-auto glass-card rounded-3xl shadow-warm px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
       <!-- Logo -->
       <button onclick="showScreen('home')" class="flex items-center gap-2.5 group focus:outline-none">
@@ -102,7 +116,7 @@
 
       
       <!-- Actions -->
-      <nav class="ku-geo-nav" aria-label="Navegación principal"><a href="/">Inicio</a><a href="/practica/" aria-current="page">Practicar</a><a href="/biblioteca/">Biblioteca</a><a href="/estudio/">Estudio</a><a href="/progreso/">Progreso</a></nav><div class="flex items-center gap-2 sm:gap-2.5">
+      <nav class="ku-geo-nav" aria-label="Navegación principal"><a href="/">Inicio</a><a href="/#jugar" aria-current="page">Jugar</a><a href="/biblioteca/">Biblioteca</a><a href="/progreso/">Progreso</a></nav><div class="flex items-center gap-2 sm:gap-2.5">
         <span id="personal-emblem" hidden></span><a id="rank-header" class="rank-header" href="/progreso/"></a><details id="main-menu" class="nav-menu"><summary aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="hidden sm:inline" data-en="Menu">Menú</span></summary><div class="nav-panel grouped-menu"><div class="menu-group"><small>Jugar</small><a href="/" data-page="">Inicio</a><a href="/desafio/">Desafío diario</a><a href="/practica/" data-page="practica">Práctica</a><a href="/misiones/" data-page="misiones">Misiones</a></div><div class="menu-group"><small>Explorar</small><a href="/estudio/">Centro de estudio</a><a href="/biblioteca/" data-page="biblioteca">Biblioteca</a><a href="/banderas-historicas/">Banderas históricas</a><a href="/expediciones/" data-page="expediciones">Expediciones</a><a href="/pasaporte/" data-page="pasaporte">Pasaporte</a></div><div class="menu-group"><small>Mi perfil</small><a href="/progreso/" data-page="progreso">Mi progreso</a><a href="/logros/" data-page="logros">Logros</a><a href="/ajustes/" data-page="ajustes">Ajustes</a><a href="/ayuda/" data-page="ayuda">Ayuda</a></div><div class="menu-group"><small>Tienda</small><a href="/tienda/" data-page="tienda">Tienda</a><a href="/inventario/" data-page="inventario">Inventario</a></div></div></details>
         <!-- Streak -->
         <div id="streak-pill" hidden class="items-center gap-1.5 bg-peach-100 border border-peach-200 px-3 py-1.5 rounded-2xl text-sm font-bold text-cocoa-900" title="Racha actual">
@@ -388,7 +402,17 @@
 
   <!-- ==================== JAVASCRIPT ==================== -->
   <script src="/app-core-v4.js"></script>
-<script src="/header-v4.js?v=20261228"></script><script>document.querySelector(".standalone-content")?.insertAdjacentHTML("beforeend",'<a class="btn-plump btn-plump-sand" href="/banderas-historicas/#practica">Practicar banderas históricas</a>');</script>
-<script src="/discovery-v4.js"></script></body>
+<script>document.querySelector(".standalone-content")?.insertAdjacentHTML("beforeend",'<a class="btn-plump btn-plump-sand" href="/banderas-historicas/#practica">Practicar banderas históricas</a>');</script>
+<script src="/discovery-v4.js"></script><script>
+
+(()=>{const header=document.getElementById("site-header");if(!header)return;const brand=header.querySelector(".brand-mark")?.closest("button");if(brand)brand.setAttribute("aria-label","GeoKuest — Inicio");const menu=header.querySelector(".nav-menu>summary");if(menu)menu.setAttribute("aria-label","Menú");const shop=header.querySelector('button[title^="Tienda"]');if(shop)shop.setAttribute("aria-label","Tienda");let pending=false;const sync=()=>{header.classList.toggle("is-scrolled",Math.max(window.scrollY,document.documentElement.scrollTop,document.body.scrollTop)>8);pending=false};window.addEventListener("scroll",()=>{if(!pending){pending=true;requestAnimationFrame(sync)}},{passive:true});document.addEventListener("scroll",sync,{capture:true,passive:true});sync();})();
+
+;(()=>{if(location.pathname.startsWith("/en/"))return;const header=document.getElementById("site-header");if(!header)return;
+const menu=header.querySelector(".grouped-menu");if(menu&&!menu.querySelector('a[href="/banderas-historicas/"]')){const group=[...menu.querySelectorAll(".menu-group")].find(el=>el.querySelector("small")?.textContent==="Explorar");if(group){const a=document.createElement("a");a.href="/banderas-historicas/";a.textContent="Banderas históricas";group.append(a)}}
+const nav=header.querySelector(".ku-geo-nav");if(nav){const path=location.pathname,links=[["/","Inicio",path==="/"],["/#jugar","Jugar",path==="/practica/"||path==="/desafio/"||path==="/capitales/"],["/biblioteca/","Biblioteca",path.startsWith("/biblioteca/")||path==="/estudio/"],["/progreso/","Progreso",path==="/progreso/"]];nav.innerHTML=links.map(([href,label,active])=>'<a href="'+href+'"'+(active?' aria-current="page"':'')+'>'+label+'</a>').join("");header.classList.add("gk-nav-ready");nav.querySelector('a[href="/#jugar"]')?.addEventListener("click",e=>{if(location.pathname==="/"&&document.getElementById("jugar")){e.preventDefault();const screen=document.getElementById("screen-home");if(screen?.classList.contains("hidden")&&typeof showScreen==="function")showScreen("home");if(screen&&!screen.classList.contains("hidden"))document.getElementById("jugar").scrollIntoView({block:"start"});}})}
+const region=document.getElementById("home-region");if(region){const r=new URLSearchParams(location.search).get("region");if([...region.options].some(o=>o.value===r))region.value=r;}
+})();
+
+</script></body>
 </html>
 
