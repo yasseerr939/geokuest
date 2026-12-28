@@ -345,7 +345,7 @@
 .emblem-mobile-count{display:none}
 .emblem-collection{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
 .emblem-collection .equipped-emblem-icon{width:42px;height:42px;flex-basis:42px;padding:5px;border:1px solid var(--border-soft);border-radius:11px;background:var(--surface-soft)}
-@media(max-width:640px){.emblem-stack-link .equipped-emblem-icon:not(:first-child),.emblem-stack-link .emblem-extra{display:none}.emblem-mobile-count{display:inline}.emblem-stack-link{gap:2px}.emblem-stack-link .equipped-emblem-icon{width:20px;height:20px;flex-basis:20px}}
+
 
 /* Consistent, contrast-safe controls across all saved themes. */
 :root{--ui-on-accent:#000000;--ui-brand:#2D1B14}
@@ -405,11 +405,10 @@
   #site-header .nav-menu>summary,#site-header button[title^="Tienda"],#site-header button[title^="Tus monedas"],#site-header #coins-pill,#site-header #streak-pill:not([hidden]){padding:7px 8px;min-width:44px;min-height:44px;font-size:12px;border-radius:12px}
   #site-header .nav-panel{top:68px;right:8px;max-width:calc(100vw - 16px)}
   #site-header .emblem-stack-link{min-height:44px}
-  #site-header:has(#streak-pill:not([hidden])) #personal-emblem{display:none!important}
   .rank-summary{gap:12px;padding:12px 14px}
 }
 @media(max-width:520px){#site-header>.glass-card>button:first-child>div{display:none}}
-@media(max-width:380px){#site-header #personal-emblem{display:none!important}#site-header .brand-mark{width:34px;height:34px}#daily-challenge{gap:8px;padding:12px}#daily-challenge .btn-plump{padding:9px 10px;font-size:12px}}
+@media(max-width:380px){#site-header .brand-mark{width:34px;height:34px}#daily-challenge{gap:8px;padding:12px}#daily-challenge .btn-plump{padding:9px 10px;font-size:12px}}
 
 /* Focus mode: preserve every play control and hide unrelated navigation */
 body.gk-focus-session #site-header,body.gk-focus-session #kd-home,body.gk-focus-session #explore,body.gk-focus-session .ku-footer{display:none!important}
