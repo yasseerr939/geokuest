@@ -2,3 +2,12 @@
 
 .in-session .hero,.in-session .history-progress,.in-session .breadcrumb,.in-session .view-tabs,.in-session .notice{display:none!important}.in-session main{padding-top:24px}.in-session .practice-card{margin-top:0}.in-session .quiz-flag-wrap{margin:14px auto 16px}.historic-header{background:#fff}
 @media(max-width:580px){.in-session main{padding-top:12px}.in-session .quiz-flag-wrap{min-height:120px;padding:12px}.in-session .quiz-flag-wrap canvas{max-height:150px}.in-session .option{min-height:48px}.in-session .practice-card{padding:14px}}
+
+/* Concentración: acciones sin desplazamiento obligatorio. */
+.more{display:flex;margin:20px auto}.codice-link{background:#e5b15a;border-radius:9px;padding:8px 12px;color:#2c2313!important;text-decoration:none!important}
+.in-session .historic-header,.in-session footer{display:none!important}.in-session main{padding:10px 12px 96px;max-width:760px}.in-session #quiz{padding:16px;box-shadow:none}.in-session #quiz>.progressbar{margin:5px 0 12px}
+.in-session #question{font-size:clamp(17px,4vw,23px)}.in-session .quiz-flag-wrap{padding:8px;min-height:0;margin:10px auto 12px}.in-session .quiz-flag-wrap canvas{max-height:min(25svh,176px)}
+.in-session .options{gap:7px}.in-session .option{min-height:45px;padding:9px 12px;line-height:1.2}.answered .quiz-flag-wrap canvas{max-height:min(18svh,120px)}.answered .quiz-flag-wrap{margin:8px auto}.answered #feedback{margin-top:8px;padding:9px 12px;font-size:13px}.answered #feedback details{margin-top:5px}.answered #feedback summary{color:var(--green);cursor:pointer;font-weight:700}
+.in-session #next:not([hidden]){position:fixed;z-index:20;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),710px);margin:0;min-height:54px;box-shadow:0 0 0 6px var(--paper),0 5px 22px #183e2d40}
+@media(min-width:581px){.filters{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-height:650px){.in-session #quiz{padding:11px}.in-session .quiz-flag-wrap canvas{max-height:20svh}.in-session .option{min-height:40px;padding:8px}.answered #feedback{line-height:1.35}}
