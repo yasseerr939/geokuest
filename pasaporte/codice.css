@@ -1,1 +1,67 @@
-.codice-section{margin:0 auto 28px;width:100%;max-width:960px;padding:20px;border:1px solid #d5c293;border-radius:22px;background:#fff9eb;color:#2e392d;scroll-margin-top:94px}.codice-section [hidden]{display:none!important}.codice-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.codice-heading h2{font-size:clamp(23px,5vw,33px);font-weight:850;letter-spacing:-.04em;line-height:1.15}.codice-heading p{font-size:13px;margin:6px 0}.codice-kicker{text-transform:uppercase;letter-spacing:.11em;font-weight:800;color:#84652a!important;font-size:10px!important}.codice-count{font-size:30px;font-weight:900;color:#285b42;white-space:nowrap}.codice-count small{font-size:15px;color:#806c45}.codice-track{height:7px;background:#e6dbc5;border-radius:8px;overflow:hidden;margin:12px 0 17px}.codice-track i{height:100%;display:block;background:#48724f}.codice-cover{background:#243e30;color:#fcebc8;border:1px solid #b59757;border-radius:14px;padding:22px;display:grid;grid-template-columns:110px 1fr;gap:20px;align-items:center;box-shadow:inset 0 0 0 5px #344c39}.codice-compass{width:100%;color:#dbb771}.codice-cover h3{font-size:19px;font-weight:800}.codice-cover p{font-size:13px;line-height:1.45;margin:7px 0 14px;color:#f1e4c8}.codice-section button,.codice-play{padding:10px 15px;border-radius:10px;font-weight:750;font-size:14px;min-height:44px;background:#285b42;color:#fff;cursor:pointer}.codice-open{background:#e5b15a!important;color:#2c2313!important}.codice-play{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:16px}.codice-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}.codice-controls label{font-size:13px;font-weight:750}.codice-controls select{max-width:145px;border:1px solid #c9b88c;padding:8px;border-radius:8px;background:#fff;color:#2e392d}.codice-controls button{background:#e8ddc1;color:#3a452e}.codice-controls button:disabled{opacity:.42;cursor:default}.codice-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.codice-stamp{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px dashed #b5a27c;border-radius:11px;background:#fffdf6;padding:10px 6px;text-align:center;min-height:130px}.codice-stamp.earned{border-color:#528357;background:#edf3df}.codice-stamp canvas{max-width:100%;max-height:58px;object-fit:contain;display:block}.codice-stamp-label{font-size:9px;font-weight:800;letter-spacing:.04em;color:#846e44}.codice-stamp strong{font-size:12px;line-height:1.25;overflow-wrap:anywhere}.codice-stamp small{font-size:10px;line-height:1.3;color:#786d56}.codice-seal{width:40px;height:40px;border:1px dashed #b5a27c;border-radius:50%;display:grid;place-items:center;font-size:22px;color:#a38d63}.codice-empty{grid-column:1/-1;padding:20px;text-align:center}.codice-page{font-size:13px;color:#6e624d;font-weight:750}.codice-section button:focus-visible,.codice-section a:focus-visible{outline:3px solid #aa792e;outline-offset:3px}@media(max-width:600px){.codice-section{padding:14px}.codice-cover{grid-template-columns:76px 1fr;padding:16px;gap:12px}.codice-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.codice-stamp{min-height:115px}.codice-controls button{padding:8px 10px}.codice-controls select{max-width:115px}}
+/* One passport, two collections. Keep the existing national page renderer. */
+.passport-section.passport-unified{margin:0 auto 24px!important;padding:0!important;gap:12px!important;max-width:920px!important;min-width:0}
+.passport-unified .passport-heading{margin:0;padding:16px 14px 14px;border:1px solid #aa8e54;border-radius:20px 20px 9px 9px;background:linear-gradient(125deg,#183d30,#2e5640);color:#fff5da;box-shadow:inset 0 0 0 4px #d5af5b25;text-align:left}
+.passport-unified .passport-heading h1{font-size:clamp(23px,5.3vw,34px);line-height:1.13;color:#fff4d8!important;letter-spacing:-.035em;margin:0 0 6px}
+.passport-unified .passport-heading p{color:#e5e9d8!important;font-size:13px;font-weight:600;margin:0}
+.passport-unified .passport-collection-nav{display:grid;grid-template-columns:1fr 1.3fr;gap:8px;margin-top:14px}
+.passport-collection-nav a{min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;padding:8px 7px;border:1px solid #a6bba1;color:#f5efd9!important;background:#14372b85;border-radius:10px;font-size:12px;font-weight:750;text-decoration:none;text-align:center;line-height:1.2}
+.passport-collection-nav .passport-gold-link{background:linear-gradient(135deg,#f7dda0,#d2ac61);border-color:#f5d490;color:#493716!important}
+.passport-historic-count{font-size:11px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.passport-unified .passport-cover{display:none!important}
+.passport-unified .passport-open{background:#f8efda;color:#4f402a;padding:12px;border:1px solid #bdab86;border-radius:9px 9px 16px 16px;text-align:left;scroll-margin-top:100px;min-width:0}
+.passport-unified .passport-controls{margin:4px 0 10px;gap:8px;flex-wrap:wrap}
+.passport-unified .passport-controls:last-child{margin:10px 0 0}
+.passport-unified .passport-controls button,.passport-unified .passport-controls select{min-height:42px;background:#fff9ed;color:#51432c;border-color:#c3b795;max-width:100%}
+.passport-national-title{font-size:clamp(17px,4.4vw,23px);line-height:1.2;font-weight:800;letter-spacing:-.025em}
+.passport-unified .passport-spread{border-width:3px;border-radius:9px;overflow:hidden;box-shadow:0 3px 8px #614b1e19}
+.passport-unified .passport-leaf{min-height:0;padding:12px 8px 22px}
+.passport-unified .leaf-title{margin-bottom:10px;font-size:9px;letter-spacing:1px}
+.passport-unified .stamp-grid{gap:8px}
+.passport-unified .passport-stamp{min-width:0;overflow-wrap:anywhere}
+
+/* Gilt, engraved collector's pages */
+.codice-section{position:relative;isolation:isolate;width:100%;min-width:0;margin:0;padding:14px;border:2px solid #b68b3d;border-radius:16px 16px 20px 20px;background:linear-gradient(135deg,#fff8e4 0%,#f2dfaf 53%,#fff5dc 100%);box-shadow:inset 0 0 0 4px #ffefc67d,inset 0 0 0 5px #bc964153,0 6px 18px #24160323;color:#463519!important;text-align:left;scroll-margin-top:100px}
+.codice-section [hidden]{display:none!important}
+.codice-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0;padding:6px 2px}
+.codice-heading h2{color:#473417!important;font-size:clamp(21px,5vw,29px);font-weight:850;letter-spacing:-.035em;line-height:1.15;margin:4px 0}
+.codice-kicker{font-size:10px;font-weight:780;line-height:1.3;letter-spacing:.065em;text-transform:uppercase;color:#76551f!important}
+.codice-count{display:flex;align-items:baseline;gap:3px;color:#684910!important;font-variant-numeric:tabular-nums;white-space:nowrap}
+.codice-count strong{font-size:clamp(26px,6vw,36px);font-weight:850}
+.codice-count small{font-size:13px;font-weight:750}
+.codice-track{height:6px;border-radius:8px;background:#d7c395;overflow:hidden;margin:5px 0 13px}
+.codice-track i{height:100%;display:block;background:linear-gradient(90deg,#956522,#d4ad58);border-radius:8px}
+.codice-toolbar,.codice-pagination{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;margin:0 0 12px}
+.codice-section select,.codice-section button,.codice-play{min-height:44px;border-radius:9px;border:1px solid #ba9b57;font-size:12px;font-weight:750;padding:9px 10px;line-height:1.2;cursor:pointer;background:#fff9e8;color:#654719!important}
+.codice-section select{flex:1;min-width:0;max-width:210px}
+.codice-play{display:flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(135deg,#eacb87,#c6a05a);color:#3f2a0a!important;text-decoration:none;flex:0 1 auto}
+.codice-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;scroll-margin-top:100px}
+.codice-stamp{position:relative;isolation:isolate;min-width:0;overflow:hidden;padding:10px 8px 8px;display:flex;flex-direction:column;align-items:center;gap:5px;border:1px solid #c39e58;border-radius:12px;background:radial-gradient(ellipse at 50% 5%,#fff9e6,var(--paper));box-shadow:inset 0 0 0 3px #fdf2d6,0 2px 6px #66491616;color:#3e311f;text-align:center}
+.codice-stamp.earned{border:1px solid var(--ink);box-shadow:inset 0 0 0 3px #ead09a,0 3px 7px #66491629}
+.codice-engraving{position:absolute;z-index:-1;inset:5px;border:1px solid var(--foil);border-radius:8px;pointer-events:none;opacity:.86}
+.codice-engraving::before,.codice-engraving::after{content:"";position:absolute;left:0;right:0;height:18px;background-image:var(--engraving);background-size:var(--engraving-size);opacity:.62}
+.codice-engraving::before{top:0;mask-image:linear-gradient(#000,transparent)}
+.codice-engraving::after{bottom:0;mask-image:linear-gradient(transparent,#000)}
+.codice-engraving span,.codice-engraving i{position:absolute;top:50%;width:7px;height:7px;transform:rotate(45deg);border:1px solid var(--ink);background:var(--foil)}
+.codice-engraving span{left:-3px}.codice-engraving i{right:-3px}
+.codice-stamp-meta{width:100%;display:flex;justify-content:space-between;align-items:center;gap:3px;flex-wrap:wrap;font-size:9px;font-weight:800;color:#6b542d}
+.codice-stamp-status{color:#786541}
+.codice-stamp.earned .codice-stamp-status{color:var(--ink)}
+.codice-medallion{width:min(100%,130px);height:83px;display:grid;place-items:center;padding:6px;border:2px solid var(--ink);border-radius:var(--seal-shape);background-image:var(--engraving),linear-gradient(140deg,#f9e6ae,#bd9450 45%,#fff0bf 68%,#c59e5a);background-size:var(--engraving-size),auto;box-shadow:inset 0 0 0 2px #f9eac6}
+.codice-medallion-inner{display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-width:0;border:1px solid var(--ink);border-radius:var(--seal-shape);background:radial-gradient(ellipse,#fff9e9 ,var(--paper));padding:9px;box-shadow:inset 0 1px 5px #47280827}
+.codice-medallion canvas{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 2px 1px #0002)}
+.codice-stamp.pending .codice-medallion{opacity:.64;border-style:dashed}
+.codice-lock{position:relative;width:24px;height:19px;border:2px solid #6f5635;border-radius:4px;display:block;margin-top:8px}
+.codice-lock::before{content:"";position:absolute;bottom:100%;left:4px;right:4px;height:11px;border:2px solid #6f5635;border-bottom:0;border-radius:9px 9px 0 0}
+.codice-lock span{position:absolute;width:3px;height:5px;border-radius:3px;background:#6f5635;left:calc(50% - 1.5px);top:5px}
+.codice-stamp strong{font-size:12px;font-weight:800;line-height:1.3;overflow-wrap:anywhere;color:#40311f}
+.codice-stamp small{font-size:10px;line-height:1.3;color:#66512c;overflow-wrap:anywhere}
+.codice-region{margin-top:auto;padding-top:3px;color:var(--ink);font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;overflow-wrap:anywhere}
+.codice-pagination{margin:12px 0 0;flex-wrap:nowrap}
+.codice-page{font-size:12px;color:#674d25;font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
+.codice-section button:disabled{opacity:.45;cursor:default}
+.codice-empty{grid-column:1/-1;padding:20px 10px;text-align:center;font-size:14px;color:#674d25}
+.codice-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.codice-section :is(button,a,select):focus-visible,.passport-collection-nav a:focus-visible{outline:3px solid #866124;outline-offset:3px}
+@media(min-width:700px){.codice-section{padding:20px}.passport-unified .passport-heading{padding:20px}.passport-unified .passport-open{padding:16px}.codice-medallion{height:100px}.codice-stamp strong{font-size:13px}}
+@media(max-width:600px){.codice-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.codice-section{padding:12px}.passport-unified .passport-open{padding:8px}.passport-unified .passport-leaf{padding:10px 6px 22px}.passport-unified .passport-controls{margin-top:0}.codice-stamp{padding:9px 7px 8px}.codice-toolbar{gap:6px}}
+@media(max-width:350px){.codice-toolbar>*{flex:1 1 100%;max-width:none!important}.codice-medallion{height:73px}.codice-section{padding:10px}}
