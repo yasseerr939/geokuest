@@ -1164,11 +1164,11 @@ function kuestCelebrate(count=14){
 function resultContinuation(context){
  const retry=document.getElementById("results-retry-btn");if(!retry)return;
  let card=document.getElementById("gk-route-continuation");
- if(!card){card=document.createElement("section");card.id="gk-route-continuation";card.className="gk-route-continuation";retry.before(card);}
- card.hidden=true;card.replaceChildren();if(!context)return;
+ if(!card){card=document.createElement("section");card.id="gk-route-continuation";card.className="gk-route-continuation";(retry.parentElement.querySelector('button[onclick="shareCard()"]')||retry).before(card);}
+ card.hidden=true;retry.hidden=false;card.replaceChildren();if(!context)return;
  const route=campaigns.find(x=>x[0]===context.id);if(!route)return;
  const i=saved.expeditions[context.id]||0, finished=i>=route[3].length, advanced=i>context.i;
  const title=document.createElement("strong");title.textContent=finished?"Expedición completada":advanced?"Siguiente etapa":"Etapa por superar";card.append(title);
  const desc=document.createElement("p");desc.textContent=finished?route[1]:route[3][i][0];card.append(desc);
- const b=document.createElement("button");b.type="button";b.className="btn-plump btn-plump-amber";b.textContent=finished?"Ver expediciones":advanced?"Continuar →":"Reintentar etapa";b.onclick=()=>{closeModal("results-modal");if(finished)location.href="/expediciones/";else embark(context.id);};card.append(b);card.hidden=false;
+ const b=document.createElement("button");b.type="button";b.className="btn-plump btn-plump-amber";b.textContent=finished?"Ver expediciones":advanced?"Continuar →":"Reintentar etapa";b.onclick=()=>{closeModal("results-modal");if(finished)location.href="/expediciones/";else embark(context.id);};card.append(b);card.hidden=false;retry.hidden=true;
 }

@@ -425,3 +425,6 @@ body.gk-focus-session #game-status{margin:0 auto 10px;width:min(100%,680px)}
 body.gk-focus-session #results-modal>div{max-height:calc(100dvh - 24px);overflow:auto}
 .gk-route-continuation{margin:12px 0;padding:12px;border:1px solid currentColor;border-radius:14px;display:grid;gap:8px;text-align:left}
 .gk-route-continuation p{margin:0}
+
+body.gk-focus-session #discovery-tip,body.gk-focus-session .discovery-tip{display:none!important}
+body.gk-focus-session #results-retry-btn[hidden]{display:none!important}

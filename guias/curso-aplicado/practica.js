@@ -4,7 +4,7 @@ const COURSE=[{"title":"Tiempo, clima y biomas","level":"Fundamentos","theory":"
 (()=>{
 const $=id=>document.getElementById(id),modules=COURSE,key=document.body.dataset.progressKey,DAY=86400000;
 const bank=modules.flatMap((m,mi)=>m.questions.map((q,qi)=>({id:mi+"-"+qi,mi,q}))), ids=new Set(bank.map(x=>x.id));
-let state={items:{},lastExam:null}, storageOK=true, session=[],pos=0,score=0,exam=false,recall=false,records=[],locked=false,ordered=[];
+let state={items:{},lastExam:null}, storageOK=true, session=[],pos=0,score=0,exam=false,recall=false,courseModule=null,records=[],locked=false,ordered=[];
 try{const old=JSON.parse(localStorage.getItem(key)||"null");if(old&&old.items&&typeof old.items==="object")state={items:old.items,lastExam:old.lastExam||null};}catch{storageOK=false;}
 const due=x=>Number.isFinite(state.items[x.id]?.due)&&state.items[x.id].due<=Date.now();
 function save(){try{localStorage.setItem(key,JSON.stringify(state));storageOK=true;}catch{storageOK=false;}$("storage").textContent=storageOK?"Guardado en este navegador. Puedes descargar una copia y trasladarla a otro dispositivo.":"No se puede guardar en este navegador. Descarga una copia antes de salir.";}
@@ -34,7 +34,7 @@ if(n==="number"){s=s.replace(/[٠-٩]/g,d=>String("٠١٢٣٤٥٦٧٨٩".indexOf
 if(n==="arabic")return s.replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/[.!?؟،]+$/,"").trim();
 return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[.!?]+$/,"").trim();
 }
-function start(list,mode="guided"){if(!list.length)return;session=list;pos=0;score=0;records=[];exam=mode==="exam";recall=mode==="recall";$("practice").hidden=false;render();$("practice").scrollIntoView({block:"start"});$("question").focus();}
+function start(list,mode="guided",module=null){if(!list.length)return;courseModule=module;document.body.classList.add("course-focus");session=list;pos=0;score=0;records=[];exam=mode==="exam";recall=mode==="recall";$("practice").hidden=false;render();$("practice").scrollIntoView({block:"start"});$("question").focus();}
 function render(){
 locked=false;ordered=[];const item=session[pos],q=item.q,meta=q[5]||{};
 $("sessionLabel").textContent=(exam?"Evaluación":recall?"Recuerdo activo":"Práctica")+" · "+(pos+1)+"/"+session.length+" · "+modules[item.mi].title;
@@ -66,20 +66,21 @@ for(const b of $("options").querySelectorAll("button,input")){b.disabled=true;if
 $("feedback").textContent=exam?"Respuesta registrada. Verás la explicación al finalizar.":(ok?"Bien. ":"Respuesta esperada: "+q[1]+". ")+q[4];
 $("skip").hidden=true;$("next").textContent=pos+1===session.length?"Ver resultados":"Continuar";$("next").hidden=false;$("next").focus();$("sessionMeter").value=pos+1;update();
 }
+function startModule(mi,mode){if(mi<0||mi>=modules.length)return;start(priority(bank.filter(x=>x.mi===mi)).slice(0,size()),mode,mi)}
 function finish(){
 if(exam){state.lastExam={score,total:session.length};update();}
 $("sessionLabel").textContent=exam?"Evaluación final":"Sesión terminada";$("sessionMeter").value=session.length;$("question").textContent=score+" de "+session.length+" respuestas correctas";$("kind").textContent=recall?"La valoración de recuerdo activo incluye tu autoevaluación.":"";
 $("options").replaceChildren();$("feedback").textContent="Sesión completa. Puedes continuar cuando quieras; el repaso queda guardado.";
 $("next").hidden=true;$("skip").hidden=true;const detail=el("details"),sum=el("summary","Ver corrección de la sesión");detail.append(sum);
-const breakdown=el("div");breakdown.className="session-breakdown";breakdown.append(el("h3","Resultado por tema"));for(const mi of new Set(records.map(r=>r.item.mi))){let rs=records.filter(r=>r.item.mi===mi);breakdown.append(el("p",modules[mi].title+": "+rs.filter(r=>r.ok).length+"/"+rs.length+" aciertos"));}$("options").append(breakdown);
-for(const r of records){let p=el("p",(r.ok?"Correcto: ":"Revisar: ")+r.item.q[0]+" — "+r.item.q[1]+". "+r.item.q[4]);p.dir="auto";detail.append(p);}if(score<session.length)detail.open=true;
+const breakdown=el("div");breakdown.className="session-breakdown";breakdown.append(el("h3","Resultado por tema"));for(const mi of new Set(records.map(r=>r.item.mi))){let rs=records.filter(r=>r.item.mi===mi);breakdown.append(el("p",modules[mi].title+": "+rs.filter(r=>r.ok).length+"/"+rs.length+" aciertos"));}if(!exam&&courseModule!==null){const current=courseModule,mode=recall?"recall":"guided";const remaining=bank.filter(x=>x.mi===current&&!state.items[x.id]);if(remaining.length){const action=btn("Continuar con "+remaining.length+" actividades del tema →",()=>start(priority(remaining).slice(0,size()),mode,current));action.className="course-continuation";$("options").append(action)}else if(current+1<modules.length){const action=btn("Siguiente tema: "+modules[current+1].title+" →",()=>startModule(current+1,mode));action.className="course-continuation";$("options").append(action)}else {$("options").append(el("p","Has llegado al último tema del itinerario."))}}$("options").append(breakdown);
+for(const r of records){let p=el("p",(r.ok?"Correcto: ":"Revisar: ")+r.item.q[0]+" — "+r.item.q[1]+". "+r.item.q[4]);p.dir="auto";detail.append(p);}
 $("options").append(detail,btn("Volver al itinerario",close,"secondary"));if(records.some(r=>!r.ok))$("options").append(btn("Repetir solo errores",()=>start(records.filter(r=>!r.ok).map(r=>r.item))));
 $("question").focus();
 }
-function close(){$("practice").hidden=true;$("course").scrollIntoView({block:"start"});$("course").focus();}
-$("next").addEventListener("click",()=>{pos++;if(pos===session.length)finish();else{render();$("question").focus();}});
+function close(){document.body.classList.remove("course-focus");$("practice").hidden=true;$("course").scrollIntoView({block:"start"});$("course").focus();}
+$("next").addEventListener("click",()=>{pos++;if(pos===session.length)finish();else{render();window.scrollTo(0,0);$("question").focus({preventScroll:true});}});
 $("skip").addEventListener("click",()=>answer("No respondida"));$("closePractice").addEventListener("click",close);
-document.querySelectorAll("[data-module]").forEach(b=>b.addEventListener("click",()=>start(priority(bank.filter(x=>x.mi===Number(b.dataset.module))).slice(0,size()),$("sessionMode").value)));
+document.querySelectorAll("[data-module]").forEach(b=>b.addEventListener("click",()=>startModule(Number(b.dataset.module),$("sessionMode").value)));
 $("startRecommended").addEventListener("click",()=>start(recommend().list.slice(0,size()),$("sessionMode").value));$("mixed").addEventListener("click",()=>start(priority(bank).slice(0,size()),$("sessionMode").value));
 $("review").addEventListener("click",()=>start(priority(bank.filter(due)).slice(0,size()),$("sessionMode").value));
 $("skillFilter").addEventListener("change",skillStatus);
@@ -90,3 +91,4 @@ $("exportCourse").addEventListener("click",()=>{const blob=new Blob([JSON.string
 $("importCourse").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>1000000)throw Error();const v=JSON.parse(await f.text());if(v.format!=="kuest-course-progress-v1"||v.key!==key||!v.state?.items||typeof v.state.items!=="object")throw Error();let n=0;for(const [id,x] of Object.entries(v.state.items)){if(!ids.has(id)||!x||!Number.isInteger(x.streak)||x.streak<0||x.streak>5||!Number.isFinite(x.due)||x.due<0||x.due>Date.now()+31*DAY)continue;const current=state.items[id];if(current&&(!Number.isFinite(x.updated)||x.updated<=(current.updated||Date.now())))continue;state.items[id]={streak:x.streak,due:x.due,last:Number.isFinite(x.last)?x.last:0,updated:Number.isFinite(x.updated)?x.updated:0};n++;}const e1=v.state.lastExam;if(!state.lastExam&&e1&&Number.isInteger(e1.score)&&Number.isInteger(e1.total)&&e1.score>=0&&e1.score<=e1.total&&e1.total>0&&e1.total<=30)state.lastExam={score:e1.score,total:e1.total};update();$("importMessage").textContent="Copia combinada: "+n+" resultados incorporados. Los resultados existentes sin fecha o más recientes se conservaron.";}catch{$("importMessage").textContent="No se ha importado nada: archivo inválido o de otro curso.";}e.target.value="";});
 document.querySelectorAll("[data-js]").forEach(x=>x.hidden=false);update();
 })();
+
