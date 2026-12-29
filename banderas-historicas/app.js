@@ -67,21 +67,23 @@ function renderQuestion(){
  const other=flags.filter(candidate=>candidate.id!==f.id&&candidate.name.split(" · ")[0]!==f.name.split(" · ")[0]&&candidate.classic===f.classic&&candidate.design!==f.design&&(!candidate.artKey||candidate.artKey!==f.artKey));
  const sharesRegion=candidate=>candidate.region.split(" y ").some(region=>f.region.split(" y ").includes(region));
  const distractors=[...shuffle(other.filter(c=>c.type===f.type)),...shuffle(other.filter(c=>c.type!==f.type&&sharesRegion(c))),...shuffle(other.filter(c=>c.type!==f.type&&!sharesRegion(c)))];
- const options=shuffle([f,...distractors.slice(0,3)]);
+ const identities=new Set([f.name.split(" · ")[0]]);
+ const picks=distractors.filter(c=>{const key=c.name.split(" · ")[0];if(identities.has(key))return false;identities.add(key);return true});
+ const options=shuffle([f,...picks.slice(0,3)]);
  $("options").innerHTML=options.map(o=>'<button class="option" data-id="'+o.id+'">'+esc(o.name)+'</button>').join("");
  $("options").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>answer(b.dataset.id)));
  window.scrollTo({top:0,behavior:"auto"});$("question").tabIndex=-1;$("question").focus({preventScroll:true});
 }
 function answer(id){
- if(answered||!byId.has(id))return;answered=true;$("quiz").classList.add("answered");
+ if(answered||!byId.has(id)||![...$("options").querySelectorAll("button")].some(b=>b.dataset.id===id))return;answered=true;$("quiz").classList.add("answered");
  const f=run[idx],ok=id===f.id;
  if(ok){correct++;if(!progress.known.includes(f.id))progress.known.push(f.id);progress.errors=progress.errors.filter(e=>e!==f.id)}
  else{misses.push(f);if(!progress.errors.includes(f.id))progress.errors.push(f.id)}
  save();$("score").textContent=correct+(correct===1?" acierto":" aciertos");
  $("quiz-fill").style.width=((idx+1)/run.length*100)+"%";
  $("options").querySelectorAll("button").forEach(b=>{b.disabled=true;b.hidden=b.dataset.id!==f.id&&b.dataset.id!==id;if(b.dataset.id===f.id){b.classList.add("correct");b.textContent="✓ "+b.textContent}else if(b.dataset.id===id){b.classList.add("wrong");b.textContent="✕ "+b.textContent}});
- $("feedback").innerHTML="<strong>"+(ok?(f.classic?"¡Correcto! Sello registrado en tu códice.":"¡Correcto!"):"La respuesta correcta está marcada.")+"</strong><p>"+esc(f.period)+" · "+esc(f.area)+"</p><details><summary>Contexto y fuente</summary><p>"+esc(f.note)+"</p>"+sourceLinks(f)+"</details>";
- $("feedback").hidden=false;$("next").textContent=idx+1===run.length?"Ver resultados":"Siguiente pregunta";$("next").hidden=false;
+ $("feedback").innerHTML="<strong>"+(ok?(f.classic?"¡Correcto! Sello registrado en tu códice.":"¡Correcto!"):"Respuesta correcta: "+esc(f.name)+"")+"</strong><p>"+esc(f.period)+" · "+esc(f.area)+"</p><details><summary>Contexto y fuente</summary><p>"+esc(f.note)+"</p>"+sourceLinks(f)+"</details>";
+ $("feedback").setAttribute("role","status");$("feedback").hidden=false;$("next").textContent=idx+1===run.length?"Ver resultados":"Siguiente pregunta";$("next").hidden=false;
  $("next").focus({preventScroll:true});
 }
 function finish(){
